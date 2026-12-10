@@ -1,0 +1,743 @@
+{
+  "format": "bachatlas-graph",
+  "format_version": 1,
+  "catalog_hash": "257a777025fa594dbe0b86b1df0bbca245cb6d17218ab0e5d5a372d1206b00e8",
+  "relate_version": "1.4.0",
+  "counts": {
+    "nodes": 8,
+    "relationships": 30,
+    "states": 2,
+    "moves": 6,
+    "starts_in": 6,
+    "ends_in": 6,
+    "can_follow": 18
+  },
+  "load": {
+    "label": "SYNTHETIC FIXTURE, not reviewed by an instructor: BachAtlas catalog 257a777025fa",
+    "statements": [
+      {
+        "id": "graph-load-states",
+        "statement": "UNWIND $states AS r CREATE (:State {id: r.id, title: r.title, hold: r.hold, relative_position: r.relative_position, hand_connections: r.hand_connections, leader_weight_foot: r.leader_weight_foot, follower_weight_foot: r.follower_weight_foot, leader_facing: r.leader_facing, follower_facing: r.follower_facing, distance: r.distance, arm_configuration: r.arm_configuration, reviewed: r.reviewed})",
+        "params": {
+          "states": [
+            {
+              "id": "S_SYNTH_CLOSED",
+              "title": "Synthetic closed hold (synthetic fixture)",
+              "hold": "closed",
+              "relative_position": "facing_each_other",
+              "hand_connections": [
+                "leader_left_to_follower_right"
+              ],
+              "leader_weight_foot": "right",
+              "follower_weight_foot": "left",
+              "leader_facing": "down_slot",
+              "follower_facing": "up_slot",
+              "distance": "close",
+              "arm_configuration": "synthetic_closed_frame",
+              "reviewed": true
+            },
+            {
+              "id": "S_SYNTH_OPEN",
+              "title": "Synthetic open hold (synthetic fixture)",
+              "hold": "open_two_hand",
+              "relative_position": "facing_each_other",
+              "hand_connections": [
+                "leader_left_to_follower_right",
+                "leader_right_to_follower_left"
+              ],
+              "leader_weight_foot": "right",
+              "follower_weight_foot": "left",
+              "leader_facing": "down_slot",
+              "follower_facing": "up_slot",
+              "distance": "medium",
+              "arm_configuration": "synthetic_open_arms",
+              "reviewed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "graph-load-moves",
+        "statement": "UNWIND $moves AS r CREATE (:Move {id: r.id, title: r.title, level_rank: r.level_rank, styles: r.styles, counts: r.counts, energy_rank: r.energy_rank, sections: r.sections, moments: r.moments, lead_cue: r.lead_cue, follow_cue: r.follow_cue, prerequisite_notes: r.prerequisite_notes, reviewed: r.reviewed})",
+        "params": {
+          "moves": [
+            {
+              "id": "M901",
+              "title": "Synthetic open basic (synthetic fixture)",
+              "level_rank": 0,
+              "styles": [
+                "moderna"
+              ],
+              "counts": 8,
+              "energy_rank": 0,
+              "sections": [
+                "intro",
+                "derecho",
+                "majao",
+                "mambo",
+                "outro"
+              ],
+              "moments": [],
+              "lead_cue": "Synthetic lead cue (fixture, not reviewed).",
+              "follow_cue": "Synthetic follow cue (fixture, not reviewed).",
+              "prerequisite_notes": null,
+              "reviewed": true
+            },
+            {
+              "id": "M902",
+              "title": "Synthetic close-in (synthetic fixture)",
+              "level_rank": 0,
+              "styles": [
+                "moderna"
+              ],
+              "counts": 8,
+              "energy_rank": 1,
+              "sections": [
+                "intro",
+                "derecho",
+                "majao",
+                "mambo",
+                "outro"
+              ],
+              "moments": [],
+              "lead_cue": "Synthetic lead cue (fixture, not reviewed).",
+              "follow_cue": "Synthetic follow cue (fixture, not reviewed).",
+              "prerequisite_notes": null,
+              "reviewed": true
+            },
+            {
+              "id": "M903",
+              "title": "Synthetic closed basic (synthetic fixture)",
+              "level_rank": 0,
+              "styles": [
+                "moderna"
+              ],
+              "counts": 8,
+              "energy_rank": 0,
+              "sections": [
+                "intro",
+                "derecho",
+                "majao",
+                "mambo",
+                "outro"
+              ],
+              "moments": [],
+              "lead_cue": "Synthetic lead cue (fixture, not reviewed).",
+              "follow_cue": "Synthetic follow cue (fixture, not reviewed).",
+              "prerequisite_notes": null,
+              "reviewed": true
+            },
+            {
+              "id": "M904",
+              "title": "Synthetic open-out (synthetic fixture)",
+              "level_rank": 0,
+              "styles": [
+                "moderna"
+              ],
+              "counts": 8,
+              "energy_rank": 1,
+              "sections": [
+                "intro",
+                "derecho",
+                "majao",
+                "mambo",
+                "outro"
+              ],
+              "moments": [],
+              "lead_cue": "Synthetic lead cue (fixture, not reviewed).",
+              "follow_cue": "Synthetic follow cue (fixture, not reviewed).",
+              "prerequisite_notes": null,
+              "reviewed": true
+            },
+            {
+              "id": "M905",
+              "title": "Synthetic 16-count shine (synthetic fixture)",
+              "level_rank": 0,
+              "styles": [
+                "moderna"
+              ],
+              "counts": 16,
+              "energy_rank": 2,
+              "sections": [
+                "intro",
+                "derecho",
+                "majao",
+                "mambo",
+                "outro"
+              ],
+              "moments": [
+                "phrase_end"
+              ],
+              "lead_cue": "Synthetic lead cue (fixture, not reviewed).",
+              "follow_cue": "Synthetic follow cue (fixture, not reviewed).",
+              "prerequisite_notes": null,
+              "reviewed": true
+            },
+            {
+              "id": "M906",
+              "title": "Synthetic inside turn (synthetic fixture)",
+              "level_rank": 1,
+              "styles": [
+                "moderna"
+              ],
+              "counts": 8,
+              "energy_rank": 1,
+              "sections": [
+                "intro",
+                "derecho",
+                "majao",
+                "mambo",
+                "outro"
+              ],
+              "moments": [],
+              "lead_cue": "Synthetic lead cue (fixture, not reviewed).",
+              "follow_cue": "Synthetic follow cue (fixture, not reviewed).",
+              "prerequisite_notes": null,
+              "reviewed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "graph-load-starts-in",
+        "statement": "UNWIND $starts_in AS r MATCH (m:Move {id: r.move}), (s:State {id: r.state}) CREATE (m)-[:STARTS_IN]->(s)",
+        "params": {
+          "starts_in": [
+            {
+              "move": "M901",
+              "state": "S_SYNTH_OPEN"
+            },
+            {
+              "move": "M902",
+              "state": "S_SYNTH_OPEN"
+            },
+            {
+              "move": "M903",
+              "state": "S_SYNTH_CLOSED"
+            },
+            {
+              "move": "M904",
+              "state": "S_SYNTH_CLOSED"
+            },
+            {
+              "move": "M905",
+              "state": "S_SYNTH_OPEN"
+            },
+            {
+              "move": "M906",
+              "state": "S_SYNTH_OPEN"
+            }
+          ]
+        }
+      },
+      {
+        "id": "graph-load-ends-in",
+        "statement": "UNWIND $ends_in AS r MATCH (m:Move {id: r.move}), (s:State {id: r.state}) CREATE (m)-[:ENDS_IN]->(s)",
+        "params": {
+          "ends_in": [
+            {
+              "move": "M901",
+              "state": "S_SYNTH_OPEN"
+            },
+            {
+              "move": "M902",
+              "state": "S_SYNTH_CLOSED"
+            },
+            {
+              "move": "M903",
+              "state": "S_SYNTH_CLOSED"
+            },
+            {
+              "move": "M904",
+              "state": "S_SYNTH_OPEN"
+            },
+            {
+              "move": "M905",
+              "state": "S_SYNTH_OPEN"
+            },
+            {
+              "move": "M906",
+              "state": "S_SYNTH_OPEN"
+            }
+          ]
+        }
+      },
+      {
+        "id": "graph-load-can-follow",
+        "statement": "UNWIND $can_follow AS r MATCH (a:Move {id: r.from}), (b:Move {id: r.to}) CREATE (a)-[:CAN_FOLLOW {id: r.id, score: r.score, extra_counts: r.extra_counts, cue: r.cue, reasons: r.reasons, reviewed: r.reviewed, reviewer: r.reviewer, reviewed_at: r.reviewed_at}]->(b)",
+        "params": {
+          "can_follow": [
+            {
+              "from": "M901",
+              "to": "M901",
+              "id": "transition-M901-M901",
+              "score": 0.8,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M901 to M901 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M901",
+              "to": "M902",
+              "id": "transition-M901-M902",
+              "score": 0.85,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M901 to M902 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M901",
+              "to": "M905",
+              "id": "transition-M901-M905",
+              "score": 0.95,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M901 to M905 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M901",
+              "to": "M906",
+              "id": "transition-M901-M906",
+              "score": 0.9,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M901 to M906 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M902",
+              "to": "M903",
+              "id": "transition-M902-M903",
+              "score": 0.85,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M902 to M903 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M902",
+              "to": "M904",
+              "id": "transition-M902-M904",
+              "score": 0.9,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M902 to M904 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M903",
+              "to": "M903",
+              "id": "transition-M903-M903",
+              "score": 0.8,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M903 to M903 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M903",
+              "to": "M904",
+              "id": "transition-M903-M904",
+              "score": 0.85,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M903 to M904 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M904",
+              "to": "M901",
+              "id": "transition-M904-M901",
+              "score": 0.85,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M904 to M901 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M904",
+              "to": "M902",
+              "id": "transition-M904-M902",
+              "score": 0.8,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M904 to M902 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M904",
+              "to": "M905",
+              "id": "transition-M904-M905",
+              "score": 0.95,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M904 to M905 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M904",
+              "to": "M906",
+              "id": "transition-M904-M906",
+              "score": 0.9,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M904 to M906 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M905",
+              "to": "M901",
+              "id": "transition-M905-M901",
+              "score": 0.9,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M905 to M901 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M905",
+              "to": "M902",
+              "id": "transition-M905-M902",
+              "score": 0.85,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M905 to M902 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M905",
+              "to": "M906",
+              "id": "transition-M905-M906",
+              "score": 0.9,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M905 to M906 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M906",
+              "to": "M901",
+              "id": "transition-M906-M901",
+              "score": 0.9,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M906 to M901 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M906",
+              "to": "M902",
+              "id": "transition-M906-M902",
+              "score": 0.85,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M906 to M902 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            },
+            {
+              "from": "M906",
+              "to": "M905",
+              "id": "transition-M906-M905",
+              "score": 0.95,
+              "extra_counts": 0,
+              "cue": "Synthetic cue from M906 to M905 (fixture, not reviewed).",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Placeholder Reviewer (synthetic fixture)",
+              "reviewed_at": "2000-01-01"
+            }
+          ]
+        }
+      }
+    ],
+    "checks": [
+      {
+        "id": "graph-check-count-nodes",
+        "statement": "MATCH (x) RETURN count(x) AS n",
+        "params": null,
+        "expectRows": [
+          {
+            "n": 8
+          }
+        ]
+      },
+      {
+        "id": "graph-check-count-relationships",
+        "statement": "MATCH ()-[r]->() RETURN count(r) AS n",
+        "params": null,
+        "expectRows": [
+          {
+            "n": 30
+          }
+        ]
+      },
+      {
+        "id": "graph-check-count-states",
+        "statement": "MATCH (x:State) RETURN count(x) AS n",
+        "params": null,
+        "expectRows": [
+          {
+            "n": 2
+          }
+        ]
+      },
+      {
+        "id": "graph-check-count-moves",
+        "statement": "MATCH (x:Move) RETURN count(x) AS n",
+        "params": null,
+        "expectRows": [
+          {
+            "n": 6
+          }
+        ]
+      },
+      {
+        "id": "graph-check-count-starts-in",
+        "statement": "MATCH (:Move)-[r:STARTS_IN]->(:State) RETURN count(r) AS n",
+        "params": null,
+        "expectRows": [
+          {
+            "n": 6
+          }
+        ]
+      },
+      {
+        "id": "graph-check-count-ends-in",
+        "statement": "MATCH (:Move)-[r:ENDS_IN]->(:State) RETURN count(r) AS n",
+        "params": null,
+        "expectRows": [
+          {
+            "n": 6
+          }
+        ]
+      },
+      {
+        "id": "graph-check-count-can-follow",
+        "statement": "MATCH (:Move)-[r:CAN_FOLLOW]->(:Move) RETURN count(r) AS n",
+        "params": null,
+        "expectRows": [
+          {
+            "n": 18
+          }
+        ]
+      },
+      {
+        "id": "graph-check-boundaries",
+        "statement": "MATCH (entry:State)<-[:STARTS_IN]-(m:Move)-[:ENDS_IN]->(exit:State) RETURN m.id AS move, entry.id AS entry, exit.id AS exit ORDER BY move",
+        "params": null,
+        "expectRows": [
+          {
+            "move": "M901",
+            "entry": "S_SYNTH_OPEN",
+            "exit": "S_SYNTH_OPEN"
+          },
+          {
+            "move": "M902",
+            "entry": "S_SYNTH_OPEN",
+            "exit": "S_SYNTH_CLOSED"
+          },
+          {
+            "move": "M903",
+            "entry": "S_SYNTH_CLOSED",
+            "exit": "S_SYNTH_CLOSED"
+          },
+          {
+            "move": "M904",
+            "entry": "S_SYNTH_CLOSED",
+            "exit": "S_SYNTH_OPEN"
+          },
+          {
+            "move": "M905",
+            "entry": "S_SYNTH_OPEN",
+            "exit": "S_SYNTH_OPEN"
+          },
+          {
+            "move": "M906",
+            "entry": "S_SYNTH_OPEN",
+            "exit": "S_SYNTH_OPEN"
+          }
+        ]
+      },
+      {
+        "id": "graph-check-can-follow-pairs",
+        "statement": "MATCH (a:Move)-[t:CAN_FOLLOW]->(b:Move) RETURN t.id AS id, a.id AS source, b.id AS target ORDER BY id",
+        "params": null,
+        "expectRows": [
+          {
+            "id": "transition-M901-M901",
+            "source": "M901",
+            "target": "M901"
+          },
+          {
+            "id": "transition-M901-M902",
+            "source": "M901",
+            "target": "M902"
+          },
+          {
+            "id": "transition-M901-M905",
+            "source": "M901",
+            "target": "M905"
+          },
+          {
+            "id": "transition-M901-M906",
+            "source": "M901",
+            "target": "M906"
+          },
+          {
+            "id": "transition-M902-M903",
+            "source": "M902",
+            "target": "M903"
+          },
+          {
+            "id": "transition-M902-M904",
+            "source": "M902",
+            "target": "M904"
+          },
+          {
+            "id": "transition-M903-M903",
+            "source": "M903",
+            "target": "M903"
+          },
+          {
+            "id": "transition-M903-M904",
+            "source": "M903",
+            "target": "M904"
+          },
+          {
+            "id": "transition-M904-M901",
+            "source": "M904",
+            "target": "M901"
+          },
+          {
+            "id": "transition-M904-M902",
+            "source": "M904",
+            "target": "M902"
+          },
+          {
+            "id": "transition-M904-M905",
+            "source": "M904",
+            "target": "M905"
+          },
+          {
+            "id": "transition-M904-M906",
+            "source": "M904",
+            "target": "M906"
+          },
+          {
+            "id": "transition-M905-M901",
+            "source": "M905",
+            "target": "M901"
+          },
+          {
+            "id": "transition-M905-M902",
+            "source": "M905",
+            "target": "M902"
+          },
+          {
+            "id": "transition-M905-M906",
+            "source": "M905",
+            "target": "M906"
+          },
+          {
+            "id": "transition-M906-M901",
+            "source": "M906",
+            "target": "M901"
+          },
+          {
+            "id": "transition-M906-M902",
+            "source": "M906",
+            "target": "M902"
+          },
+          {
+            "id": "transition-M906-M905",
+            "source": "M906",
+            "target": "M905"
+          }
+        ]
+      },
+      {
+        "id": "graph-check-can-follow-rules",
+        "statement": "MATCH (a:Move)-[t:CAN_FOLLOW]->(b:Move), (a)-[:ENDS_IN]->(x:State), (b)-[:STARTS_IN]->(y:State) WHERE x.id <> y.id OR t.extra_counts <> 0 OR t.reviewed <> true OR t.cue IS NULL OR a.reviewed <> true OR b.reviewed <> true OR x.reviewed <> true RETURN count(t) AS violations",
+        "params": null,
+        "expectRows": [
+          {
+            "violations": 0
+          }
+        ]
+      }
+    ]
+  }
+}

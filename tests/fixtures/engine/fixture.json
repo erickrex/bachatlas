@@ -1,0 +1,15 @@
+{
+  "fixture": true,
+  "label": "Engine fixture: four synthetic nodes for testing the Relate worker. Not dance data. Nothing in it is reviewed.",
+  "nodes": [
+    { "id": "fixture-a", "title": "Fixture node A" },
+    { "id": "fixture-b", "title": "Fixture node B" },
+    { "id": "fixture-c", "title": "Fixture node C" },
+    { "id": "fixture-d", "title": "Fixture node D" }
+  ],
+  "links": [
+    { "from": "fixture-a", "to": "fixture-b", "position": 1 },
+    { "from": "fixture-a", "to": "fixture-c", "position": 2 },
+    { "from": "fixture-b", "to": "fixture-d", "position": 1 }
+  ]
+}
