@@ -1,0 +1,52 @@
+{
+  "name": "bachatlas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plan a bachata practice routine. See how every move connects.",
+  "type": "module",
+  "engines": {
+    "node": ">=26.13.1 <27"
+  },
+  "scripts": {
+    "sync:relate": "node scripts/sync_relate.ts",
+    "predev": "npm run sync:relate",
+    "dev": "vite",
+    "predev:fixture": "npm run sync:relate",
+    "dev:fixture": "vite --mode fixture",
+    "build:fixture": "node scripts/build_browser_fixture.ts",
+    "prebuild": "npm run sync:relate",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "build:catalog": "node scripts/build_catalog.ts",
+    "build:graph": "node scripts/build_graph.ts",
+    "verify:store": "node scripts/verify_store.ts",
+    "check:media": "node scripts/check_media.ts",
+    "cut:excerpt": "node scripts/cut_excerpt.ts",
+    "audit:seed": "python3 scripts/audit_seed.py --check docs/seed_audit.json",
+    "inspect": "node scripts/inspect.ts",
+    "release:check": "node scripts/release_check.ts"
+  },
+  "dependencies": {
+    "@relate/relate-wasm": "1.4.0",
+    "preact": "11.2.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@preact/preset-vite": "2.10.6",
+    "@relate/relate": "1.4.0",
+    "@types/node": "26.6.11",
+    "happy-dom": "21.0.4",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  },
+  "allowScripts": {
+    "koffi": false,
+    "fsevents": false
+  }
+}

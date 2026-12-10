@@ -1,0 +1,9 @@
+# The seed must stay byte-for-byte unchanged (plan §4). Never normalise line endings.
+bachata_knowledge_base.example.json -text
+bachata_knowledge_base.candidates.json -text
+docs/seed_audit.json -text
+*.rl binary
+# Excerpts are hashed in their song maps; never touch their bytes.
+*.mp3 binary
+# Vault notes are hashed and diffed byte-for-byte; keep LF everywhere.
+vault/** text eol=lf
