@@ -1,0 +1,43 @@
+{
+  "format": "bachatlas-store-manifest",
+  "format_version": 1,
+  "manifest_hash": "1631c7fbf0b8aaa269cbc6c5d691ec3d55c1a8116dd5437f1546e31e5417aea8",
+  "catalog_hash": "19c003d32486892ffa2340e698a33ade65844de19383d23a969fa5324ac65d97",
+  "engine": {
+    "name": "Relate",
+    "native_version": "1.4.0",
+    "wasm_version": "1.4.0",
+    "packages": {
+      "@relate/relate": "1.4.0",
+      "@relate/relate-wasm": "1.4.0"
+    }
+  },
+  "store": {
+    "path": "data/bachatlas.rl",
+    "mode": "single-file",
+    "counts": {
+      "nodes": 18,
+      "relationships": 88,
+      "states": 3,
+      "moves": 15,
+      "starts_in": 15,
+      "ends_in": 15,
+      "can_follow": 58
+    },
+    "bytes_hashed": false,
+    "note": "The .rl bytes differ between runs for the same graph, so the store file is not hashed. It is identified by catalog_hash and by the counts queried from the store after it was built."
+  },
+  "graph_json": {
+    "path": "public/data/graph.json",
+    "sha256": "47be068a1d19e8c694b6cfee503e510489f33acc79a7a92dbd19bf0d86233593",
+    "counts": {
+      "nodes": 18,
+      "relationships": 88,
+      "states": 3,
+      "moves": 15,
+      "starts_in": 15,
+      "ends_in": 15,
+      "can_follow": 58
+    }
+  }
+}

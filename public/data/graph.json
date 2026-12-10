@@ -1,0 +1,1870 @@
+{
+  "format": "bachatlas-graph",
+  "format_version": 1,
+  "catalog_hash": "19c003d32486892ffa2340e698a33ade65844de19383d23a969fa5324ac65d97",
+  "relate_version": "1.4.0",
+  "counts": {
+    "nodes": 18,
+    "relationships": 88,
+    "states": 3,
+    "moves": 15,
+    "starts_in": 15,
+    "ends_in": 15,
+    "can_follow": 58
+  },
+  "load": {
+    "label": "BachAtlas catalog 19c003d32486",
+    "statements": [
+      {
+        "id": "graph-load-states",
+        "statement": "UNWIND $states AS r CREATE (:State {id: r.id, title: r.title, hold: r.hold, relative_position: r.relative_position, hand_connections: r.hand_connections, leader_weight_foot: r.leader_weight_foot, follower_weight_foot: r.follower_weight_foot, leader_facing: r.leader_facing, follower_facing: r.follower_facing, distance: r.distance, arm_configuration: r.arm_configuration, reviewed: r.reviewed})",
+        "params": {
+          "states": [
+            {
+              "id": "S_CLOSED",
+              "title": "Closed",
+              "hold": "closed",
+              "relative_position": "facing_each_other",
+              "hand_connections": [
+                "leader_left_to_follower_right",
+                "leader_right_on_follower_back",
+                "follower_left_on_leader_shoulder"
+              ],
+              "leader_weight_foot": "right",
+              "follower_weight_foot": "left",
+              "leader_facing": "down_slot",
+              "follower_facing": "up_slot",
+              "distance": "close",
+              "arm_configuration": "closed_frame",
+              "reviewed": true
+            },
+            {
+              "id": "S_OPEN_TWO",
+              "title": "Open, two hands",
+              "hold": "open_two_hand",
+              "relative_position": "facing_each_other",
+              "hand_connections": [
+                "leader_left_to_follower_right",
+                "leader_right_to_follower_left"
+              ],
+              "leader_weight_foot": "right",
+              "follower_weight_foot": "left",
+              "leader_facing": "down_slot",
+              "follower_facing": "up_slot",
+              "distance": "medium",
+              "arm_configuration": "both_arms_forward",
+              "reviewed": true
+            },
+            {
+              "id": "S_SHADOW",
+              "title": "Shadow",
+              "hold": "shadow",
+              "relative_position": "follower_in_front_same_direction",
+              "hand_connections": [
+                "leader_right_on_follower_waist",
+                "leader_left_to_follower_left_low"
+              ],
+              "leader_weight_foot": "right",
+              "follower_weight_foot": "left",
+              "leader_facing": "down_slot",
+              "follower_facing": "down_slot",
+              "distance": "close",
+              "arm_configuration": "leader_arms_around_follower_waist",
+              "reviewed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "graph-load-moves",
+        "statement": "UNWIND $moves AS r CREATE (:Move {id: r.id, title: r.title, level_rank: r.level_rank, styles: r.styles, counts: r.counts, energy_rank: r.energy_rank, sections: r.sections, moments: r.moments, lead_cue: r.lead_cue, follow_cue: r.follow_cue, prerequisite_notes: r.prerequisite_notes, reviewed: r.reviewed})",
+        "params": {
+          "moves": [
+            {
+              "id": "M001",
+              "title": "Closed Basic",
+              "level_rank": 0,
+              "styles": [
+                "traditional",
+                "moderna",
+                "sensual"
+              ],
+              "counts": 8,
+              "energy_rank": 0,
+              "sections": [
+                "intro",
+                "derecho"
+              ],
+              "moments": [],
+              "lead_cue": "Keep a steady closed frame and shift weight cleanly left-right-left-tap, right-left-right-tap.",
+              "follow_cue": "Maintain light contact on leader's shoulder and mirror weight transfers on 1-4 and 5-8.",
+              "prerequisite_notes": null,
+              "reviewed": true
+            },
+            {
+              "id": "M002",
+              "title": "Open Basic",
+              "level_rank": 0,
+              "styles": [
+                "traditional",
+                "moderna",
+                "fusion"
+              ],
+              "counts": 8,
+              "energy_rank": 0,
+              "sections": [
+                "intro",
+                "derecho"
+              ],
+              "moments": [],
+              "lead_cue": "Hold soft two-hand connection at waist height and lead side-to-side basic with clear ribcage shift.",
+              "follow_cue": "Keep light tone in both hands and step cleanly side-together-side-tap on both halves.",
+              "prerequisite_notes": null,
+              "reviewed": true
+            },
+            {
+              "id": "M003",
+              "title": "Side Basic",
+              "level_rank": 0,
+              "styles": [
+                "traditional",
+                "moderna"
+              ],
+              "counts": 8,
+              "energy_rank": 0,
+              "sections": [
+                "derecho"
+              ],
+              "moments": [],
+              "lead_cue": "Travel laterally in two-hand open hold with balanced tension on the 4 and 8 taps.",
+              "follow_cue": "Match lateral stride length and collect feet cleanly on counts 4 and 8.",
+              "prerequisite_notes": null,
+              "reviewed": true
+            },
+            {
+              "id": "M004",
+              "title": "Forward-and-Back Basic",
+              "level_rank": 0,
+              "styles": [
+                "traditional",
+                "moderna"
+              ],
+              "counts": 8,
+              "energy_rank": 0,
+              "sections": [
+                "derecho",
+                "majao"
+              ],
+              "moments": [
+                "sustained"
+              ],
+              "lead_cue": "Guide follower backward on 1-3, tap 4, then invite forward on 5-7 and tap 8 through the chest frame.",
+              "follow_cue": "Step back with control on 1-3 and move forward into the frame on 5-7 without rushing.",
+              "prerequisite_notes": null,
+              "reviewed": true
+            },
+            {
+              "id": "M011",
+              "title": "Leader Right Turn",
+              "level_rank": 0,
+              "styles": [
+                "traditional",
+                "moderna"
+              ],
+              "counts": 8,
+              "energy_rank": 1,
+              "sections": [
+                "derecho"
+              ],
+              "moments": [
+                "accent"
+              ],
+              "lead_cue": "Prep on 4, pass hands cleanly overhead while turning right on 5-7, and reconnect on 8.",
+              "follow_cue": "Hold steady open basic timing and keep hands relaxed for the leader to reconnect on 8.",
+              "prerequisite_notes": "Leader needs basic spotting to finish facing partner cleanly on count 8.",
+              "reviewed": true
+            },
+            {
+              "id": "M013",
+              "title": "Follower Right Turn",
+              "level_rank": 0,
+              "styles": [
+                "traditional",
+                "moderna",
+                "sensual"
+              ],
+              "counts": 8,
+              "energy_rank": 1,
+              "sections": [
+                "derecho"
+              ],
+              "moments": [
+                "accent"
+              ],
+              "lead_cue": "Raise left hand on 4 to prep, trace a small halo above follower's head on 5-7, and lower to open hold on 8.",
+              "follow_cue": "Spot straight ahead, turn right under the raised arm on 5-7, and tap on 8 in open hold.",
+              "prerequisite_notes": "Follower needs basic spotting to keep balance through the single right turn.",
+              "reviewed": true
+            },
+            {
+              "id": "M014",
+              "title": "Follower Left Turn",
+              "level_rank": 0,
+              "styles": [
+                "traditional",
+                "moderna"
+              ],
+              "counts": 8,
+              "energy_rank": 1,
+              "sections": [
+                "derecho"
+              ],
+              "moments": [
+                "accent"
+              ],
+              "lead_cue": "Prep gently to the right on 4, lift right hand to guide a left turn on 5-7, and settle into two-hand hold on 8.",
+              "follow_cue": "Keep frame compact, spot through the left turn on 5-7, and land balanced on the 8 tap.",
+              "prerequisite_notes": "Follower needs basic spotting for a controlled left turn.",
+              "reviewed": true
+            },
+            {
+              "id": "M015",
+              "title": "Inside Turn",
+              "level_rank": 1,
+              "styles": [
+                "moderna",
+                "fusion"
+              ],
+              "counts": 8,
+              "energy_rank": 1,
+              "sections": [
+                "derecho"
+              ],
+              "moments": [],
+              "lead_cue": "Prep clearly on 4 and lead a crisp inside turn on 5-7 while keeping the hand path clear of the follower's face.",
+              "follow_cue": "Keep axis upright, spot through the inside turn on 5-7, and reconnect both hands on 8.",
+              "prerequisite_notes": "Requires follower spotting and a clear overhead hand path.",
+              "reviewed": true
+            },
+            {
+              "id": "M021",
+              "title": "Cross-Body Lead",
+              "level_rank": 0,
+              "styles": [
+                "moderna",
+                "fusion"
+              ],
+              "counts": 8,
+              "energy_rank": 1,
+              "sections": [
+                "derecho"
+              ],
+              "moments": [],
+              "lead_cue": "Open the slot on 1-3, guide follower straight across on 5-7, and square back to facing on 8.",
+              "follow_cue": "Walk cleanly along the slot on 5-7 and pivot to face the leader on count 8.",
+              "prerequisite_notes": "Check for clear floor along the slot and keep both dancers aligned to the slot.",
+              "reviewed": true
+            },
+            {
+              "id": "M022",
+              "title": "Cross-Body Inside Turn",
+              "level_rank": 1,
+              "styles": [
+                "moderna",
+                "fusion"
+              ],
+              "counts": 8,
+              "energy_rank": 2,
+              "sections": [
+                "derecho",
+                "mambo"
+              ],
+              "moments": [
+                "accent"
+              ],
+              "lead_cue": "Clear the slot on 1-3, lift left hand to lead the inside turn as follower travels across on 5-7, and square up on 8.",
+              "follow_cue": "Travel along the slot while turning inside on 5-7 and finish facing leader on count 8.",
+              "prerequisite_notes": "Requires clear floor along the slot and solid follower spotting.",
+              "reviewed": true
+            },
+            {
+              "id": "M035",
+              "title": "Shadow Entry",
+              "level_rank": 1,
+              "styles": [
+                "sensual",
+                "moderna"
+              ],
+              "counts": 8,
+              "energy_rank": 1,
+              "sections": [
+                "derecho"
+              ],
+              "moments": [
+                "phrase_start"
+              ],
+              "lead_cue": "Guide follower half-turn on 5-7 so both face down-slot, placing right hand on waist and joining left hands low on 8.",
+              "follow_cue": "Pivot smoothly to face the same direction in front of leader on 5-7 and settle into shadow hold on 8.",
+              "prerequisite_notes": "Keep the hand path clear during the half-turn and maintain shared axis awareness.",
+              "reviewed": true
+            },
+            {
+              "id": "M036",
+              "title": "Shadow Basic",
+              "level_rank": 1,
+              "styles": [
+                "sensual",
+                "moderna"
+              ],
+              "counts": 8,
+              "energy_rank": 0,
+              "sections": [
+                "derecho",
+                "majao"
+              ],
+              "moments": [
+                "sustained"
+              ],
+              "lead_cue": "Lead side-to-side basic from the waist and low left-hand connection, staying aligned behind the follower.",
+              "follow_cue": "Keep upright posture in front of leader and mirror lateral weight shifts on 1-4 and 5-8.",
+              "prerequisite_notes": "Maintain shared axis and parallel spacing so steps do not collide.",
+              "reviewed": true
+            },
+            {
+              "id": "M038",
+              "title": "Shadow Exit",
+              "level_rank": 1,
+              "styles": [
+                "sensual",
+                "moderna"
+              ],
+              "counts": 8,
+              "energy_rank": 1,
+              "sections": [
+                "derecho"
+              ],
+              "moments": [
+                "accent",
+                "phrase_end"
+              ],
+              "lead_cue": "Lead follower forward and half-turn back to face you on 5-7, collecting both hands in open hold on 8.",
+              "follow_cue": "Step cleanly out of shadow, turn to face leader on 5-7, and meet both hands on 8.",
+              "prerequisite_notes": "Keep the hand path clear while turning back to open two-hand hold.",
+              "reviewed": true
+            },
+            {
+              "id": "M051",
+              "title": "Close the Frame",
+              "level_rank": 0,
+              "styles": [
+                "traditional",
+                "moderna",
+                "sensual"
+              ],
+              "counts": 8,
+              "energy_rank": 0,
+              "sections": [
+                "derecho",
+                "majao"
+              ],
+              "moments": [
+                "phrase_end"
+              ],
+              "lead_cue": "Invite follower closer on 5-7 by placing right hand smoothly on the upper back and settling into closed hold on 8.",
+              "follow_cue": "Step smoothly into close distance on 5-7 and rest left hand lightly on leader's shoulder on 8.",
+              "prerequisite_notes": "Confirm follower comfort and consent before moving into close embrace.",
+              "reviewed": true
+            },
+            {
+              "id": "M052",
+              "title": "Open Break",
+              "level_rank": 0,
+              "styles": [
+                "traditional",
+                "moderna",
+                "sensual"
+              ],
+              "counts": 8,
+              "energy_rank": 0,
+              "sections": [
+                "intro",
+                "derecho"
+              ],
+              "moments": [
+                "phrase_start"
+              ],
+              "lead_cue": "Release back contact smoothly on 5-7 to create arm's-length space and meet both hands in open hold on 8.",
+              "follow_cue": "Step smoothly back to arm's length on 5-7 and reconnect both hands softly on 8.",
+              "prerequisite_notes": null,
+              "reviewed": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "graph-load-starts-in",
+        "statement": "UNWIND $starts_in AS r MATCH (m:Move {id: r.move}), (s:State {id: r.state}) CREATE (m)-[:STARTS_IN]->(s)",
+        "params": {
+          "starts_in": [
+            {
+              "move": "M001",
+              "state": "S_CLOSED"
+            },
+            {
+              "move": "M002",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M003",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M004",
+              "state": "S_CLOSED"
+            },
+            {
+              "move": "M011",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M013",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M014",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M015",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M021",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M022",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M035",
+              "state": "S_CLOSED"
+            },
+            {
+              "move": "M036",
+              "state": "S_SHADOW"
+            },
+            {
+              "move": "M038",
+              "state": "S_SHADOW"
+            },
+            {
+              "move": "M051",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M052",
+              "state": "S_CLOSED"
+            }
+          ]
+        }
+      },
+      {
+        "id": "graph-load-ends-in",
+        "statement": "UNWIND $ends_in AS r MATCH (m:Move {id: r.move}), (s:State {id: r.state}) CREATE (m)-[:ENDS_IN]->(s)",
+        "params": {
+          "ends_in": [
+            {
+              "move": "M001",
+              "state": "S_CLOSED"
+            },
+            {
+              "move": "M002",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M003",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M004",
+              "state": "S_CLOSED"
+            },
+            {
+              "move": "M011",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M013",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M014",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M015",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M021",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M022",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M035",
+              "state": "S_SHADOW"
+            },
+            {
+              "move": "M036",
+              "state": "S_SHADOW"
+            },
+            {
+              "move": "M038",
+              "state": "S_OPEN_TWO"
+            },
+            {
+              "move": "M051",
+              "state": "S_CLOSED"
+            },
+            {
+              "move": "M052",
+              "state": "S_OPEN_TWO"
+            }
+          ]
+        }
+      },
+      {
+        "id": "graph-load-can-follow",
+        "statement": "UNWIND $can_follow AS r MATCH (a:Move {id: r.from}), (b:Move {id: r.to}) CREATE (a)-[:CAN_FOLLOW {id: r.id, score: r.score, extra_counts: r.extra_counts, cue: r.cue, reasons: r.reasons, reviewed: r.reviewed, reviewer: r.reviewer, reviewed_at: r.reviewed_at}]->(b)",
+        "params": {
+          "can_follow": [
+            {
+              "from": "M001",
+              "to": "M001",
+              "id": "transition-M001-M001",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "On the count-8 tap in closed hold, settle weight smoothly to begin Closed Basic on count 1.",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M001",
+              "to": "M004",
+              "id": "transition-M001-M004",
+              "score": 0.97,
+              "extra_counts": 0,
+              "cue": "From the count-8 tap in closed hold, shift chest connection softly forward to lead Forward-and-Back Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "phrase_safe"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M001",
+              "to": "M035",
+              "id": "transition-M001-M035",
+              "score": 0.8,
+              "extra_counts": 0,
+              "cue": "From Closed Basic's count-8 tap in closed hold, keep the frame supple and guide the follower into Shadow Entry on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M001",
+              "to": "M052",
+              "id": "transition-M001-M052",
+              "score": 0.94,
+              "extra_counts": 0,
+              "cue": "At count 8 of Closed Basic, lighten right-hand back contact to transition seamlessly into Open Break on count 1.",
+              "reasons": [
+                "state_match",
+                "phrase_safe"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M002",
+              "to": "M002",
+              "id": "transition-M002-M002",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "Finish balanced on the count-8 tap in open two-hand hold and breathe straight into Open Basic on count 1.",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M002",
+              "to": "M003",
+              "id": "transition-M002-M003",
+              "score": 0.98,
+              "extra_counts": 0,
+              "cue": "On the count-8 tap in open two-hand hold, extend slightly laterally to initiate Side Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "phrase_safe"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M002",
+              "to": "M011",
+              "id": "transition-M002-M011",
+              "score": 0.8,
+              "extra_counts": 0,
+              "cue": "Collect both hands cleanly on count 8 in open hold to prepare Leader Right Turn on the next 8-count.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M002",
+              "to": "M013",
+              "id": "transition-M002-M013",
+              "score": 0.95,
+              "extra_counts": 0,
+              "cue": "Finish Open Basic centered on count 8 in two-hand hold, ready to raise the left hand for Follower Right Turn.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M002",
+              "to": "M014",
+              "id": "transition-M002-M014",
+              "score": 0.8,
+              "extra_counts": 0,
+              "cue": "Settle weight evenly on count 8 in open hold to set up Follower Left Turn cleanly on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M002",
+              "to": "M015",
+              "id": "transition-M002-M015",
+              "score": 0.8,
+              "extra_counts": 0,
+              "cue": "Stabilize the two-hand frame on count 8 in open hold before initiating the Inside Turn prep.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M002",
+              "to": "M021",
+              "id": "transition-M002-M021",
+              "score": 0.93,
+              "extra_counts": 0,
+              "cue": "From Open Basic's count-8 tap, step slightly off the line on count 1 to open the slot for Cross-Body Lead.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M002",
+              "to": "M022",
+              "id": "transition-M002-M022",
+              "score": 0.8,
+              "extra_counts": 0,
+              "cue": "Maintain clear slot alignment on count 8 in open hold to launch Cross-Body Inside Turn on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M002",
+              "to": "M051",
+              "id": "transition-M002-M051",
+              "score": 0.92,
+              "extra_counts": 0,
+              "cue": "At count 8 of Open Basic, maintain gentle forward tone to invite Close the Frame on count 1.",
+              "reasons": [
+                "state_match",
+                "phrase_safe"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M003",
+              "to": "M002",
+              "id": "transition-M003-M002",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "Finish balanced on the count-8 tap in open two-hand hold and breathe straight into Open Basic on count 1.",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M003",
+              "to": "M003",
+              "id": "transition-M003-M003",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "On the count-8 tap in open two-hand hold, extend slightly laterally to initiate Side Basic on count 1.",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M003",
+              "to": "M011",
+              "id": "transition-M003-M011",
+              "score": 0.93,
+              "extra_counts": 0,
+              "cue": "Collect both hands cleanly on count 8 in open hold to prepare Leader Right Turn on the next 8-count.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M003",
+              "to": "M013",
+              "id": "transition-M003-M013",
+              "score": 0.8,
+              "extra_counts": 0,
+              "cue": "Keep soft two-hand tension on count 8 in open hold so the follower is centered for Follower Right Turn on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M003",
+              "to": "M014",
+              "id": "transition-M003-M014",
+              "score": 0.8,
+              "extra_counts": 0,
+              "cue": "Settle weight evenly on count 8 in open hold to set up Follower Left Turn cleanly on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M003",
+              "to": "M015",
+              "id": "transition-M003-M015",
+              "score": 0.8,
+              "extra_counts": 0,
+              "cue": "Stabilize the two-hand frame on count 8 in open hold before initiating the Inside Turn prep.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M003",
+              "to": "M021",
+              "id": "transition-M003-M021",
+              "score": 0.8,
+              "extra_counts": 0,
+              "cue": "Finish square on count 8 in open two-hand hold and open the slot smoothly for Cross-Body Lead on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M003",
+              "to": "M022",
+              "id": "transition-M003-M022",
+              "score": 0.8,
+              "extra_counts": 0,
+              "cue": "Maintain clear slot alignment on count 8 in open hold to launch Cross-Body Inside Turn on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M003",
+              "to": "M051",
+              "id": "transition-M003-M051",
+              "score": 0.9,
+              "extra_counts": 0,
+              "cue": "Soften arm tension on count 8 in open two-hand hold to invite Close the Frame on count 1.",
+              "reasons": [
+                "state_match",
+                "phrase_safe"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M004",
+              "to": "M001",
+              "id": "transition-M004-M001",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "On the count-8 tap in closed hold, settle weight smoothly to begin Closed Basic on count 1.",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M004",
+              "to": "M004",
+              "id": "transition-M004-M004",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "From the count-8 tap in closed hold, shift chest connection softly forward to lead Forward-and-Back Basic on count 1.",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M004",
+              "to": "M035",
+              "id": "transition-M004-M035",
+              "score": 0.87,
+              "extra_counts": 0,
+              "cue": "From the count-8 tap in closed hold, keep a light, supportive frame to initiate Shadow Entry on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M004",
+              "to": "M052",
+              "id": "transition-M004-M052",
+              "score": 0.9,
+              "extra_counts": 0,
+              "cue": "Release excess upper-back pressure on count 8 in closed hold to transition smoothly into Open Break on count 1.",
+              "reasons": [
+                "state_match",
+                "phrase_safe"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M011",
+              "to": "M002",
+              "id": "transition-M011-M002",
+              "score": 0.9,
+              "extra_counts": 0,
+              "cue": "Finish balanced on the count-8 tap in open two-hand hold and breathe straight into Open Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_release"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M011",
+              "to": "M003",
+              "id": "transition-M011-M003",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "On the count-8 tap in open two-hand hold, extend slightly laterally to initiate Side Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_release"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M011",
+              "to": "M013",
+              "id": "transition-M011-M013",
+              "score": 0.96,
+              "extra_counts": 0,
+              "cue": "Reconnect cleanly in open two-hand hold on count 8 of Leader Right Turn and immediately frame for Follower Right Turn on count 1.",
+              "reasons": [
+                "state_match",
+                "phrase_safe"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M011",
+              "to": "M021",
+              "id": "transition-M011-M021",
+              "score": 0.91,
+              "extra_counts": 0,
+              "cue": "Finish square on count 8 in open two-hand hold and open the slot smoothly for Cross-Body Lead on count 1.",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M013",
+              "to": "M002",
+              "id": "transition-M013-M002",
+              "score": 0.91,
+              "extra_counts": 0,
+              "cue": "Finish balanced on the count-8 tap in open two-hand hold and breathe straight into Open Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_release"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M013",
+              "to": "M003",
+              "id": "transition-M013-M003",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "On the count-8 tap in open two-hand hold, extend slightly laterally to initiate Side Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_release"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M013",
+              "to": "M015",
+              "id": "transition-M013-M015",
+              "score": 0.95,
+              "extra_counts": 0,
+              "cue": "Land balanced in open two-hand hold on count 8 after Follower Right Turn to chain smoothly into Inside Turn on count 1.",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M014",
+              "to": "M002",
+              "id": "transition-M014-M002",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "Finish balanced on the count-8 tap in open two-hand hold and breathe straight into Open Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_release"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M014",
+              "to": "M003",
+              "id": "transition-M014-M003",
+              "score": 0.9,
+              "extra_counts": 0,
+              "cue": "On the count-8 tap in open two-hand hold, extend slightly laterally to initiate Side Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_release"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M015",
+              "to": "M002",
+              "id": "transition-M015-M002",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "Finish balanced on the count-8 tap in open two-hand hold and breathe straight into Open Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_release"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M015",
+              "to": "M003",
+              "id": "transition-M015-M003",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "On the count-8 tap in open two-hand hold, extend slightly laterally to initiate Side Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_release"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M015",
+              "to": "M021",
+              "id": "transition-M015-M021",
+              "score": 0.94,
+              "extra_counts": 0,
+              "cue": "Reconnect both hands cleanly on count 8 out of Inside Turn and open the slot directly into Cross-Body Lead on count 1.",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M021",
+              "to": "M002",
+              "id": "transition-M021-M002",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "Finish balanced on the count-8 tap in open two-hand hold and breathe straight into Open Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_release"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M021",
+              "to": "M003",
+              "id": "transition-M021-M003",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "On the count-8 tap in open two-hand hold, extend slightly laterally to initiate Side Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_release"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M021",
+              "to": "M022",
+              "id": "transition-M021-M022",
+              "score": 0.96,
+              "extra_counts": 0,
+              "cue": "Square back to open two-hand hold on count 8 of Cross-Body Lead and lead directly into Cross-Body Inside Turn on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M022",
+              "to": "M002",
+              "id": "transition-M022-M002",
+              "score": 0.9,
+              "extra_counts": 0,
+              "cue": "Finish balanced on the count-8 tap in open two-hand hold and breathe straight into Open Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_release"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M022",
+              "to": "M003",
+              "id": "transition-M022-M003",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "On the count-8 tap in open two-hand hold, extend slightly laterally to initiate Side Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_release"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M035",
+              "to": "M036",
+              "id": "transition-M035-M036",
+              "score": 0.98,
+              "extra_counts": 0,
+              "cue": "Complete the half-turn into shadow hold on count 8 of Shadow Entry and ride the shared axis directly into Shadow Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "phrase_safe",
+                "energy_release"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M035",
+              "to": "M038",
+              "id": "transition-M035-M038",
+              "score": 0.92,
+              "extra_counts": 0,
+              "cue": "Establish clear shadow hold on count 8 of Shadow Entry and immediately redirect forward into Shadow Exit on count 1.",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M036",
+              "to": "M036",
+              "id": "transition-M036-M036",
+              "score": 0.89,
+              "extra_counts": 0,
+              "cue": "Settle parallel in shadow hold on count 8 with shared waist connection and continue directly into Shadow Basic on count 1.",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M036",
+              "to": "M038",
+              "id": "transition-M036-M038",
+              "score": 0.95,
+              "extra_counts": 0,
+              "cue": "Finish Shadow Basic aligned on count 8 and open the right hand smoothly to lead Shadow Exit back to open hold on count 1.",
+              "reasons": [
+                "state_match",
+                "phrase_safe",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M038",
+              "to": "M002",
+              "id": "transition-M038-M002",
+              "score": 0.97,
+              "extra_counts": 0,
+              "cue": "Meet both hands cleanly in open two-hand hold on count 8 of Shadow Exit and reset into Open Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_release"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M038",
+              "to": "M003",
+              "id": "transition-M038-M003",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "On the count-8 tap in open two-hand hold, extend slightly laterally to initiate Side Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_release"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M038",
+              "to": "M013",
+              "id": "transition-M038-M013",
+              "score": 0.92,
+              "extra_counts": 0,
+              "cue": "Collect both hands cleanly on count 8 of Shadow Exit and flow straight into Follower Right Turn on count 1.",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M051",
+              "to": "M001",
+              "id": "transition-M051-M001",
+              "score": 0.97,
+              "extra_counts": 0,
+              "cue": "Settle comfortably into closed frame on count 8 of Close the Frame and continue directly into Closed Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "phrase_safe"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M051",
+              "to": "M004",
+              "id": "transition-M051-M004",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "From the count-8 tap in closed hold, shift chest connection softly forward to lead Forward-and-Back Basic on count 1.",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M051",
+              "to": "M035",
+              "id": "transition-M051-M035",
+              "score": 0.86,
+              "extra_counts": 0,
+              "cue": "Arrive securely in closed embrace on count 8 of Close the Frame, then guide directly into Shadow Entry on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M052",
+              "to": "M002",
+              "id": "transition-M052-M002",
+              "score": 0.84,
+              "extra_counts": 0,
+              "cue": "Meet both hands at arm's length on count 8 of Open Break and continue into Open Basic on count 1.",
+              "reasons": [
+                "state_match"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M052",
+              "to": "M003",
+              "id": "transition-M052-M003",
+              "score": 0.92,
+              "extra_counts": 0,
+              "cue": "On the count-8 tap in open two-hand hold, extend slightly laterally to initiate Side Basic on count 1.",
+              "reasons": [
+                "state_match",
+                "phrase_safe"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M052",
+              "to": "M011",
+              "id": "transition-M052-M011",
+              "score": 0.88,
+              "extra_counts": 0,
+              "cue": "Collect both hands cleanly on count 8 in open hold to prepare Leader Right Turn on the next 8-count.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M052",
+              "to": "M013",
+              "id": "transition-M052-M013",
+              "score": 0.95,
+              "extra_counts": 0,
+              "cue": "Establish soft two-hand connection on count 8 of Open Break to lead cleanly into Follower Right Turn on count 1.",
+              "reasons": [
+                "state_match",
+                "phrase_safe",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            },
+            {
+              "from": "M052",
+              "to": "M021",
+              "id": "transition-M052-M021",
+              "score": 0.93,
+              "extra_counts": 0,
+              "cue": "Finish square on count 8 in open two-hand hold and open the slot smoothly for Cross-Body Lead on count 1.",
+              "reasons": [
+                "state_match",
+                "energy_build"
+              ],
+              "reviewed": true,
+              "reviewer": "Rick",
+              "reviewed_at": "2026-12-10"
+            }
+          ]
+        }
+      }
+    ],
+    "checks": [
+      {
+        "id": "graph-check-count-nodes",
+        "statement": "MATCH (x) RETURN count(x) AS n",
+        "params": null,
+        "expectRows": [
+          {
+            "n": 18
+          }
+        ]
+      },
+      {
+        "id": "graph-check-count-relationships",
+        "statement": "MATCH ()-[r]->() RETURN count(r) AS n",
+        "params": null,
+        "expectRows": [
+          {
+            "n": 88
+          }
+        ]
+      },
+      {
+        "id": "graph-check-count-states",
+        "statement": "MATCH (x:State) RETURN count(x) AS n",
+        "params": null,
+        "expectRows": [
+          {
+            "n": 3
+          }
+        ]
+      },
+      {
+        "id": "graph-check-count-moves",
+        "statement": "MATCH (x:Move) RETURN count(x) AS n",
+        "params": null,
+        "expectRows": [
+          {
+            "n": 15
+          }
+        ]
+      },
+      {
+        "id": "graph-check-count-starts-in",
+        "statement": "MATCH (:Move)-[r:STARTS_IN]->(:State) RETURN count(r) AS n",
+        "params": null,
+        "expectRows": [
+          {
+            "n": 15
+          }
+        ]
+      },
+      {
+        "id": "graph-check-count-ends-in",
+        "statement": "MATCH (:Move)-[r:ENDS_IN]->(:State) RETURN count(r) AS n",
+        "params": null,
+        "expectRows": [
+          {
+            "n": 15
+          }
+        ]
+      },
+      {
+        "id": "graph-check-count-can-follow",
+        "statement": "MATCH (:Move)-[r:CAN_FOLLOW]->(:Move) RETURN count(r) AS n",
+        "params": null,
+        "expectRows": [
+          {
+            "n": 58
+          }
+        ]
+      },
+      {
+        "id": "graph-check-boundaries",
+        "statement": "MATCH (entry:State)<-[:STARTS_IN]-(m:Move)-[:ENDS_IN]->(exit:State) RETURN m.id AS move, entry.id AS entry, exit.id AS exit ORDER BY move",
+        "params": null,
+        "expectRows": [
+          {
+            "move": "M001",
+            "entry": "S_CLOSED",
+            "exit": "S_CLOSED"
+          },
+          {
+            "move": "M002",
+            "entry": "S_OPEN_TWO",
+            "exit": "S_OPEN_TWO"
+          },
+          {
+            "move": "M003",
+            "entry": "S_OPEN_TWO",
+            "exit": "S_OPEN_TWO"
+          },
+          {
+            "move": "M004",
+            "entry": "S_CLOSED",
+            "exit": "S_CLOSED"
+          },
+          {
+            "move": "M011",
+            "entry": "S_OPEN_TWO",
+            "exit": "S_OPEN_TWO"
+          },
+          {
+            "move": "M013",
+            "entry": "S_OPEN_TWO",
+            "exit": "S_OPEN_TWO"
+          },
+          {
+            "move": "M014",
+            "entry": "S_OPEN_TWO",
+            "exit": "S_OPEN_TWO"
+          },
+          {
+            "move": "M015",
+            "entry": "S_OPEN_TWO",
+            "exit": "S_OPEN_TWO"
+          },
+          {
+            "move": "M021",
+            "entry": "S_OPEN_TWO",
+            "exit": "S_OPEN_TWO"
+          },
+          {
+            "move": "M022",
+            "entry": "S_OPEN_TWO",
+            "exit": "S_OPEN_TWO"
+          },
+          {
+            "move": "M035",
+            "entry": "S_CLOSED",
+            "exit": "S_SHADOW"
+          },
+          {
+            "move": "M036",
+            "entry": "S_SHADOW",
+            "exit": "S_SHADOW"
+          },
+          {
+            "move": "M038",
+            "entry": "S_SHADOW",
+            "exit": "S_OPEN_TWO"
+          },
+          {
+            "move": "M051",
+            "entry": "S_OPEN_TWO",
+            "exit": "S_CLOSED"
+          },
+          {
+            "move": "M052",
+            "entry": "S_CLOSED",
+            "exit": "S_OPEN_TWO"
+          }
+        ]
+      },
+      {
+        "id": "graph-check-can-follow-pairs",
+        "statement": "MATCH (a:Move)-[t:CAN_FOLLOW]->(b:Move) RETURN t.id AS id, a.id AS source, b.id AS target ORDER BY id",
+        "params": null,
+        "expectRows": [
+          {
+            "id": "transition-M001-M001",
+            "source": "M001",
+            "target": "M001"
+          },
+          {
+            "id": "transition-M001-M004",
+            "source": "M001",
+            "target": "M004"
+          },
+          {
+            "id": "transition-M001-M035",
+            "source": "M001",
+            "target": "M035"
+          },
+          {
+            "id": "transition-M001-M052",
+            "source": "M001",
+            "target": "M052"
+          },
+          {
+            "id": "transition-M002-M002",
+            "source": "M002",
+            "target": "M002"
+          },
+          {
+            "id": "transition-M002-M003",
+            "source": "M002",
+            "target": "M003"
+          },
+          {
+            "id": "transition-M002-M011",
+            "source": "M002",
+            "target": "M011"
+          },
+          {
+            "id": "transition-M002-M013",
+            "source": "M002",
+            "target": "M013"
+          },
+          {
+            "id": "transition-M002-M014",
+            "source": "M002",
+            "target": "M014"
+          },
+          {
+            "id": "transition-M002-M015",
+            "source": "M002",
+            "target": "M015"
+          },
+          {
+            "id": "transition-M002-M021",
+            "source": "M002",
+            "target": "M021"
+          },
+          {
+            "id": "transition-M002-M022",
+            "source": "M002",
+            "target": "M022"
+          },
+          {
+            "id": "transition-M002-M051",
+            "source": "M002",
+            "target": "M051"
+          },
+          {
+            "id": "transition-M003-M002",
+            "source": "M003",
+            "target": "M002"
+          },
+          {
+            "id": "transition-M003-M003",
+            "source": "M003",
+            "target": "M003"
+          },
+          {
+            "id": "transition-M003-M011",
+            "source": "M003",
+            "target": "M011"
+          },
+          {
+            "id": "transition-M003-M013",
+            "source": "M003",
+            "target": "M013"
+          },
+          {
+            "id": "transition-M003-M014",
+            "source": "M003",
+            "target": "M014"
+          },
+          {
+            "id": "transition-M003-M015",
+            "source": "M003",
+            "target": "M015"
+          },
+          {
+            "id": "transition-M003-M021",
+            "source": "M003",
+            "target": "M021"
+          },
+          {
+            "id": "transition-M003-M022",
+            "source": "M003",
+            "target": "M022"
+          },
+          {
+            "id": "transition-M003-M051",
+            "source": "M003",
+            "target": "M051"
+          },
+          {
+            "id": "transition-M004-M001",
+            "source": "M004",
+            "target": "M001"
+          },
+          {
+            "id": "transition-M004-M004",
+            "source": "M004",
+            "target": "M004"
+          },
+          {
+            "id": "transition-M004-M035",
+            "source": "M004",
+            "target": "M035"
+          },
+          {
+            "id": "transition-M004-M052",
+            "source": "M004",
+            "target": "M052"
+          },
+          {
+            "id": "transition-M011-M002",
+            "source": "M011",
+            "target": "M002"
+          },
+          {
+            "id": "transition-M011-M003",
+            "source": "M011",
+            "target": "M003"
+          },
+          {
+            "id": "transition-M011-M013",
+            "source": "M011",
+            "target": "M013"
+          },
+          {
+            "id": "transition-M011-M021",
+            "source": "M011",
+            "target": "M021"
+          },
+          {
+            "id": "transition-M013-M002",
+            "source": "M013",
+            "target": "M002"
+          },
+          {
+            "id": "transition-M013-M003",
+            "source": "M013",
+            "target": "M003"
+          },
+          {
+            "id": "transition-M013-M015",
+            "source": "M013",
+            "target": "M015"
+          },
+          {
+            "id": "transition-M014-M002",
+            "source": "M014",
+            "target": "M002"
+          },
+          {
+            "id": "transition-M014-M003",
+            "source": "M014",
+            "target": "M003"
+          },
+          {
+            "id": "transition-M015-M002",
+            "source": "M015",
+            "target": "M002"
+          },
+          {
+            "id": "transition-M015-M003",
+            "source": "M015",
+            "target": "M003"
+          },
+          {
+            "id": "transition-M015-M021",
+            "source": "M015",
+            "target": "M021"
+          },
+          {
+            "id": "transition-M021-M002",
+            "source": "M021",
+            "target": "M002"
+          },
+          {
+            "id": "transition-M021-M003",
+            "source": "M021",
+            "target": "M003"
+          },
+          {
+            "id": "transition-M021-M022",
+            "source": "M021",
+            "target": "M022"
+          },
+          {
+            "id": "transition-M022-M002",
+            "source": "M022",
+            "target": "M002"
+          },
+          {
+            "id": "transition-M022-M003",
+            "source": "M022",
+            "target": "M003"
+          },
+          {
+            "id": "transition-M035-M036",
+            "source": "M035",
+            "target": "M036"
+          },
+          {
+            "id": "transition-M035-M038",
+            "source": "M035",
+            "target": "M038"
+          },
+          {
+            "id": "transition-M036-M036",
+            "source": "M036",
+            "target": "M036"
+          },
+          {
+            "id": "transition-M036-M038",
+            "source": "M036",
+            "target": "M038"
+          },
+          {
+            "id": "transition-M038-M002",
+            "source": "M038",
+            "target": "M002"
+          },
+          {
+            "id": "transition-M038-M003",
+            "source": "M038",
+            "target": "M003"
+          },
+          {
+            "id": "transition-M038-M013",
+            "source": "M038",
+            "target": "M013"
+          },
+          {
+            "id": "transition-M051-M001",
+            "source": "M051",
+            "target": "M001"
+          },
+          {
+            "id": "transition-M051-M004",
+            "source": "M051",
+            "target": "M004"
+          },
+          {
+            "id": "transition-M051-M035",
+            "source": "M051",
+            "target": "M035"
+          },
+          {
+            "id": "transition-M052-M002",
+            "source": "M052",
+            "target": "M002"
+          },
+          {
+            "id": "transition-M052-M003",
+            "source": "M052",
+            "target": "M003"
+          },
+          {
+            "id": "transition-M052-M011",
+            "source": "M052",
+            "target": "M011"
+          },
+          {
+            "id": "transition-M052-M013",
+            "source": "M052",
+            "target": "M013"
+          },
+          {
+            "id": "transition-M052-M021",
+            "source": "M052",
+            "target": "M021"
+          }
+        ]
+      },
+      {
+        "id": "graph-check-can-follow-rules",
+        "statement": "MATCH (a:Move)-[t:CAN_FOLLOW]->(b:Move), (a)-[:ENDS_IN]->(x:State), (b)-[:STARTS_IN]->(y:State) WHERE x.id <> y.id OR t.extra_counts <> 0 OR t.reviewed <> true OR t.cue IS NULL OR a.reviewed <> true OR b.reviewed <> true OR x.reviewed <> true RETURN count(t) AS violations",
+        "params": null,
+        "expectRows": [
+          {
+            "violations": 0
+          }
+        ]
+      }
+    ]
+  }
+}

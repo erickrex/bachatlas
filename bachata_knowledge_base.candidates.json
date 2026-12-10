@@ -1,0 +1,608 @@
+{
+  "knowledge_base": {
+    "id": "bachatlas-move-graph",
+    "name": "BachAtlas bachata move and transition knowledge base",
+    "version": "0.3.1",
+    "language": "en",
+    "move_count": 66,
+    "status": "synthetic_seed_data",
+    "derived_from": {
+      "file": "bachata_knowledge_base.example.json",
+      "version": "0.1.0",
+      "sha256": "90d2f644d84cb296f7904186ba9ee43f1f317c94230e3ac7db8f8176d22d8d34",
+      "note": "Move IDs M001-M050 keep their seed IDs. M051-M066 are new."
+    },
+    "review": {
+      "reviewer": "Kiro (AI assistant), on the project owner's instruction",
+      "date": "2026-11-29",
+      "kind": "Synthetic self-review for graph consistency. Produces review candidates, not release approvals.",
+      "instructor_reviewed": false
+    },
+    "description": "Synthetic candidate catalog for BachAtlas. Each move is a node; ordered_next lists the candidate pairs a reviewer may approve. Nothing in this file is a release approval.",
+    "important_notice": "Move names and technique vary by school and region. States model one normalized reference at an eight-count boundary. Levels, safety notes and scores are synthetic and have not been reviewed by a qualified bachata instructor. This is a practice aid, not instruction.",
+    "rights_notice": "This file references no footage, music or performer likenesses.",
+    "created_for": "BachAtlas (Relate by Neo4j Hackathon entry)",
+    "conventions": {
+      "boundary": "At every move boundary (after count 8) the leader's weight is on the right foot and the follower's on the left. States store this explicitly; only the final pose differs.",
+      "durations": "Moves are 8 or 16 counts and start on count 1 of an eight-count. A 16-count move must not cross a song-section boundary.",
+      "transitions": "A move may follow another only through a listed ordered_next pair. Matching states are necessary but never sufficient. Hand and position changes are explicit 8-count moves, so every candidate pair proposes 0 extra counts. The 11 seed pairs that had 2 extra counts are listed in changes_from_seed and stay pending until reviewed.",
+      "levels": "Every state a level can enter has a way out at the same level or below, except the terminal state.",
+      "basic_connections": "Open-Two, Closed and Cross-hand have beginner basics: M002 and M003 in Open-Two, M001, M004 and M005 in Closed, M053 in Cross-hand. Every move ending in one of these holds may hand over to each of its beginner basics, and each of them may lead into any move starting in the same hold. The intermediate M006 Syncopated Basic is not a hub. Single-hand, hammerlock, wrap, shadow and side-by-side have no basic, so moves there connect only through curated pairs. Generated handovers score 0.84 and generated lead-ins 0.80. Apart from them, only the five awkward pairs and three pairs into closing poses (0.82 and 0.83) score below 0.84."
+    }
+  },
+  "edge_tuple_schema": [
+    "target_move_id",
+    "compatibility_score_0_to_1",
+    "extra_counts",
+    "reason_codes"
+  ],
+  "reason_code_definitions": {
+    "state_match": {
+      "source": "computed",
+      "meaning": "The source exit state equals the target entry state."
+    },
+    "energy_build": {
+      "source": "computed",
+      "meaning": "The target's energy is higher than the source's."
+    },
+    "energy_release": {
+      "source": "computed",
+      "meaning": "The target's energy is lower than the source's."
+    },
+    "terminal": {
+      "source": "computed",
+      "meaning": "The target ends the routine."
+    },
+    "phrase_safe": {
+      "source": "curated",
+      "meaning": "The pair resolves cleanly at an eight-count boundary."
+    },
+    "accent_ready": {
+      "source": "curated",
+      "meaning": "The target offers a clear moment to hit a musical accent."
+    },
+    "awkward": {
+      "source": "curated",
+      "meaning": "Valid by state, but the lead is unclear or the flow stalls. Kept with a low score so planners can rank it down."
+    }
+  },
+  "vocabularies": {
+    "musical_fit": {
+      "intro": "Opening bars, usually guitar only.",
+      "derecho": "Main verse and chorus groove.",
+      "majao": "Calmer bridge section; suits connection and body movement.",
+      "mambo": "High-energy instrumental section driven by guira and bongo.",
+      "outro": "Last phrases and final hit."
+    },
+    "musical_moments": {
+      "phrase_start": "Works on the first eight-count of a phrase.",
+      "accent": "Has a clear point to hit an accent, usually count 8.",
+      "sustained": "Suits a held note or a stop in the music.",
+      "phrase_end": "Resolves well on the last eight-count of a phrase.",
+      "song_end": "Can end the song."
+    }
+  },
+  "canonical_states": [
+    {"id":"S_OPEN_TWO","name":"Open, two hands","hold":"open_two_hand","relative_position":"facing_each_other","leader_weight_foot":"right","follower_weight_foot":"left","leader_facing":"down_slot","follower_facing":"up_slot","hand_connections":["leader_left_to_follower_right","leader_right_to_follower_left"],"arm_configuration":"both_arms_forward","distance":"medium","description":"Partners face each other at arm's length, holding both hands."},
+    {"id":"S_OPEN_SINGLE","name":"Open, one hand","hold":"single_hand","relative_position":"facing_each_other","leader_weight_foot":"right","follower_weight_foot":"left","leader_facing":"down_slot","follower_facing":"up_slot","hand_connections":["leader_left_to_follower_right"],"arm_configuration":"one_arm_forward","distance":"medium","description":"Partners face each other, connected only by the leader's left and the follower's right hand."},
+    {"id":"S_CLOSED","name":"Closed","hold":"closed","relative_position":"facing_each_other","leader_weight_foot":"right","follower_weight_foot":"left","leader_facing":"down_slot","follower_facing":"up_slot","hand_connections":["leader_left_to_follower_right","leader_right_on_follower_back","follower_left_on_leader_shoulder"],"arm_configuration":"closed_frame","distance":"close","description":"Close embrace: one pair of hands joined, the leader's right hand on the follower's back."},
+    {"id":"S_CROSS_HAND","name":"Cross-hand","hold":"cross_hand","relative_position":"facing_each_other","leader_weight_foot":"right","follower_weight_foot":"left","leader_facing":"down_slot","follower_facing":"up_slot","hand_connections":["leader_right_to_follower_right_on_top","leader_left_to_follower_left_below"],"arm_configuration":"arms_crossed_right_over_left","distance":"medium","description":"Partners face each other with crossed hands, right hands on top."},
+    {"id":"S_HAMMERLOCK","name":"Hammerlock","hold":"hammerlock","relative_position":"offset_same_direction","leader_weight_foot":"right","follower_weight_foot":"left","leader_facing":"down_slot","follower_facing":"down_slot","hand_connections":["leader_right_to_follower_right_behind_follower_back","leader_left_to_follower_left_in_front"],"arm_configuration":"follower_right_arm_folded_behind_back","distance":"close","description":"The follower's right arm is folded behind her back, held by the leader's right hand."},
+    {"id":"S_WRAP","name":"Wrap (cuddle)","hold":"wrap","relative_position":"follower_at_leader_right_side","leader_weight_foot":"right","follower_weight_foot":"left","leader_facing":"down_slot","follower_facing":"down_slot","hand_connections":["leader_left_to_follower_right_across_follower_front","leader_right_to_follower_left_at_follower_waist"],"arm_configuration":"follower_arms_crossed_in_front","distance":"close","description":"The follower stands at the leader's right side with her arms crossed in front of her body."},
+    {"id":"S_SHADOW","name":"Shadow","hold":"shadow","relative_position":"follower_in_front_same_direction","leader_weight_foot":"right","follower_weight_foot":"left","leader_facing":"down_slot","follower_facing":"down_slot","hand_connections":["leader_right_on_follower_waist","leader_left_to_follower_left_low"],"arm_configuration":"leader_arms_around_follower_waist","distance":"close","description":"The follower stands in front of the leader, both facing the same way."},
+    {"id":"S_SIDE_BY_SIDE","name":"Side by side","hold":"side_by_side","relative_position":"side_by_side","leader_weight_foot":"right","follower_weight_foot":"left","leader_facing":"down_slot","follower_facing":"down_slot","hand_connections":["leader_left_to_follower_right"],"arm_configuration":"inside_arms_joined","distance":"medium","description":"Partners stand next to each other facing the same way, inside hands joined."},
+    {"id":"S_FREE_POSE","name":"Final pose","hold":"none","relative_position":"offset_same_direction","leader_weight_foot":"split","follower_weight_foot":"split","leader_facing":"diagonal","follower_facing":"diagonal","hand_connections":["no_hand_connection"],"arm_configuration":"free","distance":"medium","terminal":true,"description":"End of the routine. No move starts here."}
+  ],
+  "moves": [
+    {
+      "id":"M001","name":"Closed Basic","family":"basic","styles":["traditional","moderna","sensual"],"difficulty":"beginner","duration_beats":8,"energy":"low","entry_state":"S_CLOSED","exit_state":"S_CLOSED","tags":["foundation","reset","phrase_safe"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"low","upper_body_isolation":"none"},"musical_fit":["intro","derecho"],"musical_moments":[],"safety":{"level":"low","prerequisites":[]},
+      "ordered_next":[["M004",0.97,0,["state_match","phrase_safe"]],["M007",0.95,0,["state_match","accent_ready","energy_build"]],["M052",0.94,0,["state_match","phrase_safe"]],["M044",0.91,0,["state_match","energy_build"]],["M045",0.88,0,["state_match","energy_build"]],["M060",0.85,0,["state_match","accent_ready","energy_build"]],["M001",0.84,0,["state_match"]],["M005",0.84,0,["state_match"]],["M065",0.82,0,["state_match","phrase_safe","terminal"]],["M035",0.8,0,["state_match","energy_build"]],["M046",0.8,0,["state_match","energy_build"]],["M047",0.8,0,["state_match"]],["M063",0.8,0,["state_match","energy_build"]],["M048",0.3,0,["state_match","energy_build","awkward"]]]
+    },
+    {
+      "id":"M002","name":"Open Basic","family":"basic","styles":["traditional","moderna","fusion"],"difficulty":"beginner","duration_beats":8,"energy":"low","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["foundation","reset","versatile"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"low","upper_body_isolation":"none"},"musical_fit":["intro","derecho"],"musical_moments":[],"safety":{"level":"low","prerequisites":[]},
+      "ordered_next":[["M003",0.98,0,["state_match","phrase_safe"]],["M013",0.95,0,["state_match","energy_build"]],["M021",0.93,0,["state_match","energy_build"]],["M019",0.92,0,["state_match","energy_build"]],["M051",0.92,0,["state_match","phrase_safe"]],["M030",0.89,0,["state_match","phrase_safe"]],["M064",0.86,0,["state_match","energy_build"]],["M002",0.84,0,["state_match"]],["M050",0.84,0,["state_match","phrase_safe","terminal"]],["M006",0.8,0,["state_match","energy_build"]],["M008",0.8,0,["state_match","energy_build"]],["M009",0.8,0,["state_match","energy_build"]],["M010",0.8,0,["state_match","energy_build"]],["M011",0.8,0,["state_match","energy_build"]],["M012",0.8,0,["state_match","energy_build"]],["M014",0.8,0,["state_match","energy_build"]],["M015",0.8,0,["state_match","energy_build"]],["M016",0.8,0,["state_match","energy_build"]],["M017",0.8,0,["state_match","energy_build"]],["M018",0.8,0,["state_match","energy_build"]],["M022",0.8,0,["state_match","energy_build"]],["M023",0.8,0,["state_match","energy_build"]],["M025",0.8,0,["state_match","energy_build"]],["M039",0.8,0,["state_match","energy_build"]],["M042",0.8,0,["state_match","energy_build"]],["M043",0.8,0,["state_match","energy_build"]],["M049",0.8,0,["state_match","energy_build"]]]
+    },
+    {
+      "id":"M003","name":"Side Basic","family":"basic","styles":["traditional","moderna"],"difficulty":"beginner","duration_beats":8,"energy":"low","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["lateral","foundation","reset"],
+      "motion":{"travel":"medium","rotation":"none","footwork_complexity":"low","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":[],"safety":{"level":"low","prerequisites":[]},
+      "ordered_next":[["M008",0.96,0,["state_match","phrase_safe","energy_build"]],["M011",0.93,0,["state_match","energy_build"]],["M051",0.9,0,["state_match","phrase_safe"]],["M039",0.88,0,["state_match","energy_build"]],["M002",0.84,0,["state_match"]],["M003",0.84,0,["state_match"]],["M006",0.8,0,["state_match","energy_build"]],["M009",0.8,0,["state_match","energy_build"]],["M010",0.8,0,["state_match","energy_build"]],["M012",0.8,0,["state_match","energy_build"]],["M013",0.8,0,["state_match","energy_build"]],["M014",0.8,0,["state_match","energy_build"]],["M015",0.8,0,["state_match","energy_build"]],["M016",0.8,0,["state_match","energy_build"]],["M017",0.8,0,["state_match","energy_build"]],["M018",0.8,0,["state_match","energy_build"]],["M019",0.8,0,["state_match","energy_build"]],["M021",0.8,0,["state_match","energy_build"]],["M022",0.8,0,["state_match","energy_build"]],["M023",0.8,0,["state_match","energy_build"]],["M025",0.8,0,["state_match","energy_build"]],["M030",0.8,0,["state_match"]],["M042",0.8,0,["state_match","energy_build"]],["M043",0.8,0,["state_match","energy_build"]],["M049",0.8,0,["state_match","energy_build"]],["M050",0.8,0,["state_match","terminal"]],["M064",0.8,0,["state_match","energy_build"]]]
+    },
+    {
+      "id":"M004","name":"Forward-and-Back Basic","family":"basic","styles":["traditional","moderna"],"difficulty":"beginner","duration_beats":8,"energy":"low","entry_state":"S_CLOSED","exit_state":"S_CLOSED","tags":["linear","connection","reset"],
+      "motion":{"travel":"medium","rotation":"none","footwork_complexity":"low","upper_body_isolation":"none"},"musical_fit":["derecho","majao"],"musical_moments":["sustained"],"safety":{"level":"low","prerequisites":[]},
+      "ordered_next":[["M005",0.95,0,["state_match","phrase_safe"]],["M046",0.92,0,["state_match","accent_ready","energy_build"]],["M052",0.9,0,["state_match","phrase_safe"]],["M035",0.87,0,["state_match","energy_build"]],["M001",0.84,0,["state_match"]],["M004",0.84,0,["state_match"]],["M007",0.8,0,["state_match","energy_build"]],["M044",0.8,0,["state_match","energy_build"]],["M045",0.8,0,["state_match","energy_build"]],["M047",0.8,0,["state_match"]],["M048",0.8,0,["state_match","energy_build"]],["M060",0.8,0,["state_match","energy_build"]],["M063",0.8,0,["state_match","energy_build"]],["M065",0.8,0,["state_match","terminal"]]]
+    },
+    {
+      "id":"M005","name":"Box Basic","family":"basic","styles":["traditional","moderna"],"difficulty":"beginner","duration_beats":8,"energy":"low","entry_state":"S_CLOSED","exit_state":"S_CLOSED","tags":["compact","direction_change","foundation"],
+      "motion":{"travel":"low","rotation":"clockwise","rotation_degrees":90,"footwork_complexity":"low","upper_body_isolation":"none"},"musical_fit":["derecho","majao"],"musical_moments":[],"safety":{"level":"low","prerequisites":[]},
+      "ordered_next":[["M001",0.97,0,["state_match"]],["M047",0.9,0,["state_match","accent_ready"]],["M044",0.89,0,["state_match","energy_build"]],["M052",0.88,0,["state_match"]],["M004",0.84,0,["state_match"]],["M005",0.84,0,["state_match"]],["M007",0.8,0,["state_match","energy_build"]],["M035",0.8,0,["state_match","energy_build"]],["M045",0.8,0,["state_match","energy_build"]],["M046",0.8,0,["state_match","energy_build"]],["M048",0.8,0,["state_match","energy_build"]],["M060",0.8,0,["state_match","energy_build"]],["M063",0.8,0,["state_match","energy_build"]],["M065",0.8,0,["state_match","terminal"]]]
+    },
+    {
+      "id":"M006","name":"Syncopated Basic","family":"basic","styles":["moderna","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["syncopation","rhythmic","footwork"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho","mambo"],"musical_moments":["accent"],"safety":{"level":"low","prerequisites":["stable_basic_timing"]},
+      "ordered_next":[["M009",0.94,0,["state_match","energy_build"]],["M015",0.91,0,["state_match","phrase_safe"]],["M002",0.9,0,["state_match","energy_release"]],["M003",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M007","name":"Basic with Hip Accent","family":"basic_variation","styles":["traditional","sensual"],"difficulty":"beginner","duration_beats":8,"energy":"medium","entry_state":"S_CLOSED","exit_state":"S_CLOSED","tags":["hip_accent","count_four","count_eight"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"low","upper_body_isolation":"low"},"musical_fit":["derecho"],"musical_moments":["accent"],"safety":{"level":"low","prerequisites":[]},
+      "ordered_next":[["M046",0.95,0,["state_match","accent_ready"]],["M001",0.94,0,["state_match","energy_release"]],["M060",0.88,0,["state_match","accent_ready"]],["M045",0.87,0,["state_match"]],["M004",0.84,0,["state_match","energy_release"]],["M005",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M008","name":"Basic with Tap Variation","family":"basic_variation","styles":["traditional","moderna"],"difficulty":"beginner","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["tap","rhythmic","footwork"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho","mambo"],"musical_moments":["accent"],"safety":{"level":"low","prerequisites":["stable_basic_timing"]},
+      "ordered_next":[["M010",0.94,0,["state_match","energy_build"]],["M013",0.92,0,["state_match","phrase_safe"]],["M003",0.91,0,["state_match","energy_release"]],["M002",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M009","name":"Mambo Basic","family":"footwork","styles":["traditional","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"high","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["mambo","syncopation","footwork"],
+      "motion":{"travel":"medium","rotation":"none","footwork_complexity":"high","upper_body_isolation":"low"},"musical_fit":["derecho","mambo"],"musical_moments":[],"safety":{"level":"low","prerequisites":["syncopated_timing"]},
+      "ordered_next":[["M010",0.93,0,["state_match"]],["M064",0.9,0,["state_match"]],["M049",0.89,0,["state_match"]],["M002",0.88,0,["state_match","energy_release"]],["M003",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M010","name":"Dominican Basic","family":"footwork","styles":["traditional"],"difficulty":"intermediate","duration_beats":8,"energy":"high","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["dominican","footwork","rhythmic"],
+      "motion":{"travel":"medium","rotation":"none","footwork_complexity":"high","upper_body_isolation":"low"},"musical_fit":["derecho","mambo"],"musical_moments":[],"safety":{"level":"low","prerequisites":["stable_basic_timing","syncopated_timing"]},
+      "ordered_next":[["M042",0.91,0,["state_match","energy_release"]],["M011",0.9,0,["state_match","energy_release"]],["M003",0.89,0,["state_match","energy_release"]],["M064",0.88,0,["state_match"]],["M002",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M011","name":"Leader Right Turn","family":"turn","styles":["traditional","moderna"],"difficulty":"beginner","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["leader_turn","clockwise","spot_turn"],
+      "motion":{"travel":"low","rotation":"clockwise","rotation_degrees":360,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":["accent"],"safety":{"level":"low","prerequisites":["leader_spotting"]},
+      "ordered_next":[["M013",0.96,0,["state_match","phrase_safe"]],["M012",0.93,0,["state_match","phrase_safe"]],["M021",0.91,0,["state_match"]],["M002",0.9,0,["state_match","energy_release"]],["M003",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M012","name":"Leader Left Turn","family":"turn","styles":["traditional","moderna"],"difficulty":"beginner","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["leader_turn","counterclockwise","spot_turn"],
+      "motion":{"travel":"low","rotation":"counterclockwise","rotation_degrees":360,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":["accent"],"safety":{"level":"low","prerequisites":["leader_spotting"]},
+      "ordered_next":[["M014",0.96,0,["state_match","phrase_safe"]],["M023",0.91,0,["state_match","energy_build"]],["M003",0.89,0,["state_match","energy_release"]],["M002",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M013","name":"Follower Right Turn","family":"turn","styles":["traditional","moderna","sensual"],"difficulty":"beginner","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["follower_turn","clockwise","spot_turn"],
+      "motion":{"travel":"low","rotation":"clockwise","rotation_degrees":360,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":["accent"],"safety":{"level":"low","prerequisites":["follower_spotting"]},
+      "ordered_next":[["M015",0.95,0,["state_match"]],["M025",0.92,0,["state_match"]],["M002",0.91,0,["state_match","energy_release"]],["M017",0.86,0,["state_match","accent_ready","energy_build"]],["M003",0.84,0,["state_match","energy_release"]],["M050",0.82,0,["state_match","accent_ready","energy_release","terminal"]]]
+    },
+    {
+      "id":"M014","name":"Follower Left Turn","family":"turn","styles":["traditional","moderna"],"difficulty":"beginner","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["follower_turn","counterclockwise","spot_turn"],
+      "motion":{"travel":"low","rotation":"counterclockwise","rotation_degrees":360,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":["accent"],"safety":{"level":"low","prerequisites":["follower_spotting"]},
+      "ordered_next":[["M016",0.95,0,["state_match"]],["M003",0.9,0,["state_match","energy_release"]],["M030",0.89,0,["state_match","phrase_safe","energy_release"]],["M018",0.85,0,["state_match","accent_ready","energy_build"]],["M002",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M015","name":"Inside Turn","family":"turn","styles":["moderna","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["inside_turn","follower_turn","direction_change"],
+      "motion":{"travel":"medium","rotation":"counterclockwise","rotation_degrees":360,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":[],"safety":{"level":"low","prerequisites":["follower_spotting","clear_lead_path"]},
+      "ordered_next":[["M021",0.94,0,["state_match"]],["M025",0.91,0,["state_match"]],["M006",0.88,0,["state_match"]],["M002",0.84,0,["state_match","energy_release"]],["M003",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M016","name":"Outside Turn","family":"turn","styles":["moderna","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["outside_turn","follower_turn","direction_change"],
+      "motion":{"travel":"medium","rotation":"clockwise","rotation_degrees":360,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":[],"safety":{"level":"low","prerequisites":["follower_spotting","clear_lead_path"]},
+      "ordered_next":[["M023",0.94,0,["state_match","energy_build"]],["M039",0.89,0,["state_match"]],["M002",0.88,0,["state_match","energy_release"]],["M003",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M017","name":"Follower Double Right Turn","family":"turn","styles":["moderna","fusion"],"difficulty":"advanced","duration_beats":8,"energy":"high","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["double_turn","follower_turn","clockwise"],
+      "motion":{"travel":"low","rotation":"clockwise","rotation_degrees":720,"footwork_complexity":"high","upper_body_isolation":"none"},"musical_fit":["derecho","mambo"],"musical_moments":["accent"],"safety":{"level":"moderate","prerequisites":["advanced_spotting","stable_axis","clear_floor"]},
+      "ordered_next":[["M002",0.93,0,["state_match","energy_release"]],["M021",0.88,0,["state_match","energy_release"]],["M003",0.84,0,["state_match","energy_release"]],["M050",0.84,0,["state_match","energy_release","terminal"]],["M018",0.35,0,["state_match","awkward"]]]
+    },
+    {
+      "id":"M018","name":"Follower Double Left Turn","family":"turn","styles":["moderna","fusion"],"difficulty":"advanced","duration_beats":8,"energy":"high","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["double_turn","follower_turn","counterclockwise"],
+      "motion":{"travel":"low","rotation":"counterclockwise","rotation_degrees":720,"footwork_complexity":"high","upper_body_isolation":"none"},"musical_fit":["derecho","mambo"],"musical_moments":["accent"],"safety":{"level":"moderate","prerequisites":["advanced_spotting","stable_axis","clear_floor"]},
+      "ordered_next":[["M003",0.92,0,["state_match","energy_release"]],["M023",0.87,0,["state_match"]],["M002",0.84,0,["state_match","energy_release"]],["M050",0.83,0,["state_match","energy_release","terminal"]]]
+    },
+    {
+      "id":"M019","name":"Spot Turn to Single Hand","family":"turn","styles":["moderna","fusion"],"difficulty":"beginner","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_SINGLE","tags":["spot_turn","single_hand","setup"],
+      "motion":{"travel":"low","rotation":"clockwise","rotation_degrees":360,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":["accent"],"safety":{"level":"low","prerequisites":["follower_spotting"]},
+      "ordered_next":[["M020",0.98,0,["state_match","phrase_safe","energy_release"]],["M055",0.94,0,["state_match"]],["M024",0.93,0,["state_match"]]]
+    },
+    {
+      "id":"M020","name":"Single-Hand Return","family":"hand_change","styles":["traditional","moderna","fusion"],"difficulty":"beginner","duration_beats":8,"energy":"low","entry_state":"S_OPEN_SINGLE","exit_state":"S_OPEN_TWO","tags":["single_hand","reconnect","reset"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"low","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":["phrase_end"],"safety":{"level":"low","prerequisites":[]},
+      "ordered_next":[["M002",0.98,0,["state_match"]],["M013",0.93,0,["state_match","energy_build"]],["M051",0.9,0,["state_match"]],["M030",0.89,0,["state_match","phrase_safe"]],["M003",0.84,0,["state_match"]]]
+    },
+    {
+      "id":"M021","name":"Cross-Body Lead","family":"traveling_pattern","styles":["moderna","fusion"],"difficulty":"beginner","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["cross_body","slot_change","travel"],
+      "motion":{"travel":"high","rotation":"counterclockwise","rotation_degrees":180,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":[],"safety":{"level":"low","prerequisites":["clear_floor","slot_awareness"]},
+      "ordered_next":[["M022",0.96,0,["state_match","energy_build"]],["M023",0.94,0,["state_match","energy_build"]],["M042",0.9,0,["state_match","phrase_safe"]],["M002",0.84,0,["state_match","energy_release"]],["M003",0.84,0,["state_match","energy_release"]],["M021",0.5,0,["state_match","awkward"]]]
+    },
+    {
+      "id":"M022","name":"Cross-Body Inside Turn","family":"traveling_turn","styles":["moderna","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"high","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["cross_body","inside_turn","travel"],
+      "motion":{"travel":"high","rotation":"counterclockwise","rotation_degrees":360,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho","mambo"],"musical_moments":["accent"],"safety":{"level":"low","prerequisites":["clear_floor","follower_spotting"]},
+      "ordered_next":[["M049",0.93,0,["state_match"]],["M002",0.9,0,["state_match","energy_release"]],["M025",0.86,0,["state_match","energy_release"]],["M003",0.84,0,["state_match","energy_release"]],["M011",0.45,0,["state_match","energy_release","awkward"]]]
+    },
+    {
+      "id":"M023","name":"Cross-Body Outside Turn","family":"traveling_turn","styles":["moderna","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"high","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["cross_body","outside_turn","travel"],
+      "motion":{"travel":"high","rotation":"clockwise","rotation_degrees":360,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho","mambo"],"musical_moments":["accent"],"safety":{"level":"low","prerequisites":["clear_floor","follower_spotting"]},
+      "ordered_next":[["M049",0.92,0,["state_match"]],["M003",0.9,0,["state_match","energy_release"]],["M039",0.86,0,["state_match","energy_release"]],["M002",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M024","name":"Copa Variation","family":"traveling_pattern","styles":["moderna","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_SINGLE","exit_state":"S_OPEN_SINGLE","tags":["copa","direction_change","single_hand"],
+      "motion":{"travel":"medium","rotation":"counterclockwise","rotation_degrees":180,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho","mambo"],"musical_moments":[],"safety":{"level":"low","prerequisites":["clear_lead_path"]},
+      "ordered_next":[["M020",0.96,0,["state_match","energy_release"]],["M024",0.86,0,["state_match","phrase_safe"]],["M057",0.86,0,["state_match"]]]
+    },
+    {
+      "id":"M025","name":"Wrap Entry","family":"wrap","styles":["moderna","sensual"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_TWO","exit_state":"S_WRAP","tags":["wrap","position_change","connection"],
+      "motion":{"travel":"low","rotation":"clockwise","rotation_degrees":180,"footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho"],"musical_moments":["phrase_start"],"safety":{"level":"moderate","prerequisites":["comfortable_shoulder_range","clear_hand_path"]},
+      "ordered_next":[["M026",0.98,0,["state_match","phrase_safe","energy_release"]],["M027",0.95,0,["state_match"]],["M029",0.91,0,["state_match"]]]
+    },
+    {
+      "id":"M026","name":"Wrap Basic","family":"wrap","styles":["moderna","sensual"],"difficulty":"intermediate","duration_beats":8,"energy":"low","entry_state":"S_WRAP","exit_state":"S_WRAP","tags":["wrap","basic","connection"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"low","upper_body_isolation":"low"},"musical_fit":["derecho","majao"],"musical_moments":["sustained"],"safety":{"level":"moderate","prerequisites":["comfortable_shoulder_range"]},
+      "ordered_next":[["M027",0.98,0,["state_match","phrase_safe","energy_build"]],["M029",0.94,0,["state_match","energy_build"]],["M056",0.92,0,["state_match","energy_build"]],["M026",0.89,0,["state_match"]]]
+    },
+    {
+      "id":"M027","name":"Unwrap","family":"wrap","styles":["moderna","sensual"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_WRAP","exit_state":"S_OPEN_TWO","tags":["unwrap","release","turn"],
+      "motion":{"travel":"medium","rotation":"counterclockwise","rotation_degrees":360,"footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho"],"musical_moments":["accent","phrase_end"],"safety":{"level":"moderate","prerequisites":["clear_hand_path","follower_spotting"]},
+      "ordered_next":[["M002",0.97,0,["state_match","energy_release"]],["M021",0.92,0,["state_match"]],["M030",0.87,0,["state_match","phrase_safe","energy_release"]],["M003",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M028","name":"Cuddle Entry","family":"wrap","styles":["moderna","sensual"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_CROSS_HAND","exit_state":"S_WRAP","tags":["cuddle","wrap","cross_hand"],
+      "motion":{"travel":"low","rotation":"clockwise","rotation_degrees":180,"footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho","majao"],"musical_moments":[],"safety":{"level":"moderate","prerequisites":["comfortable_shoulder_range","clear_hand_path"]},
+      "ordered_next":[["M026",0.97,0,["state_match","energy_release"]],["M029",0.95,0,["state_match","phrase_safe"]],["M027",0.91,0,["state_match"]]]
+    },
+    {
+      "id":"M029","name":"Cuddle Exit","family":"wrap","styles":["moderna","sensual"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_WRAP","exit_state":"S_OPEN_TWO","tags":["cuddle","exit","release"],
+      "motion":{"travel":"medium","rotation":"counterclockwise","rotation_degrees":180,"footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho"],"musical_moments":["accent","phrase_end"],"safety":{"level":"moderate","prerequisites":["clear_hand_path"]},
+      "ordered_next":[["M002",0.97,0,["state_match","energy_release"]],["M013",0.92,0,["state_match"]],["M039",0.87,0,["state_match"]],["M003",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M030","name":"Cross-Hand Change","family":"hand_change","styles":["moderna","fusion"],"difficulty":"beginner","duration_beats":8,"energy":"low","entry_state":"S_OPEN_TWO","exit_state":"S_CROSS_HAND","tags":["cross_hand","setup","connection_change"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"low","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":[],"safety":{"level":"low","prerequisites":[]},
+      "ordered_next":[["M031",0.97,0,["state_match","energy_build"]],["M053",0.96,0,["state_match","phrase_safe"]],["M034",0.95,0,["state_match","phrase_safe","energy_build"]],["M028",0.92,0,["state_match","energy_build"]]]
+    },
+    {
+      "id":"M031","name":"Hammerlock Entry","family":"hammerlock","styles":["moderna","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_CROSS_HAND","exit_state":"S_HAMMERLOCK","tags":["hammerlock","entry","arm_path"],
+      "motion":{"travel":"low","rotation":"clockwise","rotation_degrees":180,"footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho"],"musical_moments":["phrase_start"],"safety":{"level":"moderate","prerequisites":["comfortable_shoulder_range","no_forced_rotation"]},
+      "ordered_next":[["M032",0.98,0,["state_match","phrase_safe","energy_release"]],["M033",0.95,0,["state_match"]]]
+    },
+    {
+      "id":"M032","name":"Hammerlock Basic","family":"hammerlock","styles":["moderna","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"low","entry_state":"S_HAMMERLOCK","exit_state":"S_HAMMERLOCK","tags":["hammerlock","basic","connection"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"low","upper_body_isolation":"low"},"musical_fit":["derecho","majao"],"musical_moments":["sustained"],"safety":{"level":"moderate","prerequisites":["comfortable_shoulder_range","no_forced_rotation"]},
+      "ordered_next":[["M033",0.98,0,["state_match","phrase_safe","energy_build"]],["M058",0.93,0,["state_match","energy_build"]],["M032",0.88,0,["state_match"]]]
+    },
+    {
+      "id":"M033","name":"Hammerlock Exit","family":"hammerlock","styles":["moderna","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_HAMMERLOCK","exit_state":"S_OPEN_TWO","tags":["hammerlock","exit","release"],
+      "motion":{"travel":"medium","rotation":"counterclockwise","rotation_degrees":180,"footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho"],"musical_moments":["accent","phrase_end"],"safety":{"level":"moderate","prerequisites":["comfortable_shoulder_range","clear_hand_path"]},
+      "ordered_next":[["M002",0.97,0,["state_match","energy_release"]],["M021",0.91,0,["state_match"]],["M013",0.89,0,["state_match"]],["M003",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M034","name":"Pretzel Sequence","family":"hand_pattern","styles":["moderna","fusion"],"difficulty":"advanced","duration_beats":16,"energy":"high","entry_state":"S_CROSS_HAND","exit_state":"S_CROSS_HAND","tags":["pretzel","hand_pattern","multi_turn"],
+      "motion":{"travel":"medium","rotation":"mixed","rotation_degrees":720,"footwork_complexity":"high","upper_body_isolation":"low"},"musical_fit":["derecho","mambo"],"musical_moments":[],"safety":{"level":"moderate","prerequisites":["clear_hand_path","advanced_turn_control","comfortable_shoulder_range"]},
+      "ordered_next":[["M031",0.91,0,["state_match","phrase_safe","energy_release"]],["M054",0.9,0,["state_match","phrase_safe","energy_release"]],["M028",0.89,0,["state_match","energy_release"]],["M053",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M035","name":"Shadow Entry","family":"shadow","styles":["sensual","moderna"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_CLOSED","exit_state":"S_SHADOW","tags":["shadow","entry","position_change"],
+      "motion":{"travel":"low","rotation":"clockwise","rotation_degrees":180,"footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho"],"musical_moments":["phrase_start"],"safety":{"level":"moderate","prerequisites":["clear_hand_path","shared_axis_awareness"]},
+      "ordered_next":[["M036",0.98,0,["state_match","phrase_safe","energy_release"]],["M037",0.94,0,["state_match","energy_build"]],["M038",0.92,0,["state_match"]]]
+    },
+    {
+      "id":"M036","name":"Shadow Basic","family":"shadow","styles":["sensual","moderna"],"difficulty":"intermediate","duration_beats":8,"energy":"low","entry_state":"S_SHADOW","exit_state":"S_SHADOW","tags":["shadow","basic","connection"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"low","upper_body_isolation":"low"},"musical_fit":["derecho","majao"],"musical_moments":["sustained"],"safety":{"level":"moderate","prerequisites":["shared_axis_awareness"]},
+      "ordered_next":[["M037",0.96,0,["state_match","energy_build"]],["M038",0.95,0,["state_match","phrase_safe","energy_build"]],["M059",0.93,0,["state_match","phrase_safe","energy_build"]],["M036",0.89,0,["state_match"]],["M062",0.86,0,["state_match","accent_ready","energy_build"]],["M066",0.84,0,["state_match","energy_build"]]]
+    },
+    {
+      "id":"M037","name":"Shadow Turn","family":"shadow","styles":["sensual","moderna"],"difficulty":"advanced","duration_beats":8,"energy":"high","entry_state":"S_SHADOW","exit_state":"S_SHADOW","tags":["shadow","turn","shared_axis"],
+      "motion":{"travel":"medium","rotation":"clockwise","rotation_degrees":360,"footwork_complexity":"high","upper_body_isolation":"medium"},"musical_fit":["derecho","mambo"],"musical_moments":["accent"],"safety":{"level":"moderate","prerequisites":["shared_axis_awareness","partner_turn_control","clear_floor"]},
+      "ordered_next":[["M038",0.96,0,["state_match","energy_release"]],["M036",0.9,0,["state_match","phrase_safe","energy_release"]],["M059",0.9,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M038","name":"Shadow Exit","family":"shadow","styles":["sensual","moderna"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_SHADOW","exit_state":"S_OPEN_TWO","tags":["shadow","exit","release"],
+      "motion":{"travel":"medium","rotation":"counterclockwise","rotation_degrees":180,"footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho"],"musical_moments":["accent","phrase_end"],"safety":{"level":"moderate","prerequisites":["clear_hand_path"]},
+      "ordered_next":[["M002",0.97,0,["state_match","energy_release"]],["M013",0.92,0,["state_match"]],["M042",0.9,0,["state_match"]],["M003",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M039","name":"Side-by-Side Entry","family":"side_by_side","styles":["traditional","moderna","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_TWO","exit_state":"S_SIDE_BY_SIDE","tags":["side_by_side","entry","position_change"],
+      "motion":{"travel":"medium","rotation":"clockwise","rotation_degrees":90,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":["phrase_start"],"safety":{"level":"low","prerequisites":["shared_direction_awareness"]},
+      "ordered_next":[["M040",0.98,0,["state_match","phrase_safe"]],["M041",0.94,0,["state_match"]]]
+    },
+    {
+      "id":"M040","name":"Side-by-Side Basic","family":"side_by_side","styles":["traditional","moderna","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_SIDE_BY_SIDE","exit_state":"S_SIDE_BY_SIDE","tags":["side_by_side","basic","footwork"],
+      "motion":{"travel":"medium","rotation":"none","footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho","majao","mambo"],"musical_moments":[],"safety":{"level":"low","prerequisites":["shared_direction_awareness"]},
+      "ordered_next":[["M041",0.97,0,["state_match","phrase_safe"]],["M061",0.92,0,["state_match"]],["M040",0.9,0,["state_match"]]]
+    },
+    {
+      "id":"M041","name":"Side-by-Side Exit","family":"side_by_side","styles":["traditional","moderna","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_SIDE_BY_SIDE","exit_state":"S_OPEN_TWO","tags":["side_by_side","exit","reconnect"],
+      "motion":{"travel":"medium","rotation":"counterclockwise","rotation_degrees":90,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":["accent","phrase_end"],"safety":{"level":"low","prerequisites":["shared_direction_awareness"]},
+      "ordered_next":[["M002",0.98,0,["state_match","energy_release"]],["M021",0.91,0,["state_match"]],["M013",0.9,0,["state_match"]],["M003",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M042","name":"Paseo","family":"traveling_pattern","styles":["traditional","moderna"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["paseo","travel","promenade"],
+      "motion":{"travel":"high","rotation":"none","footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho","majao"],"musical_moments":[],"safety":{"level":"low","prerequisites":["clear_floor","shared_direction_awareness"]},
+      "ordered_next":[["M043",0.96,0,["state_match","energy_build"]],["M049",0.93,0,["state_match","energy_build"]],["M003",0.9,0,["state_match","energy_release"]],["M002",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M043","name":"Paseo with Follower Turn","family":"traveling_turn","styles":["traditional","moderna"],"difficulty":"intermediate","duration_beats":8,"energy":"high","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["paseo","follower_turn","travel"],
+      "motion":{"travel":"high","rotation":"clockwise","rotation_degrees":360,"footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho","mambo"],"musical_moments":["accent"],"safety":{"level":"low","prerequisites":["clear_floor","follower_spotting"]},
+      "ordered_next":[["M049",0.94,0,["state_match"]],["M002",0.9,0,["state_match","energy_release"]],["M025",0.86,0,["state_match","energy_release"]],["M003",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M044","name":"Body Wave from Closed","family":"body_movement","styles":["sensual","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_CLOSED","exit_state":"S_CLOSED","tags":["body_wave","isolation","connection"],
+      "motion":{"travel":"none","rotation":"none","footwork_complexity":"low","upper_body_isolation":"high"},"musical_fit":["majao"],"musical_moments":["accent","sustained"],"safety":{"level":"moderate","prerequisites":["body_wave_control","consent_for_close_position","pain_free_spinal_range"]},
+      "ordered_next":[["M001",0.96,0,["state_match","energy_release"]],["M046",0.93,0,["state_match","accent_ready"]],["M060",0.9,0,["state_match","accent_ready"]],["M035",0.88,0,["state_match"]],["M004",0.84,0,["state_match","energy_release"]],["M005",0.84,0,["state_match","energy_release"]],["M048",0.4,0,["state_match","awkward"]]]
+    },
+    {
+      "id":"M045","name":"Body Roll to Open","family":"body_movement","styles":["sensual","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_CLOSED","exit_state":"S_OPEN_TWO","tags":["body_roll","release","position_change"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"low","upper_body_isolation":"high"},"musical_fit":["majao"],"musical_moments":["sustained","phrase_end"],"safety":{"level":"moderate","prerequisites":["body_roll_control","consent_for_close_position","pain_free_spinal_range"]},
+      "ordered_next":[["M002",0.96,0,["state_match","energy_release"]],["M013",0.91,0,["state_match"]],["M042",0.88,0,["state_match"]],["M003",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M046","name":"Hip Roll in Closed","family":"body_movement","styles":["sensual","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_CLOSED","exit_state":"S_CLOSED","tags":["hip_roll","isolation","circular"],
+      "motion":{"travel":"none","rotation":"clockwise","rotation_degrees":360,"footwork_complexity":"low","upper_body_isolation":"medium"},"musical_fit":["majao"],"musical_moments":["accent","sustained"],"safety":{"level":"moderate","prerequisites":["hip_isolation_control","consent_for_close_position","pain_free_hip_range"]},
+      "ordered_next":[["M001",0.96,0,["state_match","energy_release"]],["M044",0.92,0,["state_match"]],["M047",0.9,0,["state_match","accent_ready","energy_release"]],["M063",0.85,0,["state_match"]],["M004",0.84,0,["state_match","energy_release"]],["M005",0.84,0,["state_match","energy_release"]],["M065",0.84,0,["state_match","energy_release","terminal"]]]
+    },
+    {
+      "id":"M047","name":"Chest Isolation in Closed","family":"body_movement","styles":["sensual","fusion"],"difficulty":"intermediate","duration_beats":8,"energy":"low","entry_state":"S_CLOSED","exit_state":"S_CLOSED","tags":["chest_isolation","connection","accent"],
+      "motion":{"travel":"none","rotation":"none","footwork_complexity":"low","upper_body_isolation":"high"},"musical_fit":["majao"],"musical_moments":["accent","sustained"],"safety":{"level":"moderate","prerequisites":["chest_isolation_control","consent_for_close_position","pain_free_spinal_range"]},
+      "ordered_next":[["M044",0.94,0,["state_match","energy_build"]],["M001",0.93,0,["state_match"]],["M004",0.84,0,["state_match"]],["M005",0.84,0,["state_match"]],["M048",0.84,0,["state_match","accent_ready","energy_build"]]]
+    },
+    {
+      "id":"M048","name":"Head Roll Preparation and Release","family":"head_movement","styles":["sensual","fusion"],"difficulty":"advanced","duration_beats":8,"energy":"medium","entry_state":"S_CLOSED","exit_state":"S_CLOSED","tags":["head_roll","preparation","release"],
+      "motion":{"travel":"none","rotation":"counterclockwise","rotation_degrees":360,"footwork_complexity":"low","upper_body_isolation":"high"},"musical_fit":["majao"],"musical_moments":["accent","sustained"],"safety":{"level":"high","prerequisites":["qualified_instruction","explicit_partner_consent","independent_head_control","pain_free_neck_range","no_forced_neck_motion"]},
+      "ordered_next":[["M001",0.95,0,["state_match","energy_release"]],["M045",0.86,0,["state_match","phrase_safe"]],["M004",0.84,0,["state_match","energy_release"]],["M005",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M049","name":"Traveling Follower Turn","family":"traveling_turn","styles":["moderna","fusion"],"difficulty":"advanced","duration_beats":8,"energy":"high","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["traveling_turn","follower_turn","dynamic"],
+      "motion":{"travel":"high","rotation":"clockwise","rotation_degrees":720,"footwork_complexity":"high","upper_body_isolation":"none"},"musical_fit":["derecho","mambo"],"musical_moments":["accent"],"safety":{"level":"moderate","prerequisites":["advanced_spotting","clear_floor","stable_axis"]},
+      "ordered_next":[["M002",0.92,0,["state_match","energy_release"]],["M021",0.89,0,["state_match","energy_release"]],["M050",0.85,0,["state_match","energy_release","terminal"]],["M003",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M050","name":"Closing Pose","family":"ending","styles":["traditional","moderna","sensual","fusion"],"difficulty":"beginner","duration_beats":8,"energy":"low","entry_state":"S_OPEN_TWO","exit_state":"S_FREE_POSE","tags":["ending","pose","terminal"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"low","upper_body_isolation":"low"},"musical_fit":["outro"],"musical_moments":["accent","phrase_end","song_end"],"safety":{"level":"low","prerequisites":["stable_final_balance"]},
+      "terminal":true,"ordered_next":[]
+    },
+    {
+      "id":"M051","name":"Close the Frame","family":"hand_change","styles":["traditional","moderna","sensual"],"difficulty":"beginner","duration_beats":8,"energy":"low","entry_state":"S_OPEN_TWO","exit_state":"S_CLOSED","tags":["closed_hold","reconnect","reset"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"low","upper_body_isolation":"none"},"musical_fit":["derecho","majao"],"musical_moments":["phrase_end"],"safety":{"level":"low","prerequisites":["consent_for_close_position"]},
+      "ordered_next":[["M001",0.97,0,["state_match","phrase_safe"]],["M007",0.92,0,["state_match","accent_ready","energy_build"]],["M044",0.88,0,["state_match","energy_build"]],["M035",0.86,0,["state_match","energy_build"]],["M004",0.84,0,["state_match"]],["M005",0.84,0,["state_match"]]]
+    },
+    {
+      "id":"M052","name":"Open Break","family":"hand_change","styles":["traditional","moderna","sensual"],"difficulty":"beginner","duration_beats":8,"energy":"low","entry_state":"S_CLOSED","exit_state":"S_OPEN_TWO","tags":["open_hold","release","reset"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"low","upper_body_isolation":"none"},"musical_fit":["intro","derecho"],"musical_moments":["phrase_start"],"safety":{"level":"low","prerequisites":[]},
+      "ordered_next":[["M013",0.95,0,["state_match","phrase_safe","energy_build"]],["M021",0.93,0,["state_match","energy_build"]],["M003",0.92,0,["state_match","phrase_safe"]],["M011",0.88,0,["state_match","energy_build"]],["M002",0.84,0,["state_match"]]]
+    },
+    {
+      "id":"M053","name":"Cross-Hand Basic","family":"basic","styles":["moderna","fusion"],"difficulty":"beginner","duration_beats":8,"energy":"low","entry_state":"S_CROSS_HAND","exit_state":"S_CROSS_HAND","tags":["cross_hand","basic","connection"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"low","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":[],"safety":{"level":"low","prerequisites":[]},
+      "ordered_next":[["M054",0.96,0,["state_match","phrase_safe","energy_build"]],["M031",0.93,0,["state_match","energy_build"]],["M028",0.9,0,["state_match","energy_build"]],["M034",0.8,0,["state_match","energy_build"]],["M053",0.8,0,["state_match"]]]
+    },
+    {
+      "id":"M054","name":"Cross-Hand Turn","family":"turn","styles":["moderna","fusion"],"difficulty":"beginner","duration_beats":8,"energy":"medium","entry_state":"S_CROSS_HAND","exit_state":"S_OPEN_TWO","tags":["follower_turn","cross_hand","uncross"],
+      "motion":{"travel":"low","rotation":"clockwise","rotation_degrees":360,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":["accent"],"safety":{"level":"low","prerequisites":["follower_spotting","clear_hand_path"]},
+      "ordered_next":[["M002",0.95,0,["state_match","phrase_safe","energy_release"]],["M021",0.92,0,["state_match"]],["M013",0.88,0,["state_match"]],["M003",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M055","name":"Single-Hand Follower Turn","family":"turn","styles":["traditional","moderna","fusion"],"difficulty":"beginner","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_SINGLE","exit_state":"S_OPEN_SINGLE","tags":["follower_turn","single_hand","spot_turn"],
+      "motion":{"travel":"low","rotation":"clockwise","rotation_degrees":360,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":["accent"],"safety":{"level":"low","prerequisites":["follower_spotting"]},
+      "ordered_next":[["M020",0.96,0,["state_match","phrase_safe","energy_release"]],["M024",0.9,0,["state_match"]],["M057",0.88,0,["state_match","phrase_safe"]]]
+    },
+    {
+      "id":"M056","name":"Wrap to Shadow","family":"shadow","styles":["sensual","moderna"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_WRAP","exit_state":"S_SHADOW","tags":["wrap","shadow","position_change"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho","majao"],"musical_moments":[],"safety":{"level":"moderate","prerequisites":["shared_axis_awareness","clear_hand_path"]},
+      "ordered_next":[["M036",0.96,0,["state_match","phrase_safe","energy_release"]],["M037",0.9,0,["state_match","accent_ready","energy_build"]],["M059",0.88,0,["state_match"]]]
+    },
+    {
+      "id":"M057","name":"Single-Hand Inside Turn to Closed","family":"turn","styles":["moderna","sensual"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_OPEN_SINGLE","exit_state":"S_CLOSED","tags":["inside_turn","single_hand","closed_hold"],
+      "motion":{"travel":"low","rotation":"counterclockwise","rotation_degrees":360,"footwork_complexity":"medium","upper_body_isolation":"none"},"musical_fit":["derecho"],"musical_moments":["phrase_end"],"safety":{"level":"low","prerequisites":["follower_spotting","clear_lead_path","consent_for_close_position"]},
+      "ordered_next":[["M001",0.95,0,["state_match","phrase_safe","energy_release"]],["M046",0.9,0,["state_match"]],["M060",0.86,0,["state_match","accent_ready"]],["M004",0.84,0,["state_match","energy_release"]],["M005",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M058","name":"Hammerlock to Cuddle","family":"hammerlock","styles":["moderna","sensual"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_HAMMERLOCK","exit_state":"S_WRAP","tags":["hammerlock","wrap","unwind"],
+      "motion":{"travel":"low","rotation":"counterclockwise","rotation_degrees":180,"footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho"],"musical_moments":[],"safety":{"level":"moderate","prerequisites":["comfortable_shoulder_range","no_forced_rotation","clear_hand_path"]},
+      "ordered_next":[["M026",0.95,0,["state_match","phrase_safe","energy_release"]],["M029",0.92,0,["state_match"]],["M056",0.9,0,["state_match"]]]
+    },
+    {
+      "id":"M059","name":"Shadow Turn to Closed","family":"shadow","styles":["sensual","moderna"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_SHADOW","exit_state":"S_CLOSED","tags":["shadow","turn","closed_hold"],
+      "motion":{"travel":"low","rotation":"counterclockwise","rotation_degrees":180,"footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho","majao"],"musical_moments":["accent","phrase_end"],"safety":{"level":"moderate","prerequisites":["shared_axis_awareness","consent_for_close_position"]},
+      "ordered_next":[["M001",0.95,0,["state_match","phrase_safe","energy_release"]],["M044",0.92,0,["state_match"]],["M060",0.88,0,["state_match","accent_ready"]],["M004",0.84,0,["state_match","energy_release"]],["M005",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M060","name":"Side Dip","family":"dip","styles":["sensual","moderna"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_CLOSED","exit_state":"S_CLOSED","tags":["dip","accent","support"],
+      "motion":{"travel":"none","rotation":"none","footwork_complexity":"low","upper_body_isolation":"medium"},"musical_fit":["derecho","majao"],"musical_moments":["accent","phrase_end"],"safety":{"level":"high","prerequisites":["explicit_partner_consent","leader_support_frame","follower_core_engagement","pain_free_spinal_range"]},
+      "ordered_next":[["M001",0.94,0,["state_match","phrase_safe","energy_release"]],["M052",0.9,0,["state_match","energy_release"]],["M046",0.86,0,["state_match"]],["M004",0.84,0,["state_match","energy_release"]],["M005",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M061","name":"Side-by-Side to Shadow","family":"side_by_side","styles":["moderna","sensual"],"difficulty":"intermediate","duration_beats":8,"energy":"medium","entry_state":"S_SIDE_BY_SIDE","exit_state":"S_SHADOW","tags":["side_by_side","shadow","position_change"],
+      "motion":{"travel":"low","rotation":"clockwise","rotation_degrees":90,"footwork_complexity":"medium","upper_body_isolation":"low"},"musical_fit":["derecho"],"musical_moments":[],"safety":{"level":"moderate","prerequisites":["shared_direction_awareness","shared_axis_awareness"]},
+      "ordered_next":[["M036",0.95,0,["state_match","phrase_safe","energy_release"]],["M037",0.9,0,["state_match","accent_ready","energy_build"]],["M059",0.88,0,["state_match"]]]
+    },
+    {
+      "id":"M062","name":"Shadow Cambre","family":"dip","styles":["sensual"],"difficulty":"advanced","duration_beats":8,"energy":"medium","entry_state":"S_SHADOW","exit_state":"S_SHADOW","tags":["cambre","backbend","dip"],
+      "motion":{"travel":"none","rotation":"none","footwork_complexity":"low","upper_body_isolation":"high"},"musical_fit":["majao"],"musical_moments":["accent","sustained"],"safety":{"level":"high","prerequisites":["qualified_instruction","explicit_partner_consent","leader_support_frame","follower_core_engagement","pain_free_spinal_range"]},
+      "ordered_next":[["M036",0.93,0,["state_match","phrase_safe","energy_release"]],["M059",0.9,0,["state_match"]],["M038",0.88,0,["state_match"]]]
+    },
+    {
+      "id":"M063","name":"Dip and Body Roll Sequence","family":"dip","styles":["sensual"],"difficulty":"advanced","duration_beats":16,"energy":"medium","entry_state":"S_CLOSED","exit_state":"S_CLOSED","tags":["dip","body_roll","sequence"],
+      "motion":{"travel":"none","rotation":"none","footwork_complexity":"low","upper_body_isolation":"high"},"musical_fit":["majao"],"musical_moments":["sustained","phrase_end"],"safety":{"level":"high","prerequisites":["qualified_instruction","body_roll_control","explicit_partner_consent","leader_support_frame","follower_core_engagement","pain_free_spinal_range"]},
+      "ordered_next":[["M001",0.95,0,["state_match","phrase_safe","energy_release"]],["M052",0.9,0,["state_match","energy_release"]],["M045",0.88,0,["state_match"]],["M004",0.84,0,["state_match","energy_release"]],["M005",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M064","name":"Mambo Footwork Shine","family":"footwork","styles":["traditional","moderna","fusion"],"difficulty":"intermediate","duration_beats":16,"energy":"high","entry_state":"S_OPEN_TWO","exit_state":"S_OPEN_TWO","tags":["mambo","footwork","syncopation"],
+      "motion":{"travel":"medium","rotation":"none","footwork_complexity":"high","upper_body_isolation":"low"},"musical_fit":["mambo"],"musical_moments":["accent"],"safety":{"level":"low","prerequisites":["stable_basic_timing","syncopated_timing"]},
+      "ordered_next":[["M002",0.92,0,["state_match","phrase_safe","energy_release"]],["M010",0.9,0,["state_match"]],["M049",0.86,0,["state_match","accent_ready"]],["M003",0.84,0,["state_match","energy_release"]]]
+    },
+    {
+      "id":"M065","name":"Closed Finish Pose","family":"ending","styles":["traditional","moderna","sensual","fusion"],"difficulty":"beginner","duration_beats":8,"energy":"low","entry_state":"S_CLOSED","exit_state":"S_FREE_POSE","tags":["ending","pose","terminal"],
+      "motion":{"travel":"low","rotation":"none","footwork_complexity":"low","upper_body_isolation":"low"},"musical_fit":["outro"],"musical_moments":["accent","phrase_end","song_end"],"safety":{"level":"low","prerequisites":["stable_final_balance"]},
+      "terminal":true,"ordered_next":[]
+    },
+    {
+      "id":"M066","name":"Sensual Shadow Sequence","family":"shadow","styles":["sensual"],"difficulty":"advanced","duration_beats":16,"energy":"medium","entry_state":"S_SHADOW","exit_state":"S_CLOSED","tags":["shadow","body_wave","sequence"],
+      "motion":{"travel":"low","rotation":"counterclockwise","rotation_degrees":180,"footwork_complexity":"medium","upper_body_isolation":"high"},"musical_fit":["majao"],"musical_moments":["sustained","phrase_end"],"safety":{"level":"moderate","prerequisites":["shared_axis_awareness","partner_turn_control","consent_for_close_position","body_wave_control"]},
+      "ordered_next":[["M001",0.94,0,["state_match","phrase_safe","energy_release"]],["M060",0.9,0,["state_match","accent_ready"]],["M044",0.88,0,["state_match"]],["M004",0.84,0,["state_match","energy_release"]],["M005",0.84,0,["state_match","energy_release"]]]
+    }
+  ],
+  "invalid_transition_examples": [
+    {"from":"M031","to":"M036","why":"Hammerlock Entry ends in hammerlock; Shadow Basic needs shadow. There is no hand change between them."},
+    {"from":"M025","to":"M013","why":"Wrap Entry ends wrapped; a follower turn needs open two-hand hold. Unwrap first."},
+    {"from":"M001","to":"M049","why":"Closed Basic ends in closed hold; Traveling Follower Turn needs open two-hand hold."},
+    {"from":"M039","to":"M036","why":"Side-by-Side Entry ends side by side; Shadow Basic needs shadow. Side-by-Side to Shadow is the move in between."},
+    {"from":"M030","to":"M011","why":"Cross-Hand Change ends with crossed hands; Leader Right Turn needs open two-hand hold."},
+    {"from":"M050","to":"M002","why":"Closing Pose ends the routine; nothing follows it."},
+    {"from":"M035","to":"M026","why":"Shadow Entry ends in shadow; Wrap Basic needs the wrap position."}
+  ],
+  "changes_from_seed": [
+    {"kind":"extra_counts","from":"M002","to":"M030","source_extra_counts":2,"proposed_extra_counts":0,"reason":"Cross-Hand Change performs the hand or position change inside its own 8 counts, so the seed counted it twice.","status":"pending_review"},
+    {"kind":"extra_counts","from":"M003","to":"M039","source_extra_counts":2,"proposed_extra_counts":0,"reason":"Side-by-Side Entry performs the hand or position change inside its own 8 counts, so the seed counted it twice.","status":"pending_review"},
+    {"kind":"extra_counts","from":"M014","to":"M030","source_extra_counts":2,"proposed_extra_counts":0,"reason":"Cross-Hand Change performs the hand or position change inside its own 8 counts, so the seed counted it twice.","status":"pending_review"},
+    {"kind":"extra_counts","from":"M016","to":"M039","source_extra_counts":2,"proposed_extra_counts":0,"reason":"Side-by-Side Entry performs the hand or position change inside its own 8 counts, so the seed counted it twice.","status":"pending_review"},
+    {"kind":"extra_counts","from":"M017","to":"M050","source_extra_counts":2,"proposed_extra_counts":0,"reason":"Closing Pose performs the hand or position change inside its own 8 counts, so the seed counted it twice.","status":"pending_review"},
+    {"kind":"extra_counts","from":"M018","to":"M050","source_extra_counts":2,"proposed_extra_counts":0,"reason":"Closing Pose performs the hand or position change inside its own 8 counts, so the seed counted it twice.","status":"pending_review"},
+    {"kind":"extra_counts","from":"M020","to":"M030","source_extra_counts":2,"proposed_extra_counts":0,"reason":"Cross-Hand Change performs the hand or position change inside its own 8 counts, so the seed counted it twice.","status":"pending_review"},
+    {"kind":"extra_counts","from":"M023","to":"M039","source_extra_counts":2,"proposed_extra_counts":0,"reason":"Side-by-Side Entry performs the hand or position change inside its own 8 counts, so the seed counted it twice.","status":"pending_review"},
+    {"kind":"extra_counts","from":"M027","to":"M030","source_extra_counts":2,"proposed_extra_counts":0,"reason":"Cross-Hand Change performs the hand or position change inside its own 8 counts, so the seed counted it twice.","status":"pending_review"},
+    {"kind":"extra_counts","from":"M029","to":"M039","source_extra_counts":2,"proposed_extra_counts":0,"reason":"Side-by-Side Entry performs the hand or position change inside its own 8 counts, so the seed counted it twice.","status":"pending_review"},
+    {"kind":"extra_counts","from":"M049","to":"M050","source_extra_counts":2,"proposed_extra_counts":0,"reason":"Closing Pose performs the hand or position change inside its own 8 counts, so the seed counted it twice.","status":"pending_review"},
+    {"kind":"level","move":"M019","source":"intermediate","proposed":"beginner","reason":"Commonly taught to beginners; gives beginners a way into single-hand hold.","status":"pending_review"},
+    {"kind":"level","move":"M021","source":"intermediate","proposed":"beginner","reason":"Commonly taught to beginners; gives beginners a traveling pattern in open hold.","status":"pending_review"},
+    {"kind":"prerequisite","move":"M010","source":["traditional_basic","syncopated_timing"],"proposed":["stable_basic_timing","syncopated_timing"],"reason":"traditional_basic named a move, not a skill.","status":"pending_review"},
+    {"kind":"style","move":"M064","source":null,"proposed":["traditional","moderna","fusion"],"reason":"New move; moderna added so the moderna-only MVP has a 16-count move.","status":"pending_review"},
+    {"kind":"state","state":"S_OPEN_TWO","fields":{"arm_configuration":{"source":null,"proposed":"both_arms_forward"},"hold":{"source":"open","proposed":"open_two_hand"}},"reason":"Hold renamed to separate two-hand from single-hand open hold; arm configuration added.","status":"pending_review"},
+    {"kind":"state","state":"S_OPEN_SINGLE","fields":{"arm_configuration":{"source":null,"proposed":"one_arm_forward"}},"reason":"Arm configuration added.","status":"pending_review"},
+    {"kind":"state","state":"S_CLOSED","fields":{"arm_configuration":{"source":null,"proposed":"closed_frame"},"hand_connections":{"source":["leader_left_to_follower_right","leader_right_to_follower_left"],"proposed":["leader_left_to_follower_right","leader_right_on_follower_back","follower_left_on_leader_shoulder"]}},"reason":"Closed hold rewritten: the leader's right hand is on the follower's back and the follower's left hand on the leader's shoulder, instead of two joined hands.","status":"pending_review"},
+    {"kind":"state","state":"S_CROSS_HAND","fields":{"arm_configuration":{"source":null,"proposed":"arms_crossed_right_over_left"},"hand_connections":{"source":["leader_left_to_follower_left","leader_right_to_follower_right"],"proposed":["leader_right_to_follower_right_on_top","leader_left_to_follower_left_below"]}},"reason":"Hands rewritten to say which pair is on top, so cross-hand no longer matches hammerlock.","status":"pending_review"},
+    {"kind":"state","state":"S_HAMMERLOCK","fields":{"arm_configuration":{"source":null,"proposed":"follower_right_arm_folded_behind_back"},"hand_connections":{"source":["leader_left_to_follower_left","leader_right_to_follower_right"],"proposed":["leader_right_to_follower_right_behind_follower_back","leader_left_to_follower_left_in_front"]}},"reason":"Hands rewritten to place the right-hand grip behind the follower's back, so hammerlock no longer matches cross-hand.","status":"pending_review"},
+    {"kind":"state","state":"S_WRAP","fields":{"arm_configuration":{"source":null,"proposed":"follower_arms_crossed_in_front"},"hand_connections":{"source":["leader_left_to_follower_right","leader_right_to_follower_left"],"proposed":["leader_left_to_follower_right_across_follower_front","leader_right_to_follower_left_at_follower_waist"]},"hold":{"source":"closed","proposed":"wrap"},"relative_position":{"source":"offset_same_direction","proposed":"follower_at_leader_right_side"}},"reason":"The seed wrap was identical to shadow; hold, position and hands rewritten.","status":"pending_review"},
+    {"kind":"state","state":"S_SHADOW","fields":{"arm_configuration":{"source":null,"proposed":"leader_arms_around_follower_waist"},"hand_connections":{"source":["leader_left_to_follower_right","leader_right_to_follower_left"],"proposed":["leader_right_on_follower_waist","leader_left_to_follower_left_low"]},"relative_position":{"source":"offset_same_direction","proposed":"follower_in_front_same_direction"}},"reason":"The seed shadow was identical to wrap; position and hands rewritten.","status":"pending_review"},
+    {"kind":"state","state":"S_SIDE_BY_SIDE","fields":{"arm_configuration":{"source":null,"proposed":"inside_arms_joined"}},"reason":"Arm configuration added.","status":"pending_review"},
+    {"kind":"state","state":"S_FREE_POSE","fields":{"arm_configuration":{"source":null,"proposed":"free"},"hold":{"source":"transitioning","proposed":"none"},"terminal":{"source":null,"proposed":true}},"reason":"Hold changed from transitioning to none because no move starts here; arm configuration added.","status":"pending_review"},
+    {"kind":"new_field","scope":"all canonical_states","field":["name","description"],"reason":"Readable labels for review and the UI. All text is synthetic.","status":"pending_review"},
+    {"kind":"new_moves","moves":["M051","M052","M053","M054","M055","M056","M057","M058","M059","M060","M061","M062","M063","M064","M065","M066"],"status":"pending_review"},
+    {"kind":"removed_fields","scope":"all seed moves","fields":["camera","clip_ref"],"reason":"Placeholder footage references and camera metadata are outside the MVP (plan section 4).","status":"pending_review"},
+    {"kind":"new_field","scope":"all moves","field":"musical_moments","reason":"Separates musical moments (phrase_start, accent, sustained, phrase_end, song_end) from song sections. All values are synthetic.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M001","source":["intro","verse","reset"],"proposed":["intro","derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M002","source":["intro","verse","reset"],"proposed":["intro","derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M003","source":["verse","chorus","reset"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M004","source":["verse","break","reset"],"proposed":["derecho","majao"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M005","source":["verse","instrumental","reset"],"proposed":["derecho","majao"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M006","source":["percussion_break","chorus","accent"],"proposed":["derecho","mambo"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M007","source":["accent","verse","chorus"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M008","source":["percussion","verse","accent"],"proposed":["derecho","mambo"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M009","source":["mambo_section","percussion_break","chorus"],"proposed":["derecho","mambo"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M010","source":["percussion_break","mambo_section","chorus"],"proposed":["derecho","mambo"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M011","source":["verse","chorus","accent"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M012","source":["verse","chorus","accent"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M013","source":["verse","chorus","accent"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M014","source":["verse","chorus","accent"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M015","source":["verse","chorus","buildup"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M016","source":["verse","chorus","buildup"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M017","source":["chorus","climax","strong_accent"],"proposed":["derecho","mambo"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M018","source":["chorus","climax","strong_accent"],"proposed":["derecho","mambo"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M019","source":["verse","buildup","accent"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M020","source":["verse","reset","phrase_end"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M021","source":["verse","chorus","buildup"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M022","source":["chorus","buildup","accent"],"proposed":["derecho","mambo"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M023","source":["chorus","buildup","accent"],"proposed":["derecho","mambo"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M024","source":["verse","buildup","syncopation"],"proposed":["derecho","mambo"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M025","source":["verse","buildup","phrase_start"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M026","source":["verse","break","connection"],"proposed":["derecho","majao"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M027","source":["phrase_end","chorus","accent"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M028","source":["verse","buildup","connection"],"proposed":["derecho","majao"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M029","source":["phrase_end","verse","accent"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M030","source":["verse","reset","setup"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M031","source":["buildup","verse","phrase_start"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M032","source":["verse","break","hold"],"proposed":["derecho","majao"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M033","source":["phrase_end","accent","chorus"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M034","source":["chorus","climax","extended_phrase"],"proposed":["derecho","mambo"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M035","source":["verse","buildup","phrase_start"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M036","source":["verse","break","connection"],"proposed":["derecho","majao"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M037","source":["chorus","climax","accent"],"proposed":["derecho","mambo"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M038","source":["phrase_end","chorus","accent"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M039","source":["verse","buildup","phrase_start"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M040","source":["percussion","chorus","instrumental"],"proposed":["derecho","majao","mambo"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M041","source":["phrase_end","verse","accent"],"proposed":["derecho"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M042","source":["verse","instrumental","buildup"],"proposed":["derecho","majao"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M043","source":["chorus","buildup","accent"],"proposed":["derecho","mambo"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M044","source":["break","sustained_note","accent"],"proposed":["majao"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M045","source":["break","sustained_note","phrase_end"],"proposed":["majao"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M046","source":["break","bass_accent","sustained_note"],"proposed":["majao"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M047","source":["break","vocal_accent","sustained_note"],"proposed":["majao"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M048","source":["break","sustained_note","strong_accent"],"proposed":["majao"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M049","source":["chorus","climax","strong_accent"],"proposed":["derecho","mambo"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"musical_fit","move":"M050","source":["song_end","phrase_end","final_accent"],"proposed":["outro"],"reason":"Rewritten in the song-map section vocabulary.","status":"pending_review"},
+    {"kind":"schema","scope":"edge_tuple_schema","source":"bridge_beats","proposed":"extra_counts","reason":"Names the field after the MVP rule that every released pair has zero extra counts.","status":"pending_review"},
+    {"kind":"reason_code_definitions","removed":["camera_continuity","hand_change","position_change"],"added":["awkward"],"reason":"Hand and position changes are explicit moves, and camera metadata is out of scope. state_match, energy_build, energy_release and terminal are now computed from the data.","status":"pending_review"},
+    {"kind":"reasons","from":"M001","to":"M004","source":["state_match","phrase_safe","camera_continuity"],"proposed":["state_match","phrase_safe"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M001","to":"M007","source":["state_match","accent_ready"],"proposed":["state_match","accent_ready","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M001","to":"M045","source":["position_change","energy_build"],"proposed":["state_match","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M002","to":"M021","source":["state_match","position_change"],"proposed":["state_match","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M002","to":"M030","source":["hand_change","phrase_safe"],"proposed":["state_match","phrase_safe"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M003","to":"M008","source":["state_match","phrase_safe"],"proposed":["state_match","phrase_safe","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M003","to":"M039","source":["position_change","camera_continuity"],"proposed":["state_match","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M004","to":"M046","source":["state_match","accent_ready"],"proposed":["state_match","accent_ready","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M004","to":"M035","source":["state_match","position_change"],"proposed":["state_match","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M005","to":"M001","source":["state_match","energy_release"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M007","to":"M045","source":["position_change","energy_build"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M009","to":"M010","source":["state_match","energy_build"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M009","to":"M049","source":["state_match","camera_continuity"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M010","to":"M042","source":["state_match","camera_continuity"],"proposed":["state_match","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M010","to":"M011","source":["state_match","energy_build"],"proposed":["state_match","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M011","to":"M021","source":["state_match","position_change"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M012","to":"M023","source":["state_match","position_change"],"proposed":["state_match","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M013","to":"M015","source":["state_match","energy_build"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M013","to":"M025","source":["state_match","position_change"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M014","to":"M016","source":["state_match","energy_build"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M014","to":"M030","source":["hand_change","phrase_safe"],"proposed":["state_match","phrase_safe","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M015","to":"M021","source":["state_match","position_change"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M015","to":"M025","source":["state_match","energy_build"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M015","to":"M006","source":["state_match","camera_continuity"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M016","to":"M023","source":["state_match","position_change"],"proposed":["state_match","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M016","to":"M039","source":["position_change","camera_continuity"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M017","to":"M021","source":["state_match","position_change"],"proposed":["state_match","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M017","to":"M050","source":["position_change","terminal"],"proposed":["state_match","energy_release","terminal"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M018","to":"M023","source":["state_match","position_change"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M018","to":"M050","source":["position_change","terminal"],"proposed":["state_match","energy_release","terminal"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M019","to":"M020","source":["state_match","phrase_safe"],"proposed":["state_match","phrase_safe","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M019","to":"M024","source":["state_match","energy_build"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M020","to":"M002","source":["state_match","energy_release"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M020","to":"M030","source":["hand_change","phrase_safe"],"proposed":["state_match","phrase_safe"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M021","to":"M022","source":["state_match","energy_build","camera_continuity"],"proposed":["state_match","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M021","to":"M023","source":["state_match","energy_build","camera_continuity"],"proposed":["state_match","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M022","to":"M049","source":["state_match","energy_build","camera_continuity"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M022","to":"M025","source":["state_match","position_change"],"proposed":["state_match","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M023","to":"M049","source":["state_match","energy_build","camera_continuity"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M023","to":"M039","source":["position_change","camera_continuity"],"proposed":["state_match","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M025","to":"M026","source":["state_match","phrase_safe","camera_continuity"],"proposed":["state_match","phrase_safe","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M025","to":"M027","source":["state_match","energy_release"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M025","to":"M029","source":["state_match","position_change"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M026","to":"M027","source":["state_match","phrase_safe"],"proposed":["state_match","phrase_safe","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M026","to":"M029","source":["state_match","energy_release"],"proposed":["state_match","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M026","to":"M026","source":["state_match","camera_continuity"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M027","to":"M021","source":["state_match","position_change"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M027","to":"M030","source":["hand_change","phrase_safe"],"proposed":["state_match","phrase_safe","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M028","to":"M026","source":["state_match","camera_continuity"],"proposed":["state_match","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M028","to":"M027","source":["state_match","energy_build"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M029","to":"M013","source":["state_match","energy_build"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M029","to":"M039","source":["position_change","camera_continuity"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M030","to":"M034","source":["state_match","phrase_safe"],"proposed":["state_match","phrase_safe","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M030","to":"M028","source":["state_match","position_change"],"proposed":["state_match","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M031","to":"M032","source":["state_match","phrase_safe","camera_continuity"],"proposed":["state_match","phrase_safe","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M031","to":"M033","source":["state_match","energy_release"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M032","to":"M033","source":["state_match","phrase_safe"],"proposed":["state_match","phrase_safe","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M032","to":"M032","source":["state_match","camera_continuity"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M033","to":"M021","source":["state_match","position_change"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M033","to":"M013","source":["state_match","energy_build"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M034","to":"M031","source":["state_match","phrase_safe"],"proposed":["state_match","phrase_safe","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M035","to":"M036","source":["state_match","phrase_safe","camera_continuity"],"proposed":["state_match","phrase_safe","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M035","to":"M038","source":["state_match","energy_release"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M036","to":"M038","source":["state_match","phrase_safe"],"proposed":["state_match","phrase_safe","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M036","to":"M036","source":["state_match","camera_continuity"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M037","to":"M036","source":["state_match","phrase_safe"],"proposed":["state_match","phrase_safe","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M038","to":"M013","source":["state_match","energy_build"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M038","to":"M042","source":["state_match","camera_continuity"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M039","to":"M040","source":["state_match","phrase_safe","camera_continuity"],"proposed":["state_match","phrase_safe"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M039","to":"M041","source":["state_match","energy_release"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M040","to":"M040","source":["state_match","camera_continuity"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M041","to":"M021","source":["state_match","position_change"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M041","to":"M013","source":["state_match","energy_build"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M042","to":"M043","source":["state_match","energy_build","camera_continuity"],"proposed":["state_match","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M042","to":"M049","source":["state_match","energy_build","camera_continuity"],"proposed":["state_match","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M043","to":"M049","source":["state_match","camera_continuity"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M043","to":"M025","source":["state_match","position_change"],"proposed":["state_match","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M044","to":"M035","source":["state_match","position_change"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M045","to":"M013","source":["state_match","energy_build"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M045","to":"M042","source":["state_match","camera_continuity"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M046","to":"M044","source":["state_match","energy_build"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M046","to":"M047","source":["state_match","accent_ready"],"proposed":["state_match","accent_ready","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M047","to":"M001","source":["state_match","energy_release"],"proposed":["state_match"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M047","to":"M048","source":["state_match","accent_ready"],"proposed":["state_match","accent_ready","energy_build"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M048","to":"M045","source":["position_change","phrase_safe"],"proposed":["state_match","phrase_safe"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M049","to":"M021","source":["state_match","camera_continuity"],"proposed":["state_match","energy_release"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"reasons","from":"M049","to":"M050","source":["position_change","terminal"],"proposed":["state_match","energy_release","terminal"],"reason":"Recomputed from the data under the candidate reason-code definitions.","status":"pending_review"},
+    {"kind":"new_pairs","scope":"between seed moves","pairs":[["M001","M001"],["M001","M005"],["M001","M035"],["M001","M046"],["M001","M047"],["M001","M048"],["M002","M019"],["M002","M002"],["M002","M050"],["M002","M006"],["M002","M008"],["M002","M009"],["M002","M010"],["M002","M011"],["M002","M012"],["M002","M014"],["M002","M015"],["M002","M016"],["M002","M017"],["M002","M018"],["M002","M022"],["M002","M023"],["M002","M025"],["M002","M039"],["M002","M042"],["M002","M043"],["M002","M049"],["M003","M002"],["M003","M003"],["M003","M006"],["M003","M009"],["M003","M010"],["M003","M012"],["M003","M013"],["M003","M014"],["M003","M015"],["M003","M016"],["M003","M017"],["M003","M018"],["M003","M019"],["M003","M021"],["M003","M022"],["M003","M023"],["M003","M025"],["M003","M030"],["M003","M042"],["M003","M043"],["M003","M049"],["M003","M050"],["M004","M001"],["M004","M004"],["M004","M007"],["M004","M044"],["M004","M045"],["M004","M047"],["M004","M048"],["M005","M004"],["M005","M005"],["M005","M007"],["M005","M035"],["M005","M045"],["M005","M046"],["M005","M048"],["M006","M003"],["M007","M004"],["M007","M005"],["M008","M002"],["M009","M003"],["M010","M002"],["M011","M012"],["M011","M003"],["M012","M002"],["M013","M017"],["M013","M003"],["M013","M050"],["M014","M018"],["M014","M002"],["M015","M002"],["M015","M003"],["M016","M003"],["M017","M003"],["M017","M018"],["M018","M002"],["M020","M003"],["M021","M002"],["M021","M003"],["M021","M021"],["M022","M003"],["M022","M011"],["M023","M002"],["M027","M003"],["M029","M003"],["M033","M003"],["M038","M003"],["M041","M003"],["M042","M002"],["M043","M003"],["M044","M004"],["M044","M005"],["M044","M048"],["M045","M003"],["M046","M004"],["M046","M005"],["M047","M004"],["M047","M005"],["M048","M004"],["M048","M005"],["M049","M003"]],"reason":"Added by the basic-connection convention or curated for the candidate catalog. No seed source, so source_extra_counts is null.","status":"pending_review"},
+    {"kind":"new_pairs","scope":"involving new moves M051 to M066","pairs":[["M001","M052"],["M001","M060"],["M001","M065"],["M001","M063"],["M002","M051"],["M002","M064"],["M003","M051"],["M003","M064"],["M004","M052"],["M004","M060"],["M004","M063"],["M004","M065"],["M005","M052"],["M005","M060"],["M005","M063"],["M005","M065"],["M007","M060"],["M009","M064"],["M010","M064"],["M019","M055"],["M020","M051"],["M024","M057"],["M026","M056"],["M030","M053"],["M032","M058"],["M034","M054"],["M034","M053"],["M036","M059"],["M036","M062"],["M036","M066"],["M037","M059"],["M040","M061"],["M044","M060"],["M046","M063"],["M046","M065"],["M051","M001"],["M051","M007"],["M051","M044"],["M051","M035"],["M051","M004"],["M051","M005"],["M052","M013"],["M052","M021"],["M052","M003"],["M052","M011"],["M052","M002"],["M053","M054"],["M053","M031"],["M053","M028"],["M053","M034"],["M053","M053"],["M054","M002"],["M054","M021"],["M054","M013"],["M054","M003"],["M055","M020"],["M055","M024"],["M055","M057"],["M056","M036"],["M056","M037"],["M056","M059"],["M057","M001"],["M057","M046"],["M057","M060"],["M057","M004"],["M057","M005"],["M058","M026"],["M058","M029"],["M058","M056"],["M059","M001"],["M059","M044"],["M059","M060"],["M059","M004"],["M059","M005"],["M060","M001"],["M060","M052"],["M060","M046"],["M060","M004"],["M060","M005"],["M061","M036"],["M061","M037"],["M061","M059"],["M062","M036"],["M062","M059"],["M062","M038"],["M063","M001"],["M063","M052"],["M063","M045"],["M063","M004"],["M063","M005"],["M064","M002"],["M064","M010"],["M064","M049"],["M064","M003"],["M066","M001"],["M066","M060"],["M066","M044"],["M066","M004"],["M066","M005"]],"reason":"Pairs into or out of the new moves. No seed source, so source_extra_counts is null.","status":"pending_review"}
+  ]
+}
