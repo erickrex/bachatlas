@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "source_file": "bachata_knowledge_base.example.json",
+  "source_sha256": "90d2f644d84cb296f7904186ba9ee43f1f317c94230e3ac7db8f8176d22d8d34",
+  "source_status": "illustrative_seed_data",
+  "source_created_for": "ChoreoGraph Director prototype",
+  "review_status": "pending_instructor_review",
+  "release_approved_moves": 0,
+  "release_approved_transitions": 0,
+  "notice": "Mechanical candidates still require individual move, state, and pair review. This audit supplies no instructor approvals and changes no source records.",
+  "counts": {
+    "moves": 50,
+    "states": 9,
+    "transitions": 140,
+    "transitions_with_matching_coarse_boundaries": 140,
+    "transitions_tagged_state_match": 126,
+    "matching_transitions_tagged_state_match": 126,
+    "zero_extra_count_transitions": 129,
+    "nonzero_extra_count_transitions": 11,
+    "mechanical_candidates_requiring_review": 129,
+    "held_transitions": 11
+  },
+  "move_durations": {
+    "8": 49,
+    "16": 1
+  },
+  "extra_count_distribution": {
+    "0": 129,
+    "2": 11
+  },
+  "held_transitions": [
+    {
+      "source_move_id": "M002",
+      "source_title": "Open Basic",
+      "target_move_id": "M030",
+      "target_title": "Cross-Hand Change",
+      "source_exit_state": "S_OPEN_TWO",
+      "target_entry_state": "S_OPEN_TWO",
+      "source_extra_counts": 2,
+      "source_reasons": [
+        "hand_change",
+        "phrase_safe"
+      ],
+      "hold_reasons": [
+        "nonzero_extra_counts_outside_mvp",
+        "coarse_state_equality_does_not_remove_extra_counts"
+      ],
+      "review_status": "pending"
+    },
+    {
+      "source_move_id": "M003",
+      "source_title": "Side Basic",
+      "target_move_id": "M039",
+      "target_title": "Side-by-Side Entry",
+      "source_exit_state": "S_OPEN_TWO",
+      "target_entry_state": "S_OPEN_TWO",
+      "source_extra_counts": 2,
+      "source_reasons": [
+        "position_change",
+        "camera_continuity"
+      ],
+      "hold_reasons": [
+        "nonzero_extra_counts_outside_mvp",
+        "coarse_state_equality_does_not_remove_extra_counts"
+      ],
+      "review_status": "pending"
+    },
+    {
+      "source_move_id": "M014",
+      "source_title": "Follower Left Turn",
+      "target_move_id": "M030",
+      "target_title": "Cross-Hand Change",
+      "source_exit_state": "S_OPEN_TWO",
+      "target_entry_state": "S_OPEN_TWO",
+      "source_extra_counts": 2,
+      "source_reasons": [
+        "hand_change",
+        "phrase_safe"
+      ],
+      "hold_reasons": [
+        "nonzero_extra_counts_outside_mvp",
+        "coarse_state_equality_does_not_remove_extra_counts"
+      ],
+      "review_status": "pending"
+    },
+    {
+      "source_move_id": "M016",
+      "source_title": "Outside Turn",
+      "target_move_id": "M039",
+      "target_title": "Side-by-Side Entry",
+      "source_exit_state": "S_OPEN_TWO",
+      "target_entry_state": "S_OPEN_TWO",
+      "source_extra_counts": 2,
+      "source_reasons": [
+        "position_change",
+        "camera_continuity"
+      ],
+      "hold_reasons": [
+        "nonzero_extra_counts_outside_mvp",
+        "coarse_state_equality_does_not_remove_extra_counts"
+      ],
+      "review_status": "pending"
+    },
+    {
+      "source_move_id": "M017",
+      "source_title": "Follower Double Right Turn",
+      "target_move_id": "M050",
+      "target_title": "Closing Pose",
+      "source_exit_state": "S_OPEN_TWO",
+      "target_entry_state": "S_OPEN_TWO",
+      "source_extra_counts": 2,
+      "source_reasons": [
+        "position_change",
+        "terminal"
+      ],
+      "hold_reasons": [
+        "nonzero_extra_counts_outside_mvp",
+        "coarse_state_equality_does_not_remove_extra_counts"
+      ],
+      "review_status": "pending"
+    },
+    {
+      "source_move_id": "M018",
+      "source_title": "Follower Double Left Turn",
+      "target_move_id": "M050",
+      "target_title": "Closing Pose",
+      "source_exit_state": "S_OPEN_TWO",
+      "target_entry_state": "S_OPEN_TWO",
+      "source_extra_counts": 2,
+      "source_reasons": [
+        "position_change",
+        "terminal"
+      ],
+      "hold_reasons": [
+        "nonzero_extra_counts_outside_mvp",
+        "coarse_state_equality_does_not_remove_extra_counts"
+      ],
+      "review_status": "pending"
+    },
+    {
+      "source_move_id": "M020",
+      "source_title": "Single-Hand Return",
+      "target_move_id": "M030",
+      "target_title": "Cross-Hand Change",
+      "source_exit_state": "S_OPEN_TWO",
+      "target_entry_state": "S_OPEN_TWO",
+      "source_extra_counts": 2,
+      "source_reasons": [
+        "hand_change",
+        "phrase_safe"
+      ],
+      "hold_reasons": [
+        "nonzero_extra_counts_outside_mvp",
+        "coarse_state_equality_does_not_remove_extra_counts"
+      ],
+      "review_status": "pending"
+    },
+    {
+      "source_move_id": "M023",
+      "source_title": "Cross-Body Outside Turn",
+      "target_move_id": "M039",
+      "target_title": "Side-by-Side Entry",
+      "source_exit_state": "S_OPEN_TWO",
+      "target_entry_state": "S_OPEN_TWO",
+      "source_extra_counts": 2,
+      "source_reasons": [
+        "position_change",
+        "camera_continuity"
+      ],
+      "hold_reasons": [
+        "nonzero_extra_counts_outside_mvp",
+        "coarse_state_equality_does_not_remove_extra_counts"
+      ],
+      "review_status": "pending"
+    },
+    {
+      "source_move_id": "M027",
+      "source_title": "Unwrap",
+      "target_move_id": "M030",
+      "target_title": "Cross-Hand Change",
+      "source_exit_state": "S_OPEN_TWO",
+      "target_entry_state": "S_OPEN_TWO",
+      "source_extra_counts": 2,
+      "source_reasons": [
+        "hand_change",
+        "phrase_safe"
+      ],
+      "hold_reasons": [
+        "nonzero_extra_counts_outside_mvp",
+        "coarse_state_equality_does_not_remove_extra_counts"
+      ],
+      "review_status": "pending"
+    },
+    {
+      "source_move_id": "M029",
+      "source_title": "Cuddle Exit",
+      "target_move_id": "M039",
+      "target_title": "Side-by-Side Entry",
+      "source_exit_state": "S_OPEN_TWO",
+      "target_entry_state": "S_OPEN_TWO",
+      "source_extra_counts": 2,
+      "source_reasons": [
+        "position_change",
+        "camera_continuity"
+      ],
+      "hold_reasons": [
+        "nonzero_extra_counts_outside_mvp",
+        "coarse_state_equality_does_not_remove_extra_counts"
+      ],
+      "review_status": "pending"
+    },
+    {
+      "source_move_id": "M049",
+      "source_title": "Traveling Follower Turn",
+      "target_move_id": "M050",
+      "target_title": "Closing Pose",
+      "source_exit_state": "S_OPEN_TWO",
+      "target_entry_state": "S_OPEN_TWO",
+      "source_extra_counts": 2,
+      "source_reasons": [
+        "position_change",
+        "terminal"
+      ],
+      "hold_reasons": [
+        "nonzero_extra_counts_outside_mvp",
+        "coarse_state_equality_does_not_remove_extra_counts"
+      ],
+      "review_status": "pending"
+    }
+  ]
+}

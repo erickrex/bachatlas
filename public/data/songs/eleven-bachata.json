@@ -1,0 +1,330 @@
+{
+  "id": "eleven-bachata",
+  "title": "ElevenBachata",
+  "artist": "Rick (original track)",
+  "licence": "Original track provided by project owner for BachAtlas",
+  "source_url": null,
+  "audio": {
+    "path": "audio/eleven-bachata-excerpt.mp3",
+    "sha256": "56c130abb1f3af590c3e7dd87360f116954c367063464c672155967739495c92"
+  },
+  "excerpt": {
+    "source_sha256": "3c739bc2ad14426eef4a987ba16f62cbbb0c0af2a884c0a19ea14bf3c0510777",
+    "start_s": 0,
+    "end_s": 77.208
+  },
+  "rights": {
+    "status": "documented",
+    "record": "docs/media-rights.md#eleven-bachata"
+  },
+  "labelling": {
+    "status": "pending",
+    "method": "automated_draft",
+    "labeller": null,
+    "labelled_at": null,
+    "notes": "AUTOMATED DRAFT, not verified by ear. Tempo measured at 132.0 BPM (0.4545 s/beat) from onset autocorrelation on the PCM waveform, starting at 0.440 s. Intro spans blocks 0-3 (0.44-14.99 s), verse/derecho spans blocks 4-12 (14.99-47.71 s, including the vocal break before the chorus), and chorus/majao spans blocks 13-20 (47.71-76.80 s). Verify count 1, sections, and phrase ends by ear in tools/label.html before release approval."
+  },
+  "beats_s": [
+    0.44,
+    0.895,
+    1.349,
+    1.804,
+    2.258,
+    2.713,
+    3.167,
+    3.622,
+    4.076,
+    4.531,
+    4.985,
+    5.44,
+    5.895,
+    6.349,
+    6.804,
+    7.258,
+    7.713,
+    8.167,
+    8.622,
+    9.076,
+    9.531,
+    9.985,
+    10.44,
+    10.895,
+    11.349,
+    11.804,
+    12.258,
+    12.713,
+    13.167,
+    13.622,
+    14.076,
+    14.531,
+    14.985,
+    15.44,
+    15.895,
+    16.349,
+    16.804,
+    17.258,
+    17.713,
+    18.167,
+    18.622,
+    19.076,
+    19.531,
+    19.985,
+    20.44,
+    20.895,
+    21.349,
+    21.804,
+    22.258,
+    22.713,
+    23.167,
+    23.622,
+    24.076,
+    24.531,
+    24.985,
+    25.44,
+    25.895,
+    26.349,
+    26.804,
+    27.258,
+    27.713,
+    28.167,
+    28.622,
+    29.076,
+    29.531,
+    29.985,
+    30.44,
+    30.895,
+    31.349,
+    31.804,
+    32.258,
+    32.713,
+    33.167,
+    33.622,
+    34.076,
+    34.531,
+    34.985,
+    35.44,
+    35.895,
+    36.349,
+    36.804,
+    37.258,
+    37.713,
+    38.167,
+    38.622,
+    39.076,
+    39.531,
+    39.985,
+    40.44,
+    40.895,
+    41.349,
+    41.804,
+    42.258,
+    42.713,
+    43.167,
+    43.622,
+    44.076,
+    44.531,
+    44.985,
+    45.44,
+    45.895,
+    46.349,
+    46.804,
+    47.258,
+    47.713,
+    48.167,
+    48.622,
+    49.076,
+    49.531,
+    49.985,
+    50.44,
+    50.895,
+    51.349,
+    51.804,
+    52.258,
+    52.713,
+    53.167,
+    53.622,
+    54.076,
+    54.531,
+    54.985,
+    55.44,
+    55.895,
+    56.349,
+    56.804,
+    57.258,
+    57.713,
+    58.167,
+    58.622,
+    59.076,
+    59.531,
+    59.985,
+    60.44,
+    60.895,
+    61.349,
+    61.804,
+    62.258,
+    62.713,
+    63.167,
+    63.622,
+    64.076,
+    64.531,
+    64.985,
+    65.44,
+    65.895,
+    66.349,
+    66.804,
+    67.258,
+    67.713,
+    68.167,
+    68.622,
+    69.076,
+    69.531,
+    69.985,
+    70.44,
+    70.895,
+    71.349,
+    71.804,
+    72.258,
+    72.713,
+    73.167,
+    73.622,
+    74.076,
+    74.531,
+    74.985,
+    75.44,
+    75.895,
+    76.349,
+    76.804
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "start_s": 0.44,
+      "end_s": 4.076
+    },
+    {
+      "index": 1,
+      "start_s": 4.076,
+      "end_s": 7.713
+    },
+    {
+      "index": 2,
+      "start_s": 7.713,
+      "end_s": 11.349
+    },
+    {
+      "index": 3,
+      "start_s": 11.349,
+      "end_s": 14.985
+    },
+    {
+      "index": 4,
+      "start_s": 14.985,
+      "end_s": 18.622
+    },
+    {
+      "index": 5,
+      "start_s": 18.622,
+      "end_s": 22.258
+    },
+    {
+      "index": 6,
+      "start_s": 22.258,
+      "end_s": 25.895
+    },
+    {
+      "index": 7,
+      "start_s": 25.895,
+      "end_s": 29.531
+    },
+    {
+      "index": 8,
+      "start_s": 29.531,
+      "end_s": 33.167
+    },
+    {
+      "index": 9,
+      "start_s": 33.167,
+      "end_s": 36.804
+    },
+    {
+      "index": 10,
+      "start_s": 36.804,
+      "end_s": 40.44
+    },
+    {
+      "index": 11,
+      "start_s": 40.44,
+      "end_s": 44.076
+    },
+    {
+      "index": 12,
+      "start_s": 44.076,
+      "end_s": 47.713
+    },
+    {
+      "index": 13,
+      "start_s": 47.713,
+      "end_s": 51.349
+    },
+    {
+      "index": 14,
+      "start_s": 51.349,
+      "end_s": 54.985
+    },
+    {
+      "index": 15,
+      "start_s": 54.985,
+      "end_s": 58.622
+    },
+    {
+      "index": 16,
+      "start_s": 58.622,
+      "end_s": 62.258
+    },
+    {
+      "index": 17,
+      "start_s": 62.258,
+      "end_s": 65.895
+    },
+    {
+      "index": 18,
+      "start_s": 65.895,
+      "end_s": 69.531
+    },
+    {
+      "index": 19,
+      "start_s": 69.531,
+      "end_s": 73.167
+    },
+    {
+      "index": 20,
+      "start_s": 73.167,
+      "end_s": 76.804
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-1",
+      "kind": "intro",
+      "start_block": 0,
+      "end_block": 4
+    },
+    {
+      "id": "sec-2",
+      "kind": "derecho",
+      "start_block": 4,
+      "end_block": 13
+    },
+    {
+      "id": "sec-3",
+      "kind": "majao",
+      "start_block": 13,
+      "end_block": 21
+    }
+  ],
+  "phrase_end_blocks": [
+    3,
+    11,
+    20
+  ]
+}

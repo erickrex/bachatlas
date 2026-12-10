@@ -1,0 +1,272 @@
+{
+  "id": "elijah-k-bachata",
+  "title": "Bachata",
+  "artist": "Elijah_K",
+  "licence": "CC BY 4.0",
+  "source_url": "https://freemusicarchive.org/music/elijah-k/single/bachata/",
+  "audio": {
+    "path": "audio/elijah-k-bachata-excerpt.mp3",
+    "sha256": "53bf3fe3686ae9330da3ffa4300ec5bb15b7eab16024c00f68871b589a407c45"
+  },
+  "excerpt": {
+    "source_sha256": "bc7f6f4c509240293155fba1b428b09f56fdc4768c920874db9f0d4399589dff",
+    "start_s": 1.48898,
+    "end_s": 67.500408
+  },
+  "rights": {
+    "status": "documented",
+    "record": "docs/media-rights.md#elijah-k-bachata"
+  },
+  "attribution": {
+    "line": "\"Bachata\" by Elijah_K (https://freemusicarchive.org/music/elijah-k/single/bachata/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Excerpt 0:01.489 to 1:07.500, cut at MP3 frame boundaries without re-encoding; tags removed.",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Excerpt 0:01.489 to 1:07.500, cut at MP3 frame boundaries without re-encoding; tags removed."
+  },
+  "labelling": {
+    "status": "pending",
+    "method": "automated_draft",
+    "labeller": null,
+    "labelled_at": null,
+    "notes": "AUTOMATED DRAFT, not verified by ear. Beat times are the unmodified output of the librosa 1.0.1 beat tracker on this excerpt (29 Nov 2026). Count 1 is where the full band enters (source 2.0 s); the loud and quiet halves of the song each start on this beat every 32 beats, and low-band hits fall on counts 1, 3, 5 and 7. Count 1 could still be a count 5; check it first. The last block ends in the fade-out. Section kinds are guesses: the loud 4-block halves are drafted as derecho, the first quiet half as majao and the last as outro. Phrase ends are not drafted. A person must check count 1, every block boundary, the sections and the phrase ends by ear before approval."
+  },
+  "beats_s": [
+    0.551,
+    1.051,
+    1.55,
+    2.049,
+    2.548,
+    3.048,
+    3.553,
+    4.052,
+    4.551,
+    5.05,
+    5.55,
+    6.049,
+    6.548,
+    7.047,
+    7.546,
+    8.046,
+    8.551,
+    9.05,
+    9.549,
+    10.048,
+    10.553,
+    11.053,
+    11.552,
+    12.051,
+    12.55,
+    13.05,
+    13.549,
+    14.054,
+    14.553,
+    15.052,
+    15.552,
+    16.051,
+    16.556,
+    17.055,
+    17.554,
+    18.054,
+    18.553,
+    19.052,
+    19.551,
+    20.056,
+    20.555,
+    21.055,
+    21.554,
+    22.053,
+    22.552,
+    23.052,
+    23.551,
+    24.05,
+    24.555,
+    25.054,
+    25.554,
+    26.053,
+    26.552,
+    27.051,
+    27.55,
+    28.056,
+    28.555,
+    29.054,
+    29.553,
+    30.052,
+    30.557,
+    31.051,
+    31.568,
+    32.061,
+    32.554,
+    33.048,
+    33.547,
+    34.052,
+    34.551,
+    35.051,
+    35.55,
+    36.049,
+    36.548,
+    37.047,
+    37.547,
+    38.046,
+    38.551,
+    39.05,
+    39.549,
+    40.049,
+    40.554,
+    41.047,
+    41.552,
+    42.051,
+    42.551,
+    43.05,
+    43.549,
+    44.048,
+    44.553,
+    45.053,
+    45.552,
+    46.051,
+    46.55,
+    47.049,
+    47.549,
+    48.048,
+    48.553,
+    49.052,
+    49.551,
+    50.051,
+    50.55,
+    51.055,
+    51.554,
+    52.053,
+    52.553,
+    53.052,
+    53.551,
+    54.05,
+    54.555,
+    55.055,
+    55.554,
+    56.053,
+    56.552,
+    57.057,
+    57.556,
+    58.056,
+    58.555,
+    59.054,
+    59.553,
+    60.053,
+    60.552,
+    61.057,
+    61.556,
+    62.055,
+    62.555,
+    63.048,
+    63.565,
+    64.052,
+    64.54
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "start_s": 0.551,
+      "end_s": 4.551
+    },
+    {
+      "index": 1,
+      "start_s": 4.551,
+      "end_s": 8.551
+    },
+    {
+      "index": 2,
+      "start_s": 8.551,
+      "end_s": 12.55
+    },
+    {
+      "index": 3,
+      "start_s": 12.55,
+      "end_s": 16.556
+    },
+    {
+      "index": 4,
+      "start_s": 16.556,
+      "end_s": 20.555
+    },
+    {
+      "index": 5,
+      "start_s": 20.555,
+      "end_s": 24.555
+    },
+    {
+      "index": 6,
+      "start_s": 24.555,
+      "end_s": 28.555
+    },
+    {
+      "index": 7,
+      "start_s": 28.555,
+      "end_s": 32.554
+    },
+    {
+      "index": 8,
+      "start_s": 32.554,
+      "end_s": 36.548
+    },
+    {
+      "index": 9,
+      "start_s": 36.548,
+      "end_s": 40.554
+    },
+    {
+      "index": 10,
+      "start_s": 40.554,
+      "end_s": 44.553
+    },
+    {
+      "index": 11,
+      "start_s": 44.553,
+      "end_s": 48.553
+    },
+    {
+      "index": 12,
+      "start_s": 48.553,
+      "end_s": 52.553
+    },
+    {
+      "index": 13,
+      "start_s": 52.553,
+      "end_s": 56.552
+    },
+    {
+      "index": 14,
+      "start_s": 56.552,
+      "end_s": 60.552
+    },
+    {
+      "index": 15,
+      "start_s": 60.552,
+      "end_s": 64.54
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-1",
+      "kind": "derecho",
+      "start_block": 0,
+      "end_block": 4
+    },
+    {
+      "id": "sec-2",
+      "kind": "majao",
+      "start_block": 4,
+      "end_block": 8
+    },
+    {
+      "id": "sec-3",
+      "kind": "derecho",
+      "start_block": 8,
+      "end_block": 12
+    },
+    {
+      "id": "sec-4",
+      "kind": "outro",
+      "start_block": 12,
+      "end_block": 16
+    }
+  ],
+  "phrase_end_blocks": []
+}

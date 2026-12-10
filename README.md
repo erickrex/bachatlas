@@ -288,7 +288,7 @@ bachata_knowledge_base.candidates.json   Synthetic candidate catalog, review inp
 >
 > I recorded and own all the dance footage in BachAtlas. I reviewed all 15 moves and approved the 58 transitions in the app.
 >
-> I reused an existing set of example data as the starting point for the catalog. Kiro generated the draft catalog.
+> See [how I built the catalog and used AI](docs/provenance.md), [media rights](docs/media-rights.md), and [practice and test results](docs/validation.md).
 
 - **Audio:** one record per excerpt in [docs/media-rights.md](docs/media-rights.md). Full source recordings are not committed.
   - "Bachata" by Elijah_K (<https://freemusicarchive.org/music/elijah-k/single/bachata/>), licensed under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Excerpt 0:01.489 to 1:07.500, cut at MP3 frame boundaries without re-encoding; tags removed.

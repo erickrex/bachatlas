@@ -1,0 +1,23 @@
+{
+  "source_sha256": "1bbbe917e6a0d13b133b1c4f2e444cc09faa041ec7c447162bb23951b433d4c8",
+  "source_bytes": 6364268,
+  "source_frames": 11048,
+  "source_duration_s": 265.152,
+  "sample_rate": 48000,
+  "samples_per_frame": 1152,
+  "requested_start_s": 14.3,
+  "requested_end_s": 88.3,
+  "start_s": 14.304,
+  "end_s": 88.296,
+  "duration_s": 73.992,
+  "start_frame": 596,
+  "end_frame": 3679,
+  "first_frame_main_data_begin": 470,
+  "output_sha256": "7a94f7d1301ab19448ce36a4952f80f71c82ba806647b5db837987c078ecd0ac",
+  "output_bytes": 1775808,
+  "edits": [
+    "Kept source audio frames 596 to 3678 byte for byte; no decoding or re-encoding",
+    "Dropped the ID3v2 tag",
+    "Dropped the Xing/Info/VBRI header frame"
+  ]
+}
