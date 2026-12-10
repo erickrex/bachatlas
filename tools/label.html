@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>BachAtlas excerpt labeller (dev only)</title>
+    <style>
+      :root { color-scheme: light; font-family: system-ui, sans-serif; line-height: 1.4; color: #1a1a1a; background: #fafafa; }
+      body { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+      h1 { font-size: 1.4rem; margin: 0 0 0.5rem; }
+      h2 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+      fieldset { border: 1px solid #888; border-radius: 6px; margin: 0 0 1rem; padding: 0.75rem; min-width: 0; }
+      legend { font-weight: 600; padding: 0 0.25rem; }
+      label { margin-right: 0.75rem; }
+      button, select, input, textarea { font: inherit; }
+      button { padding: 0.3rem 0.7rem; margin: 0.15rem; border: 1px solid #444; border-radius: 4px; background: #fff; color: #1a1a1a; cursor: pointer; }
+      button:disabled { color: #666; border-color: #999; cursor: not-allowed; }
+      :focus-visible { outline: 3px solid #0050b3; outline-offset: 2px; }
+      kbd { border: 1px solid #666; border-radius: 3px; padding: 0 0.3rem; background: #fff; font-family: ui-monospace, monospace; }
+      .warn { border-left: 4px solid #a35200; background: #fff4e5; padding: 0.5rem 0.75rem; }
+      .now { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.5rem; font-variant-numeric: tabular-nums; }
+      .now div { background: #fff; border: 1px solid #ccc; border-radius: 4px; padding: 0.4rem; }
+      .count { font-size: 2rem; font-weight: 700; text-align: center; }
+      .count.one { background: #003a8c; color: #fff; }
+      /* On a phone the tables scroll sideways instead of widening the page. */
+      .table-wrap { overflow-x: auto; max-width: 100%; }
+      table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+      textarea { max-width: 100%; box-sizing: border-box; }
+      th, td { border-bottom: 1px solid #ccc; padding: 0.2rem 0.4rem; text-align: left; }
+      tr.current { background: #e6f0ff; }
+      #issues li { color: #8a1c1c; }
+      .ok { color: #1d5c1d; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <h1>Excerpt labeller</h1>
+    <p class="warn">
+      Development tool, not part of the app build. Open it with <code>npm run dev</code> at <code>/tools/label.html</code>.
+      Listen, tap, check, then download the song map and replace <code>public/data/songs/&lt;id&gt;.json</code>.
+      Approve only labels you have checked by ear.
+    </p>
+
+    <fieldset>
+      <legend>Song</legend>
+      <label>Song map <select id="song"></select></label>
+      <label>Or open a saved map <input id="file" type="file" accept="application/json,.json" /></label>
+      <p id="song-info"></p>
+      <audio id="audio" controls preload="auto" style="width: 100%"></audio>
+    </fieldset>
+
+    <fieldset>
+      <legend>Play and tap</legend>
+      <div>
+        <button id="play" type="button" aria-keyshortcuts="k">Play/pause (<kbd>K</kbd>)</button>
+        <button id="back" type="button" aria-keyshortcuts="j">Back 2 s (<kbd>J</kbd>)</button>
+        <button id="fwd" type="button" aria-keyshortcuts="l">Forward 2 s (<kbd>L</kbd>)</button>
+        <label>Speed
+          <select id="rate" aria-keyshortcuts="[ ]">
+            <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option>
+          </select>
+        </label>
+        <label><input id="click" type="checkbox" aria-keyshortcuts="c" /> Click on labelled beats (<kbd>C</kbd>)</label>
+      </div>
+      <div>
+        <button id="tap" type="button" aria-keyshortcuts="b">Tap beat (<kbd>B</kbd>)</button>
+        <button id="tap1" type="button" aria-keyshortcuts="n">Tap count 1 (<kbd>N</kbd>)</button>
+        <button id="del" type="button" aria-keyshortcuts="x">Delete nearest beat (<kbd>X</kbd>)</button>
+        <button id="sec" type="button" aria-keyshortcuts="s">Section starts at this block (<kbd>S</kbd>)</button>
+        <button id="phrase" type="button" aria-keyshortcuts="e">Toggle phrase end at this block (<kbd>E</kbd>)</button>
+        <button id="clear" type="button">Clear all beats</button>
+        <label>Tap latency (ms) <input id="latency" type="number" value="0" min="0" max="300" step="5" style="width: 5rem" /></label>
+      </div>
+      <p>
+        Shortcuts work while focus is outside text fields and lists. Count 1 is the first beat of block 0; blocks are
+        every 8 beats from it, and incomplete blocks at the end are dropped. The latency is subtracted from each tap.
+      </p>
+      <div class="now" aria-hidden="true">
+        <div>Time <span id="t">0.000</span> s</div>
+        <div id="count" class="count">–</div>
+        <div>Block <span id="blk">–</span></div>
+        <div>Section <span id="secnow">–</span></div>
+        <div>Beats <span id="nbeats">0</span></div>
+      </div>
+      <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+    </fieldset>
+
+    <h2>Sections</h2>
+    <p>Each section runs from its start block to the next section's start, so sections always cover every block once.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">ID</th><th scope="col">Blocks</th><th scope="col">Kind</th><th scope="col">Actions</th></tr></thead>
+        <tbody id="sections"></tbody>
+      </table>
+    </div>
+
+    <h2>Blocks</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Block</th><th scope="col">Start (s)</th><th scope="col">End (s)</th><th scope="col">Section</th><th scope="col">Phrase end</th><th scope="col">Seek</th></tr></thead>
+        <tbody id="blocks"></tbody>
+      </table>
+    </div>
+
+    <h2>Labelling and download</h2>
+    <fieldset>
+      <legend>Labeller</legend>
+      <label>Your name <input id="labeller" type="text" autocomplete="name" /></label>
+      <label>Date <input id="date" type="date" /></label>
+      <div>
+        <label><input id="verified" type="checkbox" /> I checked count 1, every block boundary, the sections and the phrase ends by ear, and approve these labels.</label>
+      </div>
+      <label>Notes <textarea id="notes" rows="2" cols="60"></textarea></label>
+      <div>
+        <button id="download" type="button">Download song map JSON</button>
+      </div>
+      <p>
+        Without the approval box the file is saved as <code>pending</code>. Approved files have
+        <code>method: "by_ear"</code> and need your name and the date.
+      </p>
+      <ul id="issues" aria-live="polite"></ul>
+    </fieldset>
+
+    <script type="module" src="./label.ts"></script>
+  </body>
+</html>
