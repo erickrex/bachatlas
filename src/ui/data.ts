@@ -183,7 +183,7 @@ export async function loadSongs(fetcher: FetchJson, base: string, index: SongInd
 }
 
 // ---------------------------------------------------------------------------
-// Reference move clips (imported from bachata_buddy)
+// Reference move clips
 // ---------------------------------------------------------------------------
 
 const MoveClipEntryShape = z.looseObject({

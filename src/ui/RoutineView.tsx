@@ -246,7 +246,7 @@ export function RoutineView({
             aria-selected={tab === 'graph'}
             onClick={() => setTab('graph')}
           >
-            Relate Graph{lastEdit ? ' · Updated' : ''}
+            Relate Graph
           </button>
         </div>
       )}
@@ -260,6 +260,7 @@ export function RoutineView({
           rejected={rejected}
           lastEdit={lastEdit}
           moveTitle={moveTitle}
+          stateTitle={stateTitle}
           onSelectStep={seekToStep}
         />
       )}

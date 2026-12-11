@@ -348,7 +348,7 @@ describe('RoutineGraphView', () => {
     },
   ];
 
-  it('distinguishes explicitly rejected transitions (with recorded reasons) from unreviewed pairs and highlights replacements', () => {
+  it('renders a clean linear move chain with verified transitions, highlights swaps, and lists rejected same-state pairs', () => {
     const onSelectStep = vi.fn();
     act(() => {
       render(
@@ -365,22 +365,25 @@ describe('RoutineGraphView', () => {
       );
     });
 
-    expect(root.querySelectorAll('.graph-cluster')).toHaveLength(2);
-    // Background spaghetti arrows are omitted; only routine + explicitly rejected edges are drawn
-    expect(root.querySelector('.graph-edges-bg')).toBeNull();
-    expect(root.querySelectorAll('.graph-edges-rejected path')).toHaveLength(1);
+    // Clean step chain with no complex SVG web
+    expect(root.querySelector('svg')).toBeNull();
+    expect(root.querySelectorAll('.chain-node')).toHaveLength(2);
+    expect(root.querySelectorAll('.chain-edge')).toHaveLength(1);
+    expect(root.querySelector('.chain-edge')?.textContent).toContain('CAN_FOLLOW');
+    expect(root.querySelector('.chain-edge')?.textContent).toContain('Lead right turn');
+
+    // Swapped step and its connected edge are highlighted in green
+    expect(root.querySelector('.chain-node.replaced[data-move="M013"]')).not.toBeNull();
+    expect(root.querySelector('.chain-swapped-tag')?.textContent).toContain('Swapped from');
+    expect(root.querySelector('.chain-edge[data-replaced="true"]')).not.toBeNull();
+
+    // Explicitly rejected same-state transition reason is shown
     expect(root.querySelector('.rejected-reasons')?.textContent).toContain('Awkward transition excluded despite matching boundary states');
-    expect(root.querySelector('.graph-legend')?.textContent).toContain('Rejected (1)');
 
-    // Replacement banner and green-highlighted edge/node appear
-    expect(root.querySelector('.graph-reroute-banner')?.textContent).toContain('Step 2 swapped');
-    expect(root.querySelector('.graph-edges-routine path[data-replaced="true"]')).not.toBeNull();
-    expect(root.querySelector('.graph-node.replaced[data-move="M013"]')).not.toBeNull();
-
-    // Click node M013 (step 2) to jump playback
-    const node = root.querySelector<SVGGElement>('.graph-node[data-move="M013"]')!;
+    // Click step 2 node to jump playback
+    const node = root.querySelector<HTMLButtonElement>('.chain-node[data-move="M013"]')!;
     act(() => {
-      node.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      node.click();
     });
     expect(onSelectStep).toHaveBeenCalledWith(routine.steps[1]);
   });

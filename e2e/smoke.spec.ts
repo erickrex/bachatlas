@@ -8,13 +8,13 @@
 import { expect, test } from '@playwright/test';
 import { audioTime, expectReady, expectSetupBar, FIXTURE, useFixtureGraph } from './support';
 
-const SONG = { id: 'elijah-k-bachata', label: /Bachata\s+by Elijah_K/ };
+const SONG = { id: 'eleven-bachata', label: /ElevenBachata/ };
 const SEED = 1;
-/** Seed 1, intermediate, from the synthetic open hold, 8 blocks of "Bachata". */
+/** Seed 1, intermediate, from the synthetic open hold, 8 blocks of "ElevenBachata". */
 const ROUTINE = ['M902', 'M904', 'M905', 'M906', 'M901', 'M902', 'M904'];
-/** Block start times of "Bachata" (public/data/songs/elijah-k-bachata.json). */
-const BLOCK_START_S = [0.551, 4.551, 8.551, 12.55, 16.556, 20.555, 24.555, 28.555];
-const WINDOW_END_S = 32.554;
+/** Block start times of "ElevenBachata" (public/data/songs/eleven-bachata.json). */
+const BLOCK_START_S = [0, 3.636, 7.273, 10.909, 14.545, 18.182, 21.818, 25.455];
+const WINDOW_END_S = 29.091;
 
 test.describe('with the synthetic fixture graph', () => {
   test.beforeEach(async ({ page }) => {

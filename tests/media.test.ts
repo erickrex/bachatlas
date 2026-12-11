@@ -246,7 +246,7 @@ describe('check_media', () => {
   });
 
   it('reads explicit anchors and GitHub heading slugs', () => {
-    expect(headingSlug('Bachata, by Elijah_K')).toBe('bachata-by-elijah_k');
+    expect(headingSlug('ElevenBachata, by Rick')).toBe('elevenbachata-by-rick');
     expect([...markdownAnchors('<a id="x-1"></a>\n\n## Two words\n')]).toEqual(['x-1', 'two-words']);
   });
 });

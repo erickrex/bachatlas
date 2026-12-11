@@ -8,7 +8,7 @@
 import { expect, test } from '@playwright/test';
 import { expectNoSeriousA11yViolations, expectReady, expectSetupBar, expectVisibleFocus, tabTo, useFixtureGraph } from './support';
 
-const ROUTINE_HASH = '#song=elijah-k-bachata&level=1&start=S_SYNTH_OPEN&blocks=8&seed=1';
+const ROUTINE_HASH = '#song=eleven-bachata&level=1&start=S_SYNTH_OPEN&blocks=8&seed=1';
 
 test('axe: the production empty state', async ({ page }) => {
   await page.goto('./');
@@ -66,7 +66,7 @@ test.describe('with the synthetic fixture graph', () => {
     await expectSetupBar(page);
 
     // Song: the radio group takes one Tab stop; Space checks the focused song.
-    const song = page.getByRole('radio', { name: /Bachata\s+by Elijah_K/ });
+    const song = page.getByRole('radio', { name: /ElevenBachata/ });
     await tabTo(page, song, 'song');
     await page.keyboard.press('Space');
     await expect(song).toBeChecked();

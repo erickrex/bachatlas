@@ -132,7 +132,7 @@ describe('choices', () => {
   });
 
   it('round-trips a complete request through the URL hash and ignores malformed fields', () => {
-    const request = { song: 'elijah-k-bachata', max_level: 1 as const, start_state: 'S_OPEN_TWO', blocks: 8, seed: 123 };
+    const request = { song: 'eleven-bachata', max_level: 1 as const, start_state: 'S_OPEN_TWO', blocks: 8, seed: 123 };
     const parsed = parseHash(formatHash(request));
     expect(parsed).toEqual(request);
     expect(isCompleteHash(parsed)).toBe(true);

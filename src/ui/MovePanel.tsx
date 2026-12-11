@@ -28,8 +28,7 @@ export function MovePanel({
           <figure class="move-video" data-clip={clip.clip.clip_id}>
             <video key={clip.url} src={clip.url} controls playsInline loop muted preload="metadata" />
             <figcaption class="note">
-              Reference clip: <code>{clip.clip.clip_id}</code> ({clip.clip.move_label}, ~{clip.clip.estimated_tempo} BPM,
-              imported from <code>bachata_buddy</code>).
+              Reference clip: <code>{clip.clip.clip_id}</code> ({clip.clip.move_label}, ~{clip.clip.estimated_tempo} BPM).
             </figcaption>
           </figure>
         )}
