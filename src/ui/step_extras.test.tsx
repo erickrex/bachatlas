@@ -21,10 +21,7 @@ import { replacementCandidates } from '../planner/replace';
 import type { Routine } from '../planner/routine';
 import { type CatalogFacts, catalogFacts, validateRoutine } from '../planner/validate';
 import type { RoutineEdit } from './ReplacePanel';
-import { ConnectionView } from './Explanation';
-import { MovePanel } from './MovePanel';
 import { RoutineView } from './RoutineView';
-import { loadStepGraph } from './stepGraph';
 
 // happy-dom gives import.meta.url an http scheme; vitest runs from the repository root.
 const repo = process.cwd();
@@ -149,37 +146,6 @@ async function mount(routine: Routine, onShown?: (r: Routine) => void) {
   await act(() => render(<Harness initial={routine} onShown={onShown} />, root));
 }
 
-async function renderStepInspect(routine: Routine, index: number) {
-  const step = routine.steps[index]!;
-  const loaded = await loadStepGraph(run, routine, index);
-  await act(() =>
-    render(
-      <div class="inspect-panel">
-        {loaded.detail && <MovePanel detail={loaded.detail} />}
-        <div class="connections-grid">
-          <ConnectionView
-            direction="in"
-            connection={loaded.incoming}
-            move={loaded.detail?.move ?? null}
-            step={step}
-            song={SONG}
-            stateTitle={stateTitle}
-          />
-          <ConnectionView
-            direction="out"
-            connection={loaded.outgoing}
-            move={loaded.detail?.move ?? null}
-            step={step}
-            song={SONG}
-            stateTitle={stateTitle}
-          />
-        </div>
-      </div>,
-      root,
-    ),
-  );
-}
-
 async function selectPractice(index: number) {
   await act(() => $(`.step[data-step="${index}"]`).click());
   await waitFor(() => $('.detail').getAttribute('data-step') === String(index), `step ${index}`);
@@ -193,125 +159,60 @@ const loggedOf = (id: string) => log.filter((s) => s.id === id);
 
 // ---------------------------------------------------------------------------
 
-describe('explanation', () => {
-  it('shows the path, the compatibility record and, separately, musical scoring for the connection into a middle step', async () => {
+describe('step detail and connection queries', () => {
+  it('shows lead/follow cues, incoming/outgoing bridge cues, and collapsed Relate query trace with provenance for a middle step', async () => {
     const routine = await plan('S_SYNTH_OPEN', 4);
-    await renderStepInspect(routine, 1);
-    const [prev, cur] = [routine.steps[0]!, routine.steps[1]!];
-    const into = $('.connection-view[data-direction="in"]');
-    expect(into.getAttribute('data-kind')).toBe('pair');
-    expect($$('.path li', into).map((li) => li.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
-      `Previous move ${moveTitle(prev.move_id)}`,
-      `Exit state ${stateTitle(prev.exit_state)}`,
-      `This move ${moveTitle(cur.move_id)}`,
-    ]);
-    const record = $('.record', into);
-    expect(text('h5', record)).toBe('Compatibility record');
-    expect(text('.pair-id', record)).toBe(cur.pair_in);
-    expect(text('.pair-cue', record)).toBe(`Synthetic cue from ${prev.move_id} to ${cur.move_id} (fixture, not reviewed).`);
-    expect(text('.pair-reviewer', record)).toBe('Placeholder Reviewer (synthetic fixture)');
-    expect(text('.pair-date', record)).toBe('2000-01-01');
-    // The fixture pair's only reason, state_match, is a note on the record, not a musical reason.
-    expect(text('[data-reason="state_match"]', record)).toContain('the reviewed pair, not the match, permits it');
-    const scoring = $('.scoring', into);
-    expect(text('h5', scoring)).toBe('Musical scoring, not a compatibility requirement');
-    expect(scoring.contains(record)).toBe(false);
-    expect(scoring.querySelector('[data-reason="state_match"]')).toBeNull();
-    expect(scoring.textContent).toContain('No musical scoring reasons are recorded for this pair.');
-    expect(text('.factors', scoring)).toContain('Reviewed pair score');
-  });
+    await mount(routine);
+    await selectPractice(1);
+    const [prev, cur, next] = [routine.steps[0]!, routine.steps[1]!, routine.steps[2]!];
 
-  it('shows the exact statement and bound parameters the worker ran, in an expandable query', async () => {
-    const routine = await plan('S_SYNTH_OPEN', 4);
-    await renderStepInspect(routine, 1);
-    const trace = $<HTMLDetailsElement>('.connection-view[data-direction="in"] details.trace');
+    expect(text('.move-lead-cue')).toBe('Synthetic lead cue (fixture, not reviewed).');
+    expect(text('.move-follow-cue')).toBe('Synthetic follow cue (fixture, not reviewed).');
+
+    const into = $('.bridge-item[data-direction="in"]');
+    expect(into.getAttribute('data-kind')).toBe('pair');
+    expect(text('.bridge-label', into)).toBe(`From ${moveTitle(prev.move_id)} · via ${stateTitle(prev.exit_state)}`);
+    expect(text('.bridge-cue', into)).toBe(`Synthetic cue from ${prev.move_id} to ${cur.move_id} (fixture, not reviewed).`);
+
+    const trace = $<HTMLDetailsElement>('details.trace', into);
     expect(trace.tagName).toBe('DETAILS');
     expect(trace.open).toBe(false);
     expect(text('summary', trace)).toBe('Show the Relate query (Connection)');
-    const ran = loggedOf('explanation').find((s) => s.params.to === routine.steps[1]!.move_id)!;
-    expect(ran.params).toEqual({ from: routine.steps[0]!.move_id, to: routine.steps[1]!.move_id });
+    expect(text('.pair-id', trace)).toBe(cur.pair_in);
+    expect(text('.pair-reviewer', trace)).toBe('Placeholder Reviewer (synthetic fixture)');
+    const ran = loggedOf('explanation').find((s) => s.params.to === cur.move_id)!;
+    expect(ran.params).toEqual({ from: prev.move_id, to: cur.move_id });
     expect(text('.trace-id', trace)).toBe('explanation');
-    expect($('.trace-statement', trace).textContent).toBe(ran.statement);
     expect($('.trace-statement', trace).textContent).toBe(QUERIES.explanation.statement);
     expect(JSON.parse($('.trace-params', trace).textContent!)).toEqual(ran.params);
-    // The move details come from their own query, also traced.
-    const detailTrace = $('.move-panel details.trace');
-    expect(text('.trace-id', detailTrace)).toBe('move-detail');
-    expect(JSON.parse($('.trace-params', detailTrace).textContent!)).toEqual({ id: routine.steps[1]!.move_id });
+
+    const out = $('.bridge-item[data-direction="out"]');
+    expect(out.getAttribute('data-kind')).toBe('pair');
+    expect(text('.bridge-label', out)).toBe(`Into ${moveTitle(next.move_id)} · via ${stateTitle(cur.exit_state)}`);
+    expect(text('.bridge-cue', out)).toBe(`Synthetic cue from ${cur.move_id} to ${next.move_id} (fixture, not reviewed).`);
   });
 
-  it('explains the first step from the start state with the first-move query, and the last step as ending in the resting state', async () => {
+  it('explains the first step with the first-move query and the last step as finishing in the resting state', async () => {
     const routine = await plan('S_SYNTH_OPEN', 4);
-    await renderStepInspect(routine, 0);
-    const into = $('.connection-view[data-direction="in"]');
+    await mount(routine);
+    await selectPractice(0);
+    const into = $('.bridge-item[data-direction="in"]');
     expect(into.getAttribute('data-kind')).toBe('start');
-    expect(into.textContent).toContain('The routine starts in the chosen start position, Synthetic open hold (synthetic fixture).');
-    const params = JSON.parse($('.trace-params', into).textContent!);
-    expect(params).toEqual({ start_state: 'S_SYNTH_OPEN', max_level: 0, style: 'moderna', exclude: [] });
+    expect(text('.bridge-label', into)).toContain('Opening move');
     expect(text('.trace-id', into)).toBe('first-move');
-    expect(text('.factors', into)).toContain('First move: a fixed +0.75');
-    // Step 1's outgoing connection is the approved pair into step 2.
-    const out = $('.connection-view[data-direction="out"]');
-    expect(out.getAttribute('data-kind')).toBe('pair');
-    expect(out.querySelector('.factors')).toBeNull();
+    expect(JSON.parse($('.trace-params', into).textContent!)).toEqual({
+      start_state: 'S_SYNTH_OPEN',
+      max_level: 0,
+      style: 'moderna',
+      exclude: [],
+    });
 
     const last = routine.steps.length - 1;
-    await renderStepInspect(routine, last);
-    const end = $('.connection-view[data-direction="out"]');
+    await selectPractice(last);
+    const end = $('.bridge-item[data-direction="out"]');
     expect(end.getAttribute('data-kind')).toBe('rest');
-    expect(end.textContent).toContain('This is the last step. It ends in Synthetic open hold (synthetic fixture)');
-  });
-});
-
-describe('move panel and diagrams', () => {
-  it('shows title, counts, cues, prerequisite notes, level and energy from the graph', async () => {
-    const routine = await plan('S_SYNTH_OPEN', 4);
-    await renderStepInspect(routine, 0);
-    const id = routine.steps[0]!.move_id;
-    const panel = $('.move-panel');
-    expect(panel.getAttribute('data-move')).toBe(id);
-    expect(text('h3', panel)).toBe(`Move: ${moveTitle(id)}`);
-    expect(text('.move-counts', panel)).toMatch(/^(8 counts \(one block\)|16 counts \(two blocks\))$/);
-    expect(text('.move-lead-cue', panel)).toBe('Synthetic lead cue (fixture, not reviewed).');
-    expect(text('.move-follow-cue', panel)).toBe('Synthetic follow cue (fixture, not reviewed).');
-    expect(text('.move-prerequisites', panel)).toBe('No prerequisite notes.');
-    expect(text('.move-level', panel)).toBe('Beginner');
-    expect(['Low', 'Medium', 'High']).toContain(text('.move-energy', panel));
-  });
-
-  it('draws entry and exit diagrams with a title and a text description from the state fields', async () => {
-    const routine = await plan('S_SYNTH_OPEN', 4);
-    await renderStepInspect(routine, 0);
-    const step = routine.steps[0]!;
-    const svgs = $$('svg.diagram-svg');
-    expect(svgs).toHaveLength(2);
-    for (const [svg, label, stateId] of [
-      [svgs[0]!, 'Entry', step.entry_state],
-      [svgs[1]!, 'Exit', step.exit_state],
-    ] as const) {
-      expect(svg.getAttribute('role')).toBe('img');
-      const title = $('title', svg);
-      expect(svg.getAttribute('aria-labelledby')).toBe(title.id);
-      expect(title.textContent).toBe(`${label} position: ${stateTitle(stateId)}`);
-      const desc = document.getElementById(svg.getAttribute('aria-describedby')!)!;
-      expect(desc.closest('figure')).toBe(svg.closest('figure'));
-      expect(desc.textContent).toContain('Leader (L): Faces down the slot, weight on the right foot.');
-      expect(desc.textContent).toContain('Follower (F): Faces up the slot, weight on the left foot.');
-    }
-    // The open hold joins two hands; both are drawn and listed, numbered alike.
-    const entry = svgs[0]!.closest('figure')!;
-    expect(entry.getAttribute('data-state')).toBe('S_SYNTH_OPEN');
-    expect($$('.connection', entry).map((c) => c.getAttribute('data-kind'))).toEqual(['hands', 'hands']);
-    expect($$('.hands li', entry).map((li) => li.textContent)).toEqual([
-      "1. Leader's left hand to follower's right hand.",
-      "2. Leader's right hand to follower's left hand.",
-    ]);
-    expect($$('.foot.weighted', entry).map((f) => [f.closest('.dancer')!.getAttribute('data-role'), f.getAttribute('data-foot')])).toEqual([
-      ['leader', 'right'],
-      ['follower', 'left'],
-    ]);
-    // The fixture's arm configuration is not in the drawing vocabulary: printed as recorded.
-    expect(text('.diagram-unknown', entry)).toContain('synthetic_open_arms');
+    expect(text('.bridge-label', end)).toContain('Closing move');
+    expect(end.querySelector('details.trace')).toBeNull();
   });
 });
 

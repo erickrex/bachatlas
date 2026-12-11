@@ -5,12 +5,19 @@
 // hard-coded.
 import type { QueryTrace } from '../graph/queries';
 
+export interface TraceProvenance {
+  pairId: string;
+  reviewer: string;
+  reviewedAt: string;
+}
+
 export interface TraceViewProps {
   trace: QueryTrace;
   summary?: string;
+  provenance?: TraceProvenance;
 }
 
-export function TraceView({ trace, summary = 'Show the Relate query' }: TraceViewProps) {
+export function TraceView({ trace, summary = 'Show the Relate query', provenance }: TraceViewProps) {
   return (
     <details class="trace" data-query={trace.id}>
       <summary>
@@ -27,6 +34,15 @@ export function TraceView({ trace, summary = 'Show the Relate query' }: TraceVie
           <dt>Purpose</dt>
           <dd>{trace.purpose}</dd>
         </div>
+        {provenance && (
+          <div>
+            <dt>Reviewed pair</dt>
+            <dd>
+              <code class="pair-id">{provenance.pairId}</code> · Reviewed by{' '}
+              <span class="pair-reviewer">{provenance.reviewer}</span> ({provenance.reviewedAt})
+            </dd>
+          </div>
+        )}
       </dl>
       <p class="trace-label">Cypher statement</p>
       <pre class="trace-statement" tabIndex={0} aria-label={`Cypher statement of ${trace.id}`}>

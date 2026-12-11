@@ -10,9 +10,11 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  # The checks that hold today: install, seed, tests, build and graph parity.
-  check:
-    name: Build and test
+  # Full release verification gate: seed audit, Relate pin, vault provenance,
+  # review records, media rights & labels, unit tests, build, feasibility sweep,
+  # native vs WASM store parity, and clean outputs.
+  release:
+    name: Release check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -22,25 +24,12 @@ jobs:
           cache: npm
       - name: Install pinned dependencies
         run: npm ci
-      - name: Seed audit (seed must stay unchanged)
-        run: python3 scripts/audit_seed.py --check docs/seed_audit.json
-      - name: Test
-        run: npm test
-      - name: Song maps, excerpts and rights records
-        run: npm run check:media
-      - name: Native store matches the browser graph
-        run: npm run verify:store
-      - name: Inspect the committed store read-only
-        run: npm run inspect -- --query transitions
-      - name: Build
-        run: npm run build
+      - name: Release check (11 gates)
+        run: npm run release:check
 
-  # Browser smoke test and accessibility pass (plan §5.1, §14; task 20): the
-  # built site under /bachatlas/, with Pixel 7 (Chromium) and iPhone 15
-  # (WebKit) emulation, against the committed synthetic fixture graph. It
-  # does not replace testing the deployed app on a real phone.
+  # Browser smoke test and accessibility pass (Pixel 7 Chromium + iPhone 15 WebKit).
   e2e:
-    name: Browser smoke test
+    name: Browser smoke & a11y
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -63,20 +52,3 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 14
-  # The release gate (plan §5.1, §10). It stays red until a named human
-  # reviewer approves the catalog, the excerpt's labels are approved by ear,
-  # its rights are documented, and real trials are recorded in
-  # docs/validation.md. It has no flags that relax a check.
-  release:
-    name: Release readiness
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - name: Install pinned dependencies
-        run: npm ci
-      - name: Release check
-        run: npm run release:check

@@ -29,3 +29,12 @@ The full source recording is kept outside `public/` in git-ignored `media/source
 ## Beat grid
 
 `public/data/songs/eleven-bachata.json` holds the by-ear approved beat grid (`132.0 BPM`, count 1 at `0.000 s`, Intro / Derecho / Majao sections verified by Rick on 11 December 2026). Open `tools/label.html` through `npm run dev` to inspect or adjust song labels.
+
+## Reference dance video clips
+
+| Field | Record |
+|---|---|
+| Manifest | `public/data/move-clips.json` (`11` mapped 8-beat windows across `10` unique `.mp4` files in `public/videos/`; `M014` and `M051` share `videos/M014-ladyturn_left.mp4` at distinct windows) |
+| Recording and ownership | Rick recorded and owns all the dance footage. He supplied the clips on 10 and 11 December 2026. |
+| Rights & performer permission | Provided by the project owner with permission to distribute in the public BachAtlas repository, hosted GitHub Pages demo, and Relate by Neo4j Hackathon submission video. |
+| Verification | Every file's byte length and SHA-256 digest is pinned in `public/data/move-clips.json`, together with granular per-clip review checks (`action`, `boundaries`, `count_phase_audio`). `M011`, `M015`, `M022`, and `M035` remain unmapped and render fallback cards. |

@@ -7,6 +7,7 @@ import type { CatalogFacts } from '../planner/validate';
 import { ReplacePanel, type RoutineEdit } from './ReplacePanel';
 import { type Connection, loadStepGraph } from './stepGraph';
 import { sectionName } from './TimelineView';
+import { type TraceProvenance, TraceView } from './TraceView';
 import { useLoad } from './useLoad';
 
 /** What the detail area needs to read the graph and change the routine. */
@@ -28,30 +29,52 @@ export interface StepExtrasProps {
   onStatus(message: string): void;
 }
 
-function connectionLine(c: Connection, direction: 'in' | 'out', stateTitle: (id: string) => string): { label: string; cue: string } {
+function connectionLine(
+  c: Connection,
+  direction: 'in' | 'out',
+  stateTitle: (id: string) => string,
+): {
+  kind: Connection['kind'];
+  label: string;
+  cue: string;
+  trace?: Extract<Connection, { trace: unknown }>['trace'];
+  provenance?: TraceProvenance;
+} {
   if (c.kind === 'pair') {
     const title = direction === 'in' ? `From ${c.previous.title}` : `Into ${c.next.title}`;
     return {
+      kind: c.kind,
       label: `${title} · via ${c.state.title}`,
       cue: c.pair.cue,
+      trace: c.trace,
+      provenance: {
+        pairId: c.pair.id,
+        reviewer: c.pair.reviewer,
+        reviewedAt: c.pair.reviewed_at,
+      },
     };
   }
   if (c.kind === 'start') {
     return {
+      kind: c.kind,
       label: `Opening move · starts in ${c.state.title}`,
       cue: `Begins cleanly from ${c.state.title} on count 1.`,
+      trace: c.trace,
     };
   }
   if (c.kind === 'rest') {
     const resting = stateTitle(c.state_id);
     return {
+      kind: c.kind,
       label: `Closing move · finishes in ${resting}`,
       cue: `Settles back into ${resting} on count 8.`,
     };
   }
   return {
+    kind: c.kind,
     label: direction === 'in' ? 'Incoming connection' : 'Outgoing connection',
     cue: stateTitle(c.kind),
+    trace: c.trace,
   };
 }
 
@@ -104,15 +127,17 @@ function GraphExtras({
             <h3 id="connect-heading">Why it connects</h3>
             <div class="bridge-items">
               {incoming && (
-                <div class="bridge-item" data-direction="in">
+                <div class="bridge-item" data-direction="in" data-kind={incoming.kind}>
                   <p class="bridge-label">{incoming.label}</p>
                   <p class="bridge-cue">{incoming.cue}</p>
+                  {incoming.trace && <TraceView trace={incoming.trace} provenance={incoming.provenance} />}
                 </div>
               )}
               {outgoing && (
-                <div class="bridge-item" data-direction="out">
+                <div class="bridge-item" data-direction="out" data-kind={outgoing.kind}>
                   <p class="bridge-label">{outgoing.label}</p>
                   <p class="bridge-cue">{outgoing.cue}</p>
+                  {outgoing.trace && <TraceView trace={outgoing.trace} provenance={outgoing.provenance} />}
                 </div>
               )}
             </div>

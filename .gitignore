@@ -13,9 +13,6 @@ public/relate/
 # and their cut manifests in media/excerpts/; sources are fetched again from the
 # URLs and SHA-256 hashes in docs/media-rights.md (plan §13).
 media/source/
-# Keep audio and video media out of git for now.
-public/audio/
-public/videos/
 # Browser smoke test (npm run test:e2e): its build of the site and its reports.
 dist-e2e/
 test-results/

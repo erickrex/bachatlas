@@ -223,7 +223,7 @@
     "M051": {
       "move_id": "M051",
       "clip_id": "ladyturn_left",
-      "video_path": "videos/M051-ladyturn_left.mp4",
+      "video_path": "videos/M014-ladyturn_left.mp4",
       "source_video": "ladyturn/ladyturn_left.mp4",
       "move_label": "ladyturn",
       "energy_level": "low",

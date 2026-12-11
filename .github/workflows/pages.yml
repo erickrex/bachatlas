@@ -13,7 +13,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  verify-and-build:
+    name: Verify and build for Pages
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -26,24 +27,19 @@ jobs:
       - name: Install pinned dependencies
         run: npm ci
 
-      - name: Seed audit (seed must stay unchanged)
-        run: python3 scripts/audit_seed.py --check docs/seed_audit.json
+      - name: Release check (11 gates)
+        run: npm run release:check
 
-      - name: Test
-        run: npm test
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium webkit
 
-      - name: Song maps, excerpts and rights records
-        run: npm run check:media
+      - name: Browser smoke & a11y test
+        run: npm run test:e2e
 
-      - name: Native store matches the browser graph
-        run: npm run verify:store
-
-      # Pages deploys the current build whatever its release readiness. The
-      # "Release readiness" job in ci.yml is the release gate.
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
-      - name: Build
+      - name: Build for Pages base path
         run: npm run build
         env:
           # Project sites live under /<repo>/; base_path comes from the Pages configuration.
@@ -54,7 +50,7 @@ jobs:
           path: dist
 
   deploy:
-    needs: build
+    needs: verify-and-build
     runs-on: ubuntu-latest
     permissions:
       pages: write

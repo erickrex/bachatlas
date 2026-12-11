@@ -10,11 +10,16 @@ import { expectNoSeriousA11yViolations, expectReady, expectSetupBar, expectVisib
 
 const ROUTINE_HASH = '#song=eleven-bachata&level=1&start=S_SYNTH_OPEN&blocks=8&seed=1';
 
-test('axe: the production empty state', async ({ page }) => {
-  await page.goto('./');
+test('axe: the production reviewed view and Relate Graph tab', async ({ page }) => {
+  await page.goto('./#song=eleven-bachata&level=0&start=S_OPEN_TWO&blocks=4&seed=1429128013');
   await expectReady(page);
-  await expect(page.locator('.empty')).toBeVisible();
-  await expectNoSeriousA11yViolations(page, 'empty state');
+  await expect(page.locator('.timeline .step')).toHaveCount(4);
+  await expect(page.locator('.detail .bridge-card')).toBeVisible();
+  await expectNoSeriousA11yViolations(page, 'production routine view');
+
+  await page.getByRole('tab', { name: 'Relate Graph' }).click();
+  await expect(page.locator('.graph-view')).toBeVisible();
+  await expectNoSeriousA11yViolations(page, 'production Relate Graph view');
 });
 
 test('axe: a failed load with Retry', async ({ page }) => {
@@ -29,7 +34,7 @@ test.describe('with the synthetic fixture graph', () => {
     await useFixtureGraph(page);
   });
 
-  test('axe: the setup bar, the routine with its detail open, and the replace list', async ({ page }) => {
+  test('axe: the setup bar, the routine with its detail and queries open, and the replace list', async ({ page }) => {
     await page.goto('./#seed=1');
     await expectReady(page);
     await expectSetupBar(page);
@@ -37,9 +42,9 @@ test.describe('with the synthetic fixture graph', () => {
 
     await page.goto(`./${ROUTINE_HASH}`);
     await expectReady(page);
-    await page.locator('.step[data-step="3"]').click();
-    await expect(page.locator('.detail')).toHaveAttribute('data-step', '3');
-    await expect(page.locator('.detail .explain')).toBeVisible();
+    await page.locator('.step[data-step="5"]').click();
+    await expect(page.locator('.detail')).toHaveAttribute('data-step', '5');
+    await expect(page.locator('.detail .bridge-card')).toBeVisible();
     await expect(page.locator('.detail .replace')).toHaveAttribute('data-state', 'offered');
     // Open every query trace so its statement and parameters are checked too.
     for (const summary of await page.locator('.detail details.trace > summary').all()) await summary.click();
@@ -51,7 +56,7 @@ test.describe('with the synthetic fixture graph', () => {
     await expectNoSeriousA11yViolations(page, 'replace list');
 
     await page.locator('#replace-list .use-move').click();
-    await expect(page.locator('.replace-status')).toContainText('passed the independent validator');
+    await expect(page.locator('.replace-status')).toContainText('both neighboring connections verified');
     await expectNoSeriousA11yViolations(page, 'after a replacement');
 
     await page.locator('.step[data-step="1"]').click();
@@ -65,35 +70,29 @@ test.describe('with the synthetic fixture graph', () => {
     await expectReady(page);
     await expectSetupBar(page);
 
-    // Song: the radio group takes one Tab stop; Space checks the focused song.
-    const song = page.getByRole('radio', { name: /ElevenBachata/ });
-    await tabTo(page, song, 'song');
-    await page.keyboard.press('Space');
-    await expect(song).toBeChecked();
-
     // Length: type-ahead on the focused select, which never opens a popup.
     const length = page.getByLabel('Length');
     await tabTo(page, length, 'length');
     await expect(length).toHaveValue('4');
     await page.keyboard.press('8');
     await expect(length).toHaveValue('8');
-    await expect(page.getByLabel('Highest level')).toHaveValue('1');
-    await expect(page.getByLabel('Start position')).toHaveValue('S_SYNTH_OPEN');
+    await expect(page.getByLabel('Level')).toHaveValue('1');
+    await expect(page.getByLabel('Start hold')).toHaveValue('S_SYNTH_OPEN');
 
-    // Generate with Enter.
-    await tabTo(page, page.getByRole('button', { name: 'Generate' }), 'Generate');
+    // Build routine with Enter.
+    await tabTo(page, page.getByRole('button', { name: 'Build routine' }), 'Build routine');
     await page.keyboard.press('Enter');
     await expect(page.locator('.timeline .step')).toHaveCount(7);
 
-    // Select step 4 (the inside turn) from the timeline.
-    const step = page.locator('.step[data-step="3"]');
-    await tabTo(page, step, 'step 4');
+    // Select step 6 (the inside turn) from the timeline.
+    const step = page.locator('.step[data-step="5"]');
+    await tabTo(page, step, 'step 6');
     await page.keyboard.press('Enter');
     await expect(step).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('.detail')).toHaveAttribute('data-step', '3');
+    await expect(page.locator('.detail')).toHaveAttribute('data-step', '5');
 
     // Expand the query behind the connection into the step.
-    const trace = page.locator('.detail .connection-view[data-direction="in"] details.trace');
+    const trace = page.locator('.detail .bridge-item[data-direction="in"] details.trace');
     await tabTo(page, trace.locator('summary'), 'query summary');
     await page.keyboard.press('Enter');
     await expect(trace).toHaveAttribute('open', '');
@@ -112,10 +111,12 @@ test.describe('with the synthetic fixture graph', () => {
     await tabTo(page, use, 'use this move');
     await page.keyboard.press('Enter');
 
-    // The result is announced, focus moves to it, and the timeline changed.
-    const status = page.locator('.replace-status');
-    await expect(status).toHaveText(/^Step 4 now uses Synthetic open basic \(synthetic fixture\) instead of Synthetic inside turn/);
-    await expect(status).toBeFocused();
+    // The result is announced, focus moves to the live status bar, and the timeline changed.
+    const statusBar = page.locator('.replace-status-bar');
+    await expect(page.locator('.replace-status')).toHaveText(
+      /^Step 6 swapped from Synthetic inside turn \(synthetic fixture\) to Synthetic open basic \(synthetic fixture\)/,
+    );
+    await expect(statusBar).toBeFocused();
     await expectVisibleFocus(page, 'replacement result');
     await expect(step).toHaveAttribute('data-move', 'M901');
   });
