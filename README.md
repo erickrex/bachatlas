@@ -1,5 +1,7 @@
 # BachAtlas
 
+<img align="right" src="docs/assets/bachatlas-logo.png" alt="BachAtlas logo with two bachata dancers" width="144">
+
 Plan a bachata practice routine. See how every move connects.
 
 An entry for the [Relate by Neo4j Hackathon](https://relate.devpost.com/). The implementation plan is `bachata_graph_coach.md` in the parent workspace; this README describes what the repository does today.
@@ -25,6 +27,8 @@ Compatibility means agreement with the reviewed catalog. It is not a guarantee t
 - **Release verification:** `npm run release:check` passes all **11 of 11 gates** (`seed`, `relate-pin`, `vault-provenance`, `review-records`, `media`, `records` via [docs/validation.md](docs/validation.md), `test`, `build`, `feasibility`, `verify-store`, and `outputs-untouched`).
 
 ## How it uses Relate
+
+![BachAtlas move graph showing 15 moves and 58 approved transitions. Arrows show which moves can follow each other, and loops mark moves that can repeat.](docs/assets/bachatlas-move-graph.png)
 
 - Mode: single file (`data/bachatlas.rl`) for judges, plus in memory in the browser.
 - Why this mode: one committed file that judges can open read-only, with the CLI, the Node client or an agent over MCP. The browser build cannot open `.rl` files, so the page rebuilds the same catalog in memory, with Relate WebAssembly in a dedicated module worker.
