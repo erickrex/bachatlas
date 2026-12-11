@@ -1,7 +1,8 @@
 {
   "format": "bachatlas-move-clips",
   "format_version": 1,
-  "clip_count": 13,
+  "clip_count": 11,
+  "source_mirrored": false,
   "clips": {
     "M001": {
       "move_id": "M001",
@@ -19,8 +20,13 @@
       "clip_end_s": 9.13,
       "clip_beats": 8,
       "clip_duration_s": 10.773,
-      "visually_verified": true,
-      "visual_note": "Closed Basic in Closed Embrace (0:05\u20130:09.1)"
+      "review_status": "variant_mismatch",
+      "review_checks": {
+        "action": "broad_match",
+        "boundaries": "variant_mismatch",
+        "count_phase_audio": "unverified"
+      },
+      "review_note": "Compact closed basic (4.956-9.130 s, after opening turns). Retained provisionally with explicit variant disclosure: uses a wrap-around close embrace rather than the joined leader-left/follower-right hand declared by S_CLOSED."
     },
     "M002": {
       "move_id": "M002",
@@ -38,8 +44,13 @@
       "clip_end_s": 5.788,
       "clip_beats": 8,
       "clip_duration_s": 9.237,
-      "visually_verified": true,
-      "visual_note": "Open Two-Hand Basic (0:02.1\u20130:05.8, skipping opening brush)"
+      "review_status": "broad_match",
+      "review_checks": {
+        "action": "broad_match",
+        "boundaries": "broad_match",
+        "count_phase_audio": "unverified"
+      },
+      "review_note": "Open two-hand basic (2.096-5.788 s, skipping opening underarm turn around 1 s). Broad visual match for O -> O; exact count-1 phase and endpoint support foot not yet verified with audio."
     },
     "M003": {
       "move_id": "M003",
@@ -57,8 +68,13 @@
       "clip_end_s": 6.424,
       "clip_beats": 8,
       "clip_duration_s": 11.818,
-      "visually_verified": true,
-      "visual_note": "Open Two-Hand Side Basic (0:02.8\u20130:06.4)"
+      "review_status": "broad_match",
+      "review_checks": {
+        "action": "broad_match",
+        "boundaries": "broad_match",
+        "count_phase_audio": "unverified"
+      },
+      "review_note": "Open two-hand side basic (2.787-6.424 s). Broad visual match for O -> O; exact lateral step phase and count-8 support foot warrant audio review."
     },
     "M004": {
       "move_id": "M004",
@@ -76,8 +92,13 @@
       "clip_end_s": 4.444,
       "clip_beats": 8,
       "clip_duration_s": 11.008,
-      "visually_verified": true,
-      "visual_note": "Closed Embrace basic (0:00\u20130:04.4)"
+      "review_status": "needs_review",
+      "review_checks": {
+        "action": "needs_review",
+        "boundaries": "needs_review",
+        "count_phase_audio": "unverified"
+      },
+      "review_note": "Compact closed basic with couple rotation (0.000-4.444 s). Needs dancer review: far joined hands are partly hidden in this window (visible later around 7.5 s) and stepping rotates rather than showing a strict straight forward-and-back line."
     },
     "M013": {
       "move_id": "M013",
@@ -95,8 +116,13 @@
       "clip_end_s": 8.999,
       "clip_beats": 8,
       "clip_duration_s": 11.114,
-      "visually_verified": true,
-      "visual_note": "Follower Right Turn in Open Two-Hand (0:04.6\u20130:09.0, skipping prep basic)"
+      "review_status": "broad_match",
+      "review_checks": {
+        "action": "broad_match",
+        "boundaries": "broad_match",
+        "count_phase_audio": "unverified"
+      },
+      "review_note": "Follower right turn in open two-hand hold (4.554-8.999 s, non-mirrored recording; leader raises right hand holding follower's left). Move cues in vault/Move/M013.md aligned on 2026-12-11."
     },
     "M014": {
       "move_id": "M014",
@@ -114,27 +140,13 @@
       "clip_end_s": 9.019,
       "clip_beats": 8,
       "clip_duration_s": 15.146,
-      "visually_verified": true,
-      "visual_note": "Follower Left Turn in Open Two-Hand (0:04.6\u20130:09.0, skipping prep basic)"
-    },
-    "M015": {
-      "move_id": "M015",
-      "clip_id": "spin_cross",
-      "video_path": "videos/M015-spin_cross.mp4",
-      "source_video": "spin/spin_cross.mp4",
-      "move_label": "spin",
-      "energy_level": "medium",
-      "estimated_tempo": 108,
-      "difficulty": "medium",
-      "bytes": 2546937,
-      "sha256": "b2ae34a868a7700cdef18ec5b7c5b35293bd528ca1c576ac5b9e301dd5a9cbac",
-      "clip_bpm": 108.0,
-      "clip_start_s": 1.967,
-      "clip_end_s": 6.411,
-      "clip_beats": 8,
-      "clip_duration_s": 12.501,
-      "visually_verified": true,
-      "visual_note": "Follower Inside/Cross-Hand Turn staying in Open hold (0:02.0\u20130:06.4)"
+      "review_status": "broad_match",
+      "review_checks": {
+        "action": "broad_match",
+        "boundaries": "broad_match",
+        "count_phase_audio": "unverified"
+      },
+      "review_note": "Follower left turn in open two-hand hold (4.574-9.019 s, non-mirrored recording; leader raises left hand holding follower's right). Move cues in vault/Move/M014.md aligned on 2026-12-11."
     },
     "M021": {
       "move_id": "M021",
@@ -152,27 +164,13 @@
       "clip_end_s": 3.942,
       "clip_beats": 8,
       "clip_duration_s": 13.141,
-      "visually_verified": true,
-      "visual_note": "Cross-Body Lead in Open Two-Hand (0:00.25\u20130:03.94)"
-    },
-    "M035": {
-      "move_id": "M035",
-      "clip_id": "basic_shadow",
-      "video_path": "videos/M035-basic_shadow.mp4",
-      "source_video": "shadow/basic_shadow.mp4",
-      "move_label": "shadow",
-      "energy_level": "medium",
-      "estimated_tempo": 129,
-      "difficulty": "medium",
-      "bytes": 2098498,
-      "sha256": "acd7732b68174dbb176706b5d42775fcaaa48d2ada1e9a5fd1302b0daa421361",
-      "clip_bpm": 132.0,
-      "clip_start_s": 4.895,
-      "clip_end_s": 8.532,
-      "clip_beats": 8,
-      "clip_duration_s": 12.48,
-      "visually_verified": true,
-      "visual_note": "Shadow Entry from Closed Embrace into Shadow (0:04.9\u20130:08.5)"
+      "review_status": "needs_review",
+      "review_checks": {
+        "action": "needs_review",
+        "boundaries": "broad_match",
+        "count_phase_audio": "unverified"
+      },
+      "review_note": "Cross-body passing action in open two-hand hold (0.250-3.942 s). Needs dancer/count review: shows two passing exchanges within the 8-count window rather than a single prep-and-cross sequence."
     },
     "M036": {
       "move_id": "M036",
@@ -186,12 +184,17 @@
       "bytes": 2502935,
       "sha256": "81a63a1615e96cdf451fdf6f1ce10a46b65779895c496dc192f466df21bae41b",
       "clip_bpm": 117.0,
-      "clip_start_s": 4.615,
-      "clip_end_s": 8.718,
+      "clip_start_s": 6.666,
+      "clip_end_s": 10.769,
       "clip_beats": 8,
       "clip_duration_s": 12.352,
-      "visually_verified": true,
-      "visual_note": "Shadow Basic in Shadow position (0:04.6\u20130:08.7, skipping entry)"
+      "review_status": "broad_match",
+      "review_checks": {
+        "action": "broad_match",
+        "boundaries": "broad_match",
+        "count_phase_audio": "unverified"
+      },
+      "review_note": "Shadow basic re-windowed on 2026-12-11 to 6.666-10.769 s (4 beats later than prior 4.615-8.718 s window) so both endpoints sit wholly inside settled S_SHADOW after entry arm-clearing. Left-left connection rides slightly mid-height at moments; exact count phase warrants audio review."
     },
     "M038": {
       "move_id": "M038",
@@ -209,8 +212,13 @@
       "clip_end_s": 4.564,
       "clip_beats": 8,
       "clip_duration_s": 10.944,
-      "visually_verified": true,
-      "visual_note": "Shadow Exit from Shadow into Open Two-Hand (0:00.39\u20130:04.56)"
+      "review_status": "needs_review",
+      "review_checks": {
+        "action": "broad_match",
+        "boundaries": "needs_review",
+        "count_phase_audio": "unverified"
+      },
+      "review_note": "Shadow exit from offset shadow position (0.390-4.564 s). Needs boundary review: follower turns out around 2.39-3.39 s, but leader's rotation obscures the exact S_OPEN_TWO endpoint hand connection at 3.80-4.56 s."
     },
     "M051": {
       "move_id": "M051",
@@ -228,8 +236,13 @@
       "clip_end_s": 15.13,
       "clip_beats": 8,
       "clip_duration_s": 15.146,
-      "visually_verified": true,
-      "visual_note": "Close the Frame from Open Two-Hand into Closed Embrace (0:10.7\u20130:15.1)"
+      "review_status": "broad_match",
+      "review_checks": {
+        "action": "broad_match",
+        "boundaries": "broad_match",
+        "count_phase_audio": "unverified"
+      },
+      "review_note": "Close the Frame via underarm follower turn from S_OPEN_TWO into S_CLOSED (10.686-15.130 s, reusing the ladyturn_left recording). Move cues in vault/Move/M051.md updated on 2026-12-11 to document the underarm turn into closed hold."
     },
     "M052": {
       "move_id": "M052",
@@ -247,9 +260,14 @@
       "clip_end_s": 3.742,
       "clip_beats": 8,
       "clip_duration_s": 11.904,
-      "visually_verified": true,
-      "visual_note": "Open Break from Closed Embrace into Open Two-Hand (0:00.05\u20130:03.74)"
+      "review_status": "broad_match",
+      "review_checks": {
+        "action": "broad_match",
+        "boundaries": "broad_match",
+        "count_phase_audio": "unverified"
+      },
+      "review_note": "Open Break releasing S_CLOSED into S_OPEN_TWO (0.050-3.742 s). Broad visual match for action and boundary holds; exact count phase and endpoint support foot not yet verified with audio."
     }
   },
-  "alignment_note": "All 13 mapped active moves (M001, M002, M003, M004, M013, M014, M015, M021, M035, M036, M038, M051, M052) were visually verified and aligned to an exact 8-beat [clip_start_s, clip_end_s] window measured from each clip's audio track so ChoreographyStage matches movement speed and seeking to the active song beat grid. M011 (Leader Right Turn) and M022 (Cross-Body Inside Turn) remain unmapped and render fallback cards."
+  "alignment_note": "11 of 15 active moves have 8-beat-aligned reference windows in non-mirrored recordings. After the 11 Dec 2026 frame audit: M036 was re-windowed to 6.666-10.769 s (settled S_SHADOW); M013, M014, and M051 vault cues were aligned to the filmed actions; M015 (Inside Turn) and M035 (Shadow Entry) were unmapped because no 8-beat window in those recordings establishes their declared boundary holds; M011 and M022 remain unmapped (4 moves total render fallback cards). Each entry records independent review_checks (action, boundaries, count_phase_audio); exact musical count-1 phase and endpoint support feet remain unverified across clips, M004/M021/M038 remain flagged needs_review, and M001 is retained provisionally with an explicit close-embrace variant disclosure. Note: move_label reflects the original source recording category, not the normalized catalog move."
 }

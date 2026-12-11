@@ -20,7 +20,7 @@ Compatibility means agreement with the reviewed catalog. It is not a guarantee t
 
 - **Reviewed starter graph is live:** 3 partner states (`S_OPEN_TWO`, `S_CLOSED`, `S_SHADOW`), 15 moves (`M001`–`M052`), 58 zero-extra-count `CAN_FOLLOW` pairs, and 2 explicitly rejected same-state transitions (`transition-M021-M021`, `transition-M022-M011`) have been reviewed in `vault/` by Rick (`2026-12-10`) and compiled into `data/bachatlas.rl` and `public/data/graph.json` (`18 nodes, 88 relationships`, verified 599/599 by `npm run verify:store`).
 - **Release-ready original song:** `ElevenBachata` (`132.0 BPM`, original track by Rick) has its beat grid, count 1 (`0.000 s`), and Intro / Derecho / Majao sections verified by ear (`labelling.status: approved`, `rights.status: documented`).
-- **Beat-synced reference stage:** 13 of the 15 approved moves have visually verified, 8-beat-aligned reference clips (`public/data/move-clips.json`) whose playback rate and seek position follow the active song's beat grid. `M011` and `M022` remain honestly unmapped with clean fallback cards.
+- **Beat-synced reference stage:** 11 of the 15 approved moves have 8-beat-aligned reference clips (`public/data/move-clips.json`) whose playback rate and seek position follow the active song's beat grid, with granular per-clip review metadata recorded in the manifest. `M011`, `M015`, `M022`, and `M035` remain honestly unmapped with clean fallback cards.
 - **Interactive graph & replacement:** Selecting any middle step reveals alternatives compatible with both neighbors, replaces the move in place (updating both video and audio timeline), highlights the rerouted path in the Relate graph tab, and distinguishes explicitly rejected transitions (with recorded reasons) from unreviewed pairs.
 - **Release verification:** `npm run release:check` passes all **11 of 11 gates** (`seed`, `relate-pin`, `vault-provenance`, `review-records`, `media`, `records` via [docs/validation.md](docs/validation.md), `test`, `build`, `feasibility`, `verify-store`, and `outputs-untouched`).
 
@@ -172,7 +172,7 @@ npm run inspect -- --cypher "MATCH (n) RETURN count(n) AS nodes"
 `inspect` opens the store with `readOnly: true`, refuses write clauses before they reach the engine, requires the engine plan to be a read, and fails if the file's bytes or its directory listing change. Sample output from the committed store (`58` reviewed transitions):
 
 ```text
-inspect: data/bachatlas.rl (read-only), Relate 1.4.0, catalog 19c003d32486892ffa2340e698a33ade65844de19383d23a969fa5324ac65d97, query transitions
+inspect: data/bachatlas.rl (read-only), Relate 1.4.0, catalog 703cb4278dee17e60a4c08db920df20f10e3cc69ce02f0226dc196bfcbad6213, query transitions
 M001 Closed Basic --[On the count-8 tap in closed hold, settle weight smoothly to begin Closed Basic on count 1.; Rick, 2026-12-10]--> S_CLOSED --> M001 Closed Basic
 M001 Closed Basic --[From the count-8 tap in closed hold, shift chest connection softly forward to lead Forward-and-Back Basic on count 1.; Rick, 2026-12-10]--> S_CLOSED --> M004 Forward-and-Back Basic
 M001 Closed Basic --[From Closed Basic's count-8 tap in closed hold, keep the frame supple and guide the follower into Shadow Entry on count 1.; Rick, 2026-12-10]--> S_CLOSED --> M035 Shadow Entry

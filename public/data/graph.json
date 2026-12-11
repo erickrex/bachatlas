@@ -1,7 +1,7 @@
 {
   "format": "bachatlas-graph",
   "format_version": 1,
-  "catalog_hash": "19c003d32486892ffa2340e698a33ade65844de19383d23a969fa5324ac65d97",
+  "catalog_hash": "703cb4278dee17e60a4c08db920df20f10e3cc69ce02f0226dc196bfcbad6213",
   "relate_version": "1.4.0",
   "counts": {
     "nodes": 18,
@@ -13,7 +13,7 @@
     "can_follow": 58
   },
   "load": {
-    "label": "BachAtlas catalog 19c003d32486",
+    "label": "BachAtlas catalog 703cb4278dee",
     "statements": [
       {
         "id": "graph-load-states",
@@ -201,8 +201,8 @@
               "moments": [
                 "accent"
               ],
-              "lead_cue": "Raise left hand on 4 to prep, trace a small halo above follower's head on 5-7, and lower to open hold on 8.",
-              "follow_cue": "Spot straight ahead, turn right under the raised arm on 5-7, and tap on 8 in open hold.",
+              "lead_cue": "Raise right hand (holding follower's left) on 4 to prep, trace a small halo overhead for a single right turn on 5-7 while releasing the left hand low, and reconnect both hands in open hold on 8.",
+              "follow_cue": "Spot straight ahead, turn right under the leader's raised right arm on 5-7, and tap on 8 as both hands reconnect in open hold.",
               "prerequisite_notes": "Follower needs basic spotting to keep balance through the single right turn.",
               "reviewed": true
             },
@@ -222,8 +222,8 @@
               "moments": [
                 "accent"
               ],
-              "lead_cue": "Prep gently to the right on 4, lift right hand to guide a left turn on 5-7, and settle into two-hand hold on 8.",
-              "follow_cue": "Keep frame compact, spot through the left turn on 5-7, and land balanced on the 8 tap.",
+              "lead_cue": "Prep gently on 4, lift left hand (holding follower's right) overhead to guide a left turn on 5-7 while releasing the right hand low, and settle back into two-hand open hold on 8.",
+              "follow_cue": "Keep frame compact, spot through the left turn under the leader's raised left arm on 5-7, and land balanced on the 8 tap in open hold.",
               "prerequisite_notes": "Follower needs basic spotting for a controlled left turn.",
               "reviewed": true
             },
@@ -370,8 +370,8 @@
               "moments": [
                 "phrase_end"
               ],
-              "lead_cue": "Invite follower closer on 5-7 by placing right hand smoothly on the upper back and settling into closed hold on 8.",
-              "follow_cue": "Step smoothly into close distance on 5-7 and rest left hand lightly on leader's shoulder on 8.",
+              "lead_cue": "Lead an underarm follower turn into close distance (raising left hand to guide the turn), then place right hand smoothly on the upper back and settle into closed hold by 8.",
+              "follow_cue": "Complete the underarm turn smoothly into close distance and rest left hand lightly on leader's shoulder in closed hold by 8.",
               "prerequisite_notes": "Confirm follower comfort and consent before moving into close embrace.",
               "reviewed": true
             },

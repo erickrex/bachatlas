@@ -1,6 +1,6 @@
 # BachAtlas provenance
 
-> This summary was added on 12 December 2026 and describes the release. The clip manifest in this revision lists 13 entries.
+> This summary was added on 12 December 2026 and describes the release.
 
 ## Dance videos and music
 

@@ -55,6 +55,4 @@ evidence: "Reviewed as bachata expert"
 
 The follower stands in front of the leader, both facing the same way.
 
-Pending review. Converted from the candidate catalog; nothing here is approved. The frontmatter is the record; this text is context only.
-
-Check hands, arm configuration, facing and weight-bearing foot (plan §12). Record a reviewer, date and evidence for a decision.
+Reviewed and approved by Rick (see frontmatter for reviewer, date, and evidence). The frontmatter is the record; this text is context only.

@@ -31,6 +31,4 @@ cue: null
 
 [[M022]] ends in [[S_OPEN_TWO]]. [[M011]] starts in [[S_OPEN_TWO]].
 
-Pending review. Converted from the candidate catalog; nothing here is approved. The frontmatter is the record; this text is context only.
-
-Matching states do not permit this pair by themselves. Approval needs `extra_counts: 0`, a `cue`, and a reviewer, date and evidence.
+Reviewed and rejected by Rick (see frontmatter for reviewer, date, and evidence). The frontmatter is the record; this text is context only.

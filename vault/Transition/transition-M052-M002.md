@@ -29,6 +29,4 @@ cue: "Meet both hands at arm's length on count 8 of Open Break and continue into
 
 [[M052]] ends in [[S_OPEN_TWO]]. [[M002]] starts in [[S_OPEN_TWO]].
 
-Pending review. Converted from the candidate catalog; nothing here is approved. The frontmatter is the record; this text is context only.
-
-Matching states do not permit this pair by themselves. Approval needs `extra_counts: 0`, a `cue`, and a reviewer, date and evidence.
+Reviewed and approved by Rick (see frontmatter for reviewer, date, and evidence). The frontmatter is the record; this text is context only.

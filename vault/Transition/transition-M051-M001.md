@@ -30,6 +30,4 @@ cue: "Settle comfortably into closed frame on count 8 of Close the Frame and con
 
 [[M051]] ends in [[S_CLOSED]]. [[M001]] starts in [[S_CLOSED]].
 
-Pending review. Converted from the candidate catalog; nothing here is approved. The frontmatter is the record; this text is context only.
-
-Matching states do not permit this pair by themselves. Approval needs `extra_counts: 0`, a `cue`, and a reviewer, date and evidence.
+Reviewed and approved by Rick (see frontmatter for reviewer, date, and evidence). The frontmatter is the record; this text is context only.

@@ -1,8 +1,8 @@
 {
   "format": "bachatlas-store-manifest",
   "format_version": 1,
-  "manifest_hash": "1631c7fbf0b8aaa269cbc6c5d691ec3d55c1a8116dd5437f1546e31e5417aea8",
-  "catalog_hash": "19c003d32486892ffa2340e698a33ade65844de19383d23a969fa5324ac65d97",
+  "manifest_hash": "0f7a66459bdd23febce3ba3732e6e4c9f315811d22842aff678b4b8342f36cdb",
+  "catalog_hash": "703cb4278dee17e60a4c08db920df20f10e3cc69ce02f0226dc196bfcbad6213",
   "engine": {
     "name": "Relate",
     "native_version": "1.4.0",
@@ -29,7 +29,7 @@
   },
   "graph_json": {
     "path": "public/data/graph.json",
-    "sha256": "47be068a1d19e8c694b6cfee503e510489f33acc79a7a92dbd19bf0d86233593",
+    "sha256": "c5cd8c01f217d54a34e4b2cc8d210547e7ff8820d37fa367b08b1f228fd82934",
     "counts": {
       "nodes": 18,
       "relationships": 88,

@@ -26,6 +26,4 @@ cue: "Finish Open Basic centered on count 8 in two-hand hold, ready to raise the
 
 [[M002]] ends in [[S_OPEN_TWO]]. [[M013]] starts in [[S_OPEN_TWO]].
 
-Pending review. Converted from the candidate catalog; nothing here is approved. The frontmatter is the record; this text is context only.
-
-Matching states do not permit this pair by themselves. Approval needs `extra_counts: 0`, a `cue`, and a reviewer, date and evidence.
+Reviewed and approved by Rick (see frontmatter for reviewer, date, and evidence). The frontmatter is the record; this text is context only.
