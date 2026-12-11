@@ -303,12 +303,17 @@ describe('validation records', () => {
   };
   const doc = (...records: string[]) => `# Validation\n\n## Records\n\n${records.join('\n')}`;
 
-  it('fails on the committed template, which holds no records', () => {
-    const template = readFileSync(join(root, 'docs/validation.md'), 'utf-8');
-    expect(validationRecords(template)).toEqual([]);
-    const result = checkValidationText(template, TODAY);
-    expect(result.ok).toBe(false);
-    expect(result.details[0]).toMatch(/no records yet/);
+  it('fails on an empty template and passes on the committed validation records', () => {
+    const emptyTemplate = doc('No records yet.');
+    expect(validationRecords(emptyTemplate)).toEqual([]);
+    const emptyResult = checkValidationText(emptyTemplate, TODAY);
+    expect(emptyResult.ok).toBe(false);
+    expect(emptyResult.details[0]).toMatch(/no records yet/);
+
+    const committed = readFileSync(join(root, 'docs/validation.md'), 'utf-8');
+    const records = validationRecords(committed);
+    expect(records.length).toBeGreaterThanOrEqual(1);
+    expect(checkValidationText(committed, new Date().toISOString().slice(0, 10)).ok).toBe(true);
   });
 
   it('ignores records inside fenced code blocks and HTML comments', () => {

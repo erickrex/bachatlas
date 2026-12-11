@@ -21,7 +21,10 @@ import { replacementCandidates } from '../planner/replace';
 import type { Routine } from '../planner/routine';
 import { type CatalogFacts, catalogFacts, validateRoutine } from '../planner/validate';
 import type { RoutineEdit } from './ReplacePanel';
+import { ConnectionView } from './Explanation';
+import { MovePanel } from './MovePanel';
 import { RoutineView } from './RoutineView';
+import { loadStepGraph } from './stepGraph';
 
 // happy-dom gives import.meta.url an http scheme; vitest runs from the repository root.
 const repo = process.cwd();
@@ -146,25 +149,44 @@ async function mount(routine: Routine, onShown?: (r: Routine) => void) {
   await act(() => render(<Harness initial={routine} onShown={onShown} />, root));
 }
 
-async function openTab(label: string) {
-  const btn = $$<HTMLButtonElement>('button[role="tab"]').find((b) => b.textContent?.includes(label));
-  if (!btn) throw new Error(`No tab matching ${label}`);
-  await act(() => btn.click());
+async function renderStepInspect(routine: Routine, index: number) {
+  const step = routine.steps[index]!;
+  const loaded = await loadStepGraph(run, routine, index);
+  await act(() =>
+    render(
+      <div class="inspect-panel">
+        {loaded.detail && <MovePanel detail={loaded.detail} />}
+        <div class="connections-grid">
+          <ConnectionView
+            direction="in"
+            connection={loaded.incoming}
+            move={loaded.detail?.move ?? null}
+            step={step}
+            song={SONG}
+            stateTitle={stateTitle}
+          />
+          <ConnectionView
+            direction="out"
+            connection={loaded.outgoing}
+            move={loaded.detail?.move ?? null}
+            step={step}
+            song={SONG}
+            stateTitle={stateTitle}
+          />
+        </div>
+      </div>,
+      root,
+    ),
+  );
 }
 
-async function select(index: number, tab: 'practice' | 'inspect' = 'inspect') {
+async function selectPractice(index: number) {
   await act(() => $(`.step[data-step="${index}"]`).click());
   await waitFor(() => $('.detail').getAttribute('data-step') === String(index), `step ${index}`);
-  if (tab === 'inspect') {
-    await openTab('Positions & Queries');
-    await waitFor(() => root.querySelector('.move-panel') !== null, 'move panel');
-  } else {
-    await openTab('Practice & Swap');
-    await waitFor(
-      () => root.querySelector('.cue-card') !== null && root.querySelector('.replace[data-state="loading"]') === null,
-      'practice cues and swap',
-    );
-  }
+  await waitFor(
+    () => root.querySelector('.cue-card') !== null && root.querySelector('.replace[data-state="loading"]') === null,
+    'practice cues and swap',
+  );
 }
 
 const loggedOf = (id: string) => log.filter((s) => s.id === id);
@@ -174,8 +196,7 @@ const loggedOf = (id: string) => log.filter((s) => s.id === id);
 describe('explanation', () => {
   it('shows the path, the compatibility record and, separately, musical scoring for the connection into a middle step', async () => {
     const routine = await plan('S_SYNTH_OPEN', 4);
-    await mount(routine);
-    await select(1);
+    await renderStepInspect(routine, 1);
     const [prev, cur] = [routine.steps[0]!, routine.steps[1]!];
     const into = $('.connection-view[data-direction="in"]');
     expect(into.getAttribute('data-kind')).toBe('pair');
@@ -202,8 +223,7 @@ describe('explanation', () => {
 
   it('shows the exact statement and bound parameters the worker ran, in an expandable query', async () => {
     const routine = await plan('S_SYNTH_OPEN', 4);
-    await mount(routine);
-    await select(1);
+    await renderStepInspect(routine, 1);
     const trace = $<HTMLDetailsElement>('.connection-view[data-direction="in"] details.trace');
     expect(trace.tagName).toBe('DETAILS');
     expect(trace.open).toBe(false);
@@ -222,8 +242,7 @@ describe('explanation', () => {
 
   it('explains the first step from the start state with the first-move query, and the last step as ending in the resting state', async () => {
     const routine = await plan('S_SYNTH_OPEN', 4);
-    await mount(routine);
-    await select(0);
+    await renderStepInspect(routine, 0);
     const into = $('.connection-view[data-direction="in"]');
     expect(into.getAttribute('data-kind')).toBe('start');
     expect(into.textContent).toContain('The routine starts in the chosen start position, Synthetic open hold (synthetic fixture).');
@@ -237,7 +256,7 @@ describe('explanation', () => {
     expect(out.querySelector('.factors')).toBeNull();
 
     const last = routine.steps.length - 1;
-    await select(last);
+    await renderStepInspect(routine, last);
     const end = $('.connection-view[data-direction="out"]');
     expect(end.getAttribute('data-kind')).toBe('rest');
     expect(end.textContent).toContain('This is the last step. It ends in Synthetic open hold (synthetic fixture)');
@@ -247,8 +266,7 @@ describe('explanation', () => {
 describe('move panel and diagrams', () => {
   it('shows title, counts, cues, prerequisite notes, level and energy from the graph', async () => {
     const routine = await plan('S_SYNTH_OPEN', 4);
-    await mount(routine);
-    await select(0);
+    await renderStepInspect(routine, 0);
     const id = routine.steps[0]!.move_id;
     const panel = $('.move-panel');
     expect(panel.getAttribute('data-move')).toBe(id);
@@ -263,8 +281,7 @@ describe('move panel and diagrams', () => {
 
   it('draws entry and exit diagrams with a title and a text description from the state fields', async () => {
     const routine = await plan('S_SYNTH_OPEN', 4);
-    await mount(routine);
-    await select(0);
+    await renderStepInspect(routine, 0);
     const step = routine.steps[0]!;
     const svgs = $$('svg.diagram-svg');
     expect(svgs).toHaveLength(2);
@@ -316,7 +333,7 @@ describe('replacement', () => {
     if (routine === null) throw new Error('No seed gave a replaceable middle step');
     const shown: Routine[] = [];
     await mount(routine, (r) => shown.push(r));
-    await select(index, 'practice');
+    await selectPractice(index);
     const toggle = $<HTMLButtonElement>('.replace-toggle');
     expect(toggle.disabled).toBe(false);
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
@@ -358,10 +375,14 @@ describe('replacement', () => {
       `Step ${index + 1} swapped from ${moveTitle(cur!.move_id)} to ${moveTitle(chosen)} — both neighboring connections verified.`,
     );
     expect(text('.routine-meta.edited')).toContain(`step ${index + 1} → ${moveTitle(chosen)}`);
-    // Inspect tab reads the new move and connection from the graph.
-    await openTab('Positions & Queries');
-    await waitFor(() => root.querySelector(`.move-panel[data-move="${chosen}"]`) !== null, 'the new move panel');
-    expect(text('.connection-view[data-direction="in"] .pair-id')).toBe(`transition-${prev!.move_id}-${chosen}`);
+    // Practice view refreshes the transition bridge cues for the newly chosen move.
+    await waitFor(
+      () =>
+        root
+          .querySelector('.bridge-item[data-direction="in"] .bridge-cue')
+          ?.textContent?.includes(`Synthetic cue from ${prev!.move_id} to ${chosen}`) ?? false,
+      'updated bridge cue',
+    );
     // Only the polite replacement status is a live region in the detail area.
     expect($$('.detail [aria-live]')).toHaveLength(0);
   });
@@ -372,7 +393,7 @@ describe('replacement', () => {
     expect(routine.steps.map((s) => s.move_id)).toEqual(['M903']);
     const shown: Routine[] = [];
     await mount(routine, (r) => shown.push(r));
-    await select(0, 'practice');
+    await selectPractice(0);
     await waitFor(() => root.querySelector('.replace[data-state="none"]') !== null, 'the replacement check');
     const toggle = $<HTMLButtonElement>('.replace-toggle');
     expect(toggle.disabled).toBe(true);

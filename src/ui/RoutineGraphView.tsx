@@ -1,10 +1,9 @@
-// Interactive Relate Graph Map: visualizes the compiled states, moves, approved
-// CAN_FOLLOW transitions, the active routine's highlighted traversal path,
-// newly swapped/rerouted replacement edges, and explicitly rejected transitions
-// (strictly separated from unreviewed connections).
+// Focused Relate Graph Map: shows partner holds, the active routine's
+// traversal path, green-highlighted replacement reroutes, and explicitly
+// rejected transitions without background-edge spaghetti.
 import { useMemo, useState } from 'preact/hooks';
 import type { Routine, RoutineStep } from '../planner/routine';
-import { type CatalogFacts, pairKey } from '../planner/validate';
+import type { CatalogFacts } from '../planner/validate';
 import type { RejectedTransition, StateInfo } from './data';
 import type { RoutineEdit } from './ReplacePanel';
 
@@ -18,7 +17,6 @@ export interface RoutineGraphViewProps {
   /** Most recent replacement applied to this routine, highlighted on the graph. */
   lastEdit?: RoutineEdit | null;
   moveTitle?(id: string): string;
-  stateTitle?(id: string): string;
   onSelectStep(step: RoutineStep): void;
 }
 
@@ -81,6 +79,10 @@ function edgePath(a: NodePos, b: NodePos, curve = 0): string {
   return `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${(mx + nx * bend).toFixed(1)} ${(my + ny * bend).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
 }
 
+function conciseReason(reason: string): string {
+  return reason.replace(/^Reviewed as bachata expert;\s*/i, '').replace(/\.$/, '');
+}
+
 export function RoutineGraphView({
   facts,
   states,
@@ -89,7 +91,6 @@ export function RoutineGraphView({
   rejected = [],
   lastEdit = null,
   moveTitle,
-  stateTitle,
   onSelectStep,
 }: RoutineGraphViewProps) {
   const [showRejected, setShowRejected] = useState(true);
@@ -174,15 +175,6 @@ export function RoutineGraphView({
 
     const nodeById = new Map(nodes.map((n) => [n.id, n]));
 
-    // Approved background edges
-    const approvedEdges: { key: string; from: NodePos; to: NodePos }[] = [];
-    for (const pair of facts.pairs.values()) {
-      if (!pair.reviewed || pair.extra_counts !== 0) continue;
-      const from = nodeById.get(pair.from);
-      const to = nodeById.get(pair.to);
-      if (from && to) approvedEdges.push({ key: pair.id, from, to });
-    }
-
     // Active routine traversal edges
     const routineEdges: { stepIndex: number; from: NodePos; to: NodePos }[] = [];
     for (let i = 0; i < routine.steps.length - 1; i++) {
@@ -193,44 +185,28 @@ export function RoutineGraphView({
 
     // ONLY explicitly rejected vault transitions (never inferred from missing/unreviewed pairs)
     const rejectedEdges: { record: RejectedTransition; from: NodePos; to: NodePos }[] = [];
-    const rejectedSet = new Set<string>();
+    const rejectedNodeIds = new Set<string>();
     for (const r of rejected) {
       const from = nodeById.get(r.from);
       const to = nodeById.get(r.to);
       if (from && to) {
         rejectedEdges.push({ record: r, from, to });
-        rejectedSet.add(pairKey(r.from, r.to));
+        rejectedNodeIds.add(r.from);
+        rejectedNodeIds.add(r.to);
       }
     }
 
-    // Count same-state pairs that are genuinely unreviewed (neither approved nor rejected)
-    let unreviewedSameState = 0;
-    for (const a of nodes) {
-      for (const b of nodes) {
-        if (a.exit === b.entry) {
-          const pk = pairKey(a.id, b.id);
-          if (!facts.pairs.has(pk) && !rejectedSet.has(pk)) unreviewedSameState += 1;
-        }
-      }
-    }
-
-    return { clusters, nodes, nodeById, approvedEdges, routineEdges, rejectedEdges, unreviewedSameState };
+    return { clusters, nodes, nodeById, routineEdges, rejectedEdges, rejectedNodeIds };
   }, [facts, states, routine, rejected]);
 
   const activeMoveId = activeStepIndex !== null ? routine.steps[activeStepIndex]?.move_id ?? null : null;
   const swappedMoveId = lastEdit ? routine.steps[lastEdit.index]?.move_id ?? null : null;
   const titleOf = (id: string) => moveTitle?.(id) ?? layout.nodeById.get(id)?.title ?? id;
-  const stateNameOf = (id: string | null) => (id ? stateTitle?.(id) ?? id : 'matching hold');
 
   return (
     <section class="graph-view" aria-labelledby="graph-view-heading">
       <div class="graph-view-head">
-        <div>
-          <h3 id="graph-view-heading">Relate graph path</h3>
-          <p class="note">
-            Every solid arrow is an instructor-approved <code>CAN_FOLLOW</code> edge. Click any numbered move to jump there.
-          </p>
-        </div>
+        <h3 id="graph-view-heading">Relate graph</h3>
         {layout.rejectedEdges.length > 0 && (
           <label class="blocked-toggle">
             <input
@@ -238,16 +214,15 @@ export function RoutineGraphView({
               checked={showRejected}
               onChange={(e) => setShowRejected(e.currentTarget.checked)}
             />
-            <span>Show rejected transitions ({layout.rejectedEdges.length})</span>
+            <span>Rejected ({layout.rejectedEdges.length})</span>
           </label>
         )}
       </div>
 
       {lastEdit && (
         <div class="graph-reroute-banner" role="status" data-replaced-step={lastEdit.index}>
-          <strong>Path updated:</strong> Step {lastEdit.index + 1} replaced{' '}
-          <span>{titleOf(lastEdit.from)}</span> → <strong>{titleOf(lastEdit.to)}</strong>. Highlighted in green with both
-          neighboring transitions verified by Relate.
+          <strong>Step {lastEdit.index + 1} swapped:</strong> {titleOf(lastEdit.from)} →{' '}
+          <strong>{titleOf(lastEdit.to)}</strong> (both transitions verified by Relate).
         </div>
       )}
 
@@ -256,12 +231,9 @@ export function RoutineGraphView({
           class="graph-svg"
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           role="img"
-          aria-label={`Relate graph showing ${layout.nodes.length} moves across ${layout.clusters.length} partner states and the ${routine.steps.length}-step routine path`}
+          aria-label={`Relate graph showing the ${routine.steps.length}-step routine across ${layout.clusters.length} partner holds`}
         >
           <defs>
-            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b8b5ae" />
-            </marker>
             <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b57d0" />
             </marker>
@@ -276,27 +248,12 @@ export function RoutineGraphView({
           {/* State clusters */}
           {layout.clusters.map((c) => (
             <g key={c.id} class="graph-cluster" data-state={c.id}>
-              <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={10} fill={c.fill} stroke={c.accent} stroke-opacity="0.35" stroke-width="1.5" />
+              <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={10} fill={c.fill} stroke={c.accent} stroke-opacity="0.32" stroke-width="1.5" />
               <text x={c.x + 12} y={c.y + 22} class="graph-cluster-title" fill={c.accent}>
                 {c.title}
               </text>
             </g>
           ))}
-
-          {/* Background approved CAN_FOLLOW edges */}
-          <g class="graph-edges-bg" aria-hidden="true">
-            {layout.approvedEdges.map((e) => (
-              <path
-                key={e.key}
-                d={edgePath(e.from, e.to)}
-                fill="none"
-                stroke="#c7c4bc"
-                stroke-width="1"
-                stroke-opacity="0.5"
-                marker-end="url(#arrow-muted)"
-              />
-            ))}
-          </g>
 
           {/* Explicitly rejected transitions (real review records) */}
           {showRejected && layout.rejectedEdges.length > 0 && (
@@ -308,8 +265,9 @@ export function RoutineGraphView({
                   d={edgePath(e.from, e.to, -30)}
                   fill="none"
                   stroke="#b42318"
-                  stroke-width="2.2"
+                  stroke-width="2"
                   stroke-dasharray="5 4"
+                  stroke-opacity="0.85"
                   marker-end="url(#arrow-rejected)"
                 />
               ))}
@@ -329,8 +287,8 @@ export function RoutineGraphView({
                   d={edgePath(e.from, e.to, 22 + (i % 3) * 8)}
                   fill="none"
                   stroke={isReplacedEdge ? '#047857' : isCurrent ? '#0842a0' : '#0b57d0'}
-                  stroke-width={isReplacedEdge ? 3.5 : isCurrent ? 3.2 : 2.2}
-                  stroke-opacity={isReplacedEdge || isCurrent ? 1 : 0.8}
+                  stroke-width={isReplacedEdge ? 3.5 : isCurrent ? 3.2 : 2.4}
+                  stroke-opacity={isReplacedEdge || isCurrent ? 1 : 0.85}
                   marker-end={isReplacedEdge ? 'url(#arrow-replaced)' : 'url(#arrow-active)'}
                 />
               );
@@ -343,19 +301,21 @@ export function RoutineGraphView({
               const inRoutine = n.steps.length > 0;
               const isActive = n.id === activeMoveId;
               const isReplaced = swappedMoveId !== null && n.id === swappedMoveId;
+              const inRejected = showRejected && layout.rejectedNodeIds.has(n.id);
               const targetStep = inRoutine ? routine.steps[n.steps[0]!]! : null;
               const handleJump = () => {
                 if (targetStep) onSelectStep(targetStep);
               };
-              const fill = isReplaced ? '#047857' : isActive ? '#0b57d0' : inRoutine ? '#ffffff' : '#f7f7f5';
-              const stroke = isReplaced ? '#065f46' : isActive ? '#0842a0' : inRoutine ? '#0b57d0' : '#8b8880';
-              const textFill = isReplaced || isActive ? '#ffffff' : inRoutine ? '#0842a0' : '#4a4a46';
+              const fill = isReplaced ? '#047857' : isActive ? '#0b57d0' : inRoutine ? '#ffffff' : inRejected ? '#fef2f2' : '#e7e5e0';
+              const stroke = isReplaced ? '#065f46' : isActive ? '#0842a0' : inRoutine ? '#0b57d0' : inRejected ? '#b42318' : '#b8b5ae';
+              const textFill = isReplaced || isActive ? '#ffffff' : '#0842a0';
               return (
                 <g
                   key={n.id}
                   class={`graph-node${inRoutine ? ' in-routine' : ''}${isActive ? ' active' : ''}${isReplaced ? ' replaced' : ''}`}
                   data-move={n.id}
                   transform={`translate(${n.x}, ${n.y})`}
+                  opacity={inRoutine || inRejected ? 1 : 0.52}
                   role={targetStep ? 'button' : undefined}
                   tabIndex={targetStep ? 0 : undefined}
                   aria-label={targetStep ? `Jump to step ${targetStep.index + 1}: ${n.title}` : undefined}
@@ -380,11 +340,18 @@ export function RoutineGraphView({
                       stroke-opacity="0.45"
                     />
                   )}
-                  <circle r={14} fill={fill} stroke={stroke} stroke-width={inRoutine ? 2.2 : 1.2} />
-                  <text y={4} text-anchor="middle" class="graph-node-id" fill={textFill}>
-                    {inRoutine ? n.steps.map((s) => s + 1).join(',') : n.id.slice(1)}
-                  </text>
-                  <text y={26} text-anchor="middle" class="graph-node-label" fill="#1a1a1a">
+                  <circle
+                    r={inRoutine ? 14 : 7}
+                    fill={fill}
+                    stroke={stroke}
+                    stroke-width={inRoutine ? 2.2 : 1.4}
+                  />
+                  {inRoutine && (
+                    <text y={4} text-anchor="middle" class="graph-node-id" fill={textFill}>
+                      {n.steps.map((s) => s + 1).join(',')}
+                    </text>
+                  )}
+                  <text y={inRoutine ? 26 : 20} text-anchor="middle" class="graph-node-label" fill="#1a1a1a">
                     {shortTitle(n.title)}
                   </text>
                 </g>
@@ -397,44 +364,32 @@ export function RoutineGraphView({
       <div class="graph-legend" aria-label="Graph legend">
         <span class="legend-item">
           <span class="legend-swatch routine-swatch" aria-hidden="true" />
-          Routine path
+          Routine path (click a step to jump)
         </span>
         {lastEdit && (
           <span class="legend-item replaced-legend">
             <span class="legend-swatch replaced-swatch" aria-hidden="true" />
-            Replaced step &amp; rerouted links
+            Swapped link
           </span>
         )}
-        <span class="legend-item">
-          <span class="legend-swatch approved-swatch" aria-hidden="true" />
-          Approved <code>CAN_FOLLOW</code> ({layout.approvedEdges.length})
-        </span>
         {showRejected && layout.rejectedEdges.length > 0 && (
           <span class="legend-item blocked-legend">
             <span class="legend-swatch blocked-swatch" aria-hidden="true" />
-            Explicitly rejected ({layout.rejectedEdges.length})
-          </span>
-        )}
-        {layout.unreviewedSameState > 0 && (
-          <span class="legend-item note">
-            ({layout.unreviewedSameState} other same-state pairs are unreviewed and not shown as rejected)
+            Rejected ({layout.rejectedEdges.length})
           </span>
         )}
       </div>
 
       {showRejected && layout.rejectedEdges.length > 0 && (
         <div class="rejected-reasons" aria-label="Explicitly rejected transitions">
-          <h4>Excluded by instructor review (even though boundary states match)</h4>
+          <h4>Excluded by review (matching hold, awkward transition)</h4>
           <ul>
             {layout.rejectedEdges.map(({ record }) => (
               <li key={record.id} data-rejected-id={record.id}>
                 <strong>
                   {record.from_title} ↛ {record.to_title}
                 </strong>{' '}
-                (both use <em>{stateNameOf(record.shared_state)}</em>): {record.reason}{' '}
-                <span class="note">
-                  — {record.reviewer}, {record.reviewed_at}
-                </span>
+                — {conciseReason(record.reason)}
               </li>
             ))}
           </ul>

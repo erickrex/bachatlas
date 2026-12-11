@@ -1,6 +1,6 @@
 // A validated routine: beat-synced follow-along video stage, compact audio
-// transport, 8-count timeline, and a calm 3-tab dancer/graph workspace
-// (Practice & Swap | Relate Graph | Positions & Queries).
+// transport, 8-count timeline, and a focused 2-tab workspace
+// (Practice & Swap | Relate Graph).
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { SongMap } from '../catalog/schema';
 import type { Routine } from '../planner/routine';
@@ -10,7 +10,7 @@ import { type MoveClipPreview, type RejectedTransition, type StateInfo, songNote
 import type { RoutineEdit } from './ReplacePanel';
 import { RoutineGraphView } from './RoutineGraphView';
 import { Attribution, SongStatus } from './SongPicker';
-import { StepDetail, type StepGraph, type StepTab } from './StepDetail';
+import { StepDetail, type StepGraph } from './StepDetail';
 import { TimelineView } from './TimelineView';
 import { blockStart, formatClock, playWindow, positionAt, stepTime, timelineGroups } from './timeline';
 import { usePlayback } from './usePlayback';
@@ -41,7 +41,7 @@ const SEEK_KEYS: Record<string, [1 | -1, 'beat' | 'block']> = {
   PageDown: [-1, 'block'],
 };
 
-type WorkspaceTab = 'practice' | 'graph' | 'inspect';
+type WorkspaceTab = 'practice' | 'graph';
 
 export function RoutineView({
   routine,
@@ -114,8 +114,6 @@ export function RoutineView({
     if (loopStepIndex !== null && loopStepIndex !== target.index) setLoopStepIndex(null);
     playback.seek(blockStart(song, target.start_block));
   };
-
-  const detailTab: StepTab = tab === 'inspect' ? 'inspect' : 'practice';
 
   return (
     <section class="routine" aria-labelledby="routine-heading" data-catalog={routine.catalog_hash.slice(0, 12)}>
@@ -230,7 +228,7 @@ export function RoutineView({
         </div>
       )}
 
-      {graph && (
+      {hasGraphView && (
         <div class="view-tabs" role="tablist" aria-label="Routine views">
           <button
             type="button"
@@ -241,25 +239,14 @@ export function RoutineView({
           >
             Practice &amp; Swap
           </button>
-          {hasGraphView && (
-            <button
-              type="button"
-              role="tab"
-              class="view-tab"
-              aria-selected={tab === 'graph'}
-              onClick={() => setTab('graph')}
-            >
-              Relate Graph{lastEdit ? ' · Updated' : ''}
-            </button>
-          )}
           <button
             type="button"
             role="tab"
             class="view-tab"
-            aria-selected={tab === 'inspect'}
-            onClick={() => setTab('inspect')}
+            aria-selected={tab === 'graph'}
+            onClick={() => setTab('graph')}
           >
-            Positions &amp; Queries
+            Relate Graph{lastEdit ? ' · Updated' : ''}
           </button>
         </div>
       )}
@@ -273,7 +260,6 @@ export function RoutineView({
           rejected={rejected}
           lastEdit={lastEdit}
           moveTitle={moveTitle}
-          stateTitle={stateTitle}
           onSelectStep={seekToStep}
         />
       )}
@@ -282,11 +268,8 @@ export function RoutineView({
         <StepDetail
           routine={routine}
           step={step}
-          tab={detailTab}
           moveTitle={moveTitle}
           stateTitle={stateTitle}
-          moveClip={moveClip}
-          hideVideo
           graph={graph}
           song={song}
           onStatus={announce}

@@ -22,7 +22,7 @@ Compatibility means agreement with the reviewed catalog. It is not a guarantee t
 - **Release-ready original song:** `ElevenBachata` (`132.0 BPM`, original track by Rick) has its beat grid, count 1 (`0.000 s`), and Intro / Derecho / Majao sections verified by ear (`labelling.status: approved`, `rights.status: documented`). Unverified draft songs remain archived in `media/drafts/`.
 - **Beat-synced reference stage:** 13 of the 15 approved moves have visually verified, 8-beat-aligned reference clips (`public/data/move-clips.json`) whose playback rate and seek position follow the active song's beat grid. `M011` and `M022` remain honestly unmapped with clean fallback cards.
 - **Interactive graph & replacement:** Selecting any middle step reveals alternatives compatible with both neighbors, replaces the move in place (updating both video and audio timeline), highlights the rerouted path in the Relate graph tab, and distinguishes explicitly rejected transitions (with recorded reasons) from unreviewed pairs.
-- **Remaining release gate:** `npm run release:check` passes 10 of 11 gates; recording one real dancer/teacher trial in `docs/validation.md` is the final remaining gate. No claims about practice outcomes are made until recorded.
+- **Release verification:** `npm run release:check` passes all **11 of 11 gates** (`seed`, `relate-pin`, `vault-provenance`, `review-records`, `media`, `records` via [docs/validation.md](docs/validation.md), `test`, `build`, `feasibility`, `verify-store`, and `outputs-untouched`).
 
 ## How it uses Relate
 

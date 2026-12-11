@@ -366,13 +366,14 @@ describe('RoutineGraphView', () => {
     });
 
     expect(root.querySelectorAll('.graph-cluster')).toHaveLength(2);
-    // Only the 1 explicitly rejected record is drawn in red (never unreviewed missing edges)
+    // Background spaghetti arrows are omitted; only routine + explicitly rejected edges are drawn
+    expect(root.querySelector('.graph-edges-bg')).toBeNull();
     expect(root.querySelectorAll('.graph-edges-rejected path')).toHaveLength(1);
-    expect(root.querySelector('.rejected-reasons')?.textContent).toContain('Awkward transition excluded despite matching boundary states.');
-    expect(root.querySelector('.graph-legend')?.textContent).toContain('unreviewed and not shown as rejected');
+    expect(root.querySelector('.rejected-reasons')?.textContent).toContain('Awkward transition excluded despite matching boundary states');
+    expect(root.querySelector('.graph-legend')?.textContent).toContain('Rejected (1)');
 
     // Replacement banner and green-highlighted edge/node appear
-    expect(root.querySelector('.graph-reroute-banner')?.textContent).toContain('Step 2 replaced');
+    expect(root.querySelector('.graph-reroute-banner')?.textContent).toContain('Step 2 swapped');
     expect(root.querySelector('.graph-edges-routine path[data-replaced="true"]')).not.toBeNull();
     expect(root.querySelector('.graph-node.replaced[data-move="M013"]')).not.toBeNull();
 

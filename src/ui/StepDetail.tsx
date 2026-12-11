@@ -1,21 +1,13 @@
-// Clean, dancer-first StepDetail:
-// - `practice` tab (default): concise Lead & Follow cues, plain-English
-//   "Why this connects" bridge (previous -> shared hold -> this -> next), and
-//   prominent "Swap this move" panel for graph-verified replacements.
-// - `inspect` tab: Entry & Exit partner position diagrams, prerequisites, and
-//   exact Relate compatibility records + parameterized Cypher queries.
+// Clean, dancer-first StepDetail: concise Lead & Follow cues, plain-English
+// "Why it connects" bridge (incoming & outgoing transition cues), and the
+// "Swap this move" panel for graph-verified replacements.
 import type { PlanSong, QueryRunner } from '../planner/plan';
 import type { Routine, RoutineStep } from '../planner/routine';
 import type { CatalogFacts } from '../planner/validate';
-import type { MoveClipPreview } from './data';
-import { ConnectionView } from './Explanation';
-import { MovePanel } from './MovePanel';
 import { ReplacePanel, type RoutineEdit } from './ReplacePanel';
 import { type Connection, loadStepGraph } from './stepGraph';
 import { sectionName } from './TimelineView';
 import { useLoad } from './useLoad';
-
-export type StepTab = 'practice' | 'inspect';
 
 /** What the detail area needs to read the graph and change the routine. */
 export interface StepGraph {
@@ -29,13 +21,10 @@ export interface StepGraph {
 export interface StepExtrasProps {
   routine: Routine;
   step: RoutineStep;
-  tab: StepTab;
   graph?: StepGraph;
   song: PlanSong;
   moveTitle(id: string): string;
   stateTitle(id: string): string;
-  moveClip?: (id: string) => MoveClipPreview | null;
-  hideVideo?: boolean;
   onStatus(message: string): void;
 }
 
@@ -74,62 +63,14 @@ export function StepExtras({ graph, ...props }: StepExtrasProps) {
 function GraphExtras({
   routine,
   step,
-  tab,
   graph,
   song,
   moveTitle,
   stateTitle,
-  moveClip,
-  hideVideo,
   onStatus,
 }: StepExtrasProps & { graph: StepGraph }) {
   const data = useLoad([routine, step.index], () => loadStepGraph(graph.run, routine, step.index));
   const ctx = { run: graph.run, song, facts: graph.facts };
-
-  if (tab === 'inspect') {
-    return (
-      <div class="inspect-panel">
-        {data.status === 'loading' && <p class="note">Reading this step from Relate…</p>}
-        {data.status === 'failed' && (
-          <div class="failure" role="alert">
-            <p>Could not read this step from the graph. {data.message}</p>
-          </div>
-        )}
-        {data.status === 'ready' && (
-          <>
-            {data.value.detail ? (
-              <MovePanel detail={data.value.detail} clip={moveClip?.(data.value.detail.move.id) ?? null} hideVideo={hideVideo} />
-            ) : (
-              <div class="failure" role="alert">
-                <p>The move details query returned no reviewed move {step.move_id}.</p>
-              </div>
-            )}
-            <section class="explain" aria-labelledby="explain-heading">
-              <h3 id="explain-heading">Connections &amp; Relate queries</h3>
-              <div class="connections-grid">
-                <ConnectionView
-                  direction="in"
-                  connection={data.value.incoming}
-                  move={data.value.detail?.move ?? null}
-                  step={step}
-                  song={song}
-                  stateTitle={stateTitle}
-                />
-                <ConnectionView
-                  direction="out"
-                  connection={data.value.outgoing}
-                  move={data.value.detail?.move ?? null}
-                  step={step}
-                  song={song}
-                  stateTitle={stateTitle}
-                />
-              </div>
-            </section>
-          </>
-        )}
-      </div>
-    );
-  }
 
   const move = data.status === 'ready' ? data.value.detail?.move ?? null : null;
   const incoming = data.status === 'ready' ? connectionLine(data.value.incoming, 'in', stateTitle) : null;
@@ -194,11 +135,8 @@ function GraphExtras({
 export interface StepDetailProps {
   routine: Routine;
   step: RoutineStep;
-  tab?: StepTab;
   moveTitle(id: string): string;
   stateTitle(id: string): string;
-  moveClip?: (id: string) => MoveClipPreview | null;
-  hideVideo?: boolean;
   graph?: StepGraph;
   song: PlanSong;
   onStatus(message: string): void;
@@ -207,11 +145,8 @@ export interface StepDetailProps {
 export function StepDetail({
   routine,
   step,
-  tab = 'practice',
   moveTitle,
   stateTitle,
-  moveClip,
-  hideVideo,
   graph,
   song,
   onStatus,
@@ -237,13 +172,10 @@ export function StepDetail({
         <StepExtras
           routine={routine}
           step={step}
-          tab={tab}
           graph={graph}
           song={song}
           moveTitle={moveTitle}
           stateTitle={stateTitle}
-          moveClip={moveClip}
-          hideVideo={hideVideo}
           onStatus={onStatus}
         />
       </div>
