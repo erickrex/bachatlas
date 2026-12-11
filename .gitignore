@@ -9,10 +9,10 @@ coverage/
 build/
 # Generated from the pinned @relate/relate-wasm by scripts/sync_relate.ts
 public/relate/
-# Full source recordings. The release commits only the excerpts in public/audio/
-# and their cut manifests in media/excerpts/; sources are fetched again from the
-# URLs and SHA-256 hashes in docs/media-rights.md (plan §13).
-media/source/
+# Track the original BachAtlas song so the excerpt can be reproduced.
+# Other source recordings stay local.
+media/source/*
+!media/source/ElevenBachata.mp3
 # Browser smoke test (npm run test:e2e): its build of the site and its reports.
 dist-e2e/
 test-results/

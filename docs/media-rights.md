@@ -2,7 +2,7 @@
 
 One record per audio excerpt the app can play (plan §13, R5.4). Each record gives the source, author, title, licence or permission record, excerpt boundaries and edits. `npm run check:media` checks that every song map in `public/data/songs/` points at a record here, and `npm run check:media -- --release` fails until every song's rights are documented and its labels are approved by ear.
 
-The full source recording is kept outside `public/` in git-ignored `media/source/`; the release needs only the excerpt in `public/audio/eleven-bachata-excerpt.mp3` and its cut manifest in `media/excerpts/eleven-bachata.json`.
+The repository includes the original song in `media/source/ElevenBachata.mp3`, the playable excerpt in `public/audio/eleven-bachata-excerpt.mp3`, and the cut manifest in `media/excerpts/eleven-bachata.json`.
 
 | Song | Rights status | Labelling status | Release-ready |
 |---|---|---|---|
@@ -18,7 +18,7 @@ The full source recording is kept outside `public/` in git-ignored `media/source
 | Excerpt file | `public/audio/eleven-bachata-excerpt.mp3` |
 | Title | ElevenBachata |
 | Author | Rick (project owner; original track supplied on 10 December 2026) |
-| Source | Local original file moved from `vault/ElevenBachata.mp3` to git-ignored `media/source/ElevenBachata.mp3`. |
+| Source | Original recording committed at `media/source/ElevenBachata.mp3`. |
 | Source file | 4,698,322 bytes. SHA-256 `3c739bc2ad14426eef4a987ba16f62cbbb0c0af2a884c0a19ea14bf3c0510777`. MPEG-1 Layer III, 48 kHz, 192 kbit/s CBR, 8,126 audio frames (195.024 s). |
 | Licence / permission | Original track provided directly by the project owner for BachAtlas (public repository, hosted demo, and hackathon video). |
 | Excerpt | Source 0.000 s to 77.208 s (77.208 s). Source audio frames 0 to 3216 inclusive (`end_frame` 3217, exclusive), 1,152 samples per frame. First frame `main_data_begin` 0. |

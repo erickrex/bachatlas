@@ -174,6 +174,7 @@ A move compiles only when both of its states are approved. To check beats and se
 vault/              Move, State, and Transition review records
 data/bachatlas.rl   Native single-file Relate store
 public/data/        Browser graph, song map, move clips, rejected transitions
+media/source/       Original ElevenBachata recording
 public/audio/       Song excerpt
 public/videos/      Reference clips
 src/graph/          Worker, engine adapter, query pack
