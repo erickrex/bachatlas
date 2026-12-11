@@ -305,5 +305,5 @@ bachata_knowledge_base.candidates.json   Synthetic candidate catalog, review inp
 - **Audio:** recorded in [docs/media-rights.md](docs/media-rights.md). Full source recording is not committed.
   - "ElevenBachata", original track by Rick (`132.0 BPM`), excerpt `0:00.000` to `1:17.208` cut at MP3 frame boundaries without re-encoding (`labelling.status: approved`, `rights.status: documented`).
 - **Dependencies:** `@relate/relate` and `@relate/relate-wasm` 1.4.0 (Apache-2.0), Preact, zod, Vite, Vitest, Playwright and others pinned in `package.json` and `package-lock.json`.
-- **Licence:** MIT ([LICENSE](LICENSE)).
+- **Licence:** Apache-2.0 ([LICENSE](LICENSE)).
 - **Eligibility:** the formal rules say pre-existing projects are not accepted and permit disclosed reuse. The reuse is disclosed in `docs/provenance.md`; the organizer question in the plan is still open. Submission deadline: Friday 11 December 2026, 18:00 PST.
