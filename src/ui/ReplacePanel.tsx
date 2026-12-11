@@ -1,20 +1,13 @@
-// Replace the selected step (plan §9, §11; R3.1–R3.4).
-//
-// Candidates come from `replacementCandidates`, checked as soon as the step is
-// selected so the control can be disabled with the reason when there are none
-// (R3.3). Choosing one runs `applyReplacement`, which queries and validates
-// again; the page then runs the independent validator once more before it
-// shows the changed routine. Nothing is relaxed: when no move fits, the
-// routine stays as it is and the reason is shown.
+// Swap the selected step with a move that has reviewed CAN_FOLLOW connections
+// to both neighboring moves while keeping exact bar length and routine boundaries.
 import { useEffect, useRef, useState } from 'preact/hooks';
-import type { Routine, RoutineStep } from '../planner/routine';
 import { applyReplacement, type Candidate, type ReplaceContext, replacementCandidates } from '../planner/replace';
+import type { Routine, RoutineStep } from '../planner/routine';
 import { describeError } from './describe';
-import { energyText, levelText } from './reasons';
 import { TraceView } from './TraceView';
 import { useLoad } from './useLoad';
 
-/** One applied replacement, kept so the page can say how the routine differs from its seed. */
+/** One applied replacement, kept so the page can highlight the changed path. */
 export interface RoutineEdit {
   index: number;
   from: string;
@@ -63,9 +56,7 @@ export function ReplacePanel({ ctx, routine, step, moveTitle, onReplace, onStatu
       if (!result.ok) return refused(result.failure.message);
       const reason = onReplace(routine, result.routine, { index: step.index, from: step.move_id, to: c.move.id });
       if (reason !== null) return refused(reason);
-      onStatus(
-        `Step ${n} now uses ${c.move.title} instead of ${moveTitle(step.move_id)}. The changed routine passed the independent validator.`,
-      );
+      onStatus(`Step ${n} swapped from ${moveTitle(step.move_id)} to ${c.move.title} — both neighboring connections verified.`);
     } catch (err) {
       refused(describeError(err));
     }
@@ -76,20 +67,15 @@ export function ReplacePanel({ ctx, routine, step, moveTitle, onReplace, onStatu
   let body = null;
   if (load.status === 'loading') {
     control = (
-      <>
-        <button type="button" class="replace-toggle" disabled aria-describedby={reasonId}>
-          Replace this move
-        </button>
-        <p id={reasonId} class="note">
-          Checking for reviewed alternatives…
-        </p>
-      </>
+      <button type="button" class="replace-toggle" disabled aria-describedby={reasonId}>
+        Checking compatible swaps…
+      </button>
     );
   } else if (load.status === 'failed') {
     control = (
       <>
         <button type="button" class="replace-toggle" disabled aria-describedby={reasonId}>
-          Replace this move
+          Swap this move
         </button>
         <p id={reasonId} class="failure">
           Could not check for alternatives. {load.message}
@@ -97,116 +83,92 @@ export function ReplacePanel({ ctx, routine, step, moveTitle, onReplace, onStatu
       </>
     );
   } else if (!load.value.ok) {
-    const { failure, traces } = load.value;
+    const { failure } = load.value;
     control = (
       <>
         <button type="button" class="replace-toggle" disabled aria-describedby={reasonId}>
-          Replace this move
+          No compatible swaps
         </button>
-        <div id={reasonId} class="replace-none" data-code={failure.code}>
-          <p>
-            <strong>No replacement is available.</strong> {failure.message} The routine stays as it is.
-          </p>
-          {failure.suggestions.length > 0 && (
-            <>
-              <p>You could:</p>
-              <ul>
-                {failure.suggestions.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
-            </>
-          )}
-        </div>
+        <p id={reasonId} class="note replace-none-inline" data-code={failure.code}>
+          {failure.message}
+        </p>
       </>
     );
-    if (traces[0]) body = <TraceView trace={traces[0]} summary="Show the Relate query for alternatives" />;
   } else {
-    const { candidates, dropped, traces } = load.value;
+    const { candidates, traces } = load.value;
+    const neighborSummary =
+      before && after
+        ? `Fits between ${moveTitle(before.move_id)} and ${moveTitle(after.move_id)}`
+        : after
+          ? `Starts in ${candidates[0]!.entry.title} and connects into ${moveTitle(after.move_id)}`
+          : before
+            ? `Connects from ${moveTitle(before.move_id)} and finishes cleanly`
+            : `Fits the routine boundaries`;
+
     control = (
-      <button
-        type="button"
-        class="replace-toggle"
-        aria-expanded={open}
-        aria-controls="replace-list"
-        disabled={busy !== null}
-        onClick={() => setOpen(!open)}
-      >
-        Replace this move ({plural(candidates.length, 'alternative')})
-      </button>
+      <div class="replace-bar">
+        <div>
+          <h3 id="replace-heading">Swap this move</h3>
+          <p class="note">{neighborSummary}</p>
+        </div>
+        <button
+          type="button"
+          class="replace-toggle primary-outline"
+          aria-expanded={open}
+          aria-controls="replace-list"
+          disabled={busy !== null}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? 'Hide options' : `Show ${plural(candidates.length, 'compatible move')}`}
+        </button>
+      </div>
     );
     if (open) {
-      const boundaryNote =
-        before && after
-          ? 'and has reviewed pairs with both neighbours'
-          : after
-            ? 'keeps the start position, and has a reviewed pair into the next move'
-            : before
-              ? 'has a reviewed pair from the previous move, and ends in the resting position'
-              : 'keeps the start position and ends in the resting position';
       body = (
         <div id="replace-list" class="replace-list">
-          <p class="note">
-            Each alternative keeps this step’s {step.counts} counts and its place on the timeline, {boundaryNote}.
-          </p>
           <ul class="alternatives">
             {candidates.map((c) => (
               <li key={c.move.id} class="alternative" data-move={c.move.id}>
-                <h4>{c.move.title}</h4>
-                <p class="alt-meta">
-                  {c.move.counts} counts, {levelText(c.move.level_rank)}, {energyText(c.move.energy_rank)} energy
-                </p>
-                <dl class="facts">
-                  {c.incoming && before ? (
-                    <div>
-                      <dt>Cue from {moveTitle(before.move_id)}</dt>
-                      <dd class="alt-cue-in">{c.incoming.cue}</dd>
-                    </div>
-                  ) : (
-                    <div>
-                      <dt>Starts in</dt>
-                      <dd>{c.entry.title}, the start position</dd>
-                    </div>
+                <div class="alt-head">
+                  <h4>{c.move.title}</h4>
+                  <button
+                    type="button"
+                    class="use-move primary"
+                    disabled={busy !== null}
+                    aria-label={busy === c.move.id ? undefined : `Use this move: ${c.move.title}, for step ${n}`}
+                    onClick={() => void use(c)}
+                  >
+                    {busy === c.move.id ? 'Swapping…' : 'Use this move'}
+                  </button>
+                </div>
+                <div class="alt-cues">
+                  {c.incoming && before && (
+                    <p class="alt-cue-in">
+                      <strong>From {moveTitle(before.move_id)}:</strong> {c.incoming.cue}
+                    </p>
                   )}
-                  {c.outgoing && after ? (
-                    <div>
-                      <dt>Cue into {moveTitle(after.move_id)}</dt>
-                      <dd class="alt-cue-out">{c.outgoing.cue}</dd>
-                    </div>
-                  ) : (
-                    <div>
-                      <dt>Ends in</dt>
-                      <dd>{c.exit.title}, the resting position</dd>
-                    </div>
+                  {c.outgoing && after && (
+                    <p class="alt-cue-out">
+                      <strong>Into {moveTitle(after.move_id)}:</strong> {c.outgoing.cue}
+                    </p>
                   )}
-                </dl>
-                <button
-                  type="button"
-                  class="use-move"
-                  disabled={busy !== null}
-                  // The name starts with the visible text (WCAG 2.5.3) and says which move and step.
-                  aria-label={busy === c.move.id ? undefined : `Use this move: ${c.move.title}, for step ${n}`}
-                  onClick={() => void use(c)}
-                >
-                  {busy === c.move.id ? 'Checking…' : 'Use this move'}
-                </button>
+                </div>
               </li>
             ))}
           </ul>
-          {dropped.length > 0 && (
-            <p class="note">
-              Not offered because the independent validator rejected them: {dropped.map((d) => d.move_id).join(', ')}.
-            </p>
-          )}
-          {traces[0] && <TraceView trace={traces[0]} summary="Show the Relate query for alternatives" />}
+          {traces[0] && <TraceView trace={traces[0]} summary="Inspect Relate replacement query" />}
         </div>
       );
     }
   }
 
   return (
-    <section class="replace" aria-labelledby="replace-heading" data-state={load.status === 'ready' ? (load.value.ok ? 'offered' : 'none') : load.status}>
-      <h3 id="replace-heading">Replace this move</h3>
+    <section
+      class="replace"
+      aria-labelledby="replace-heading"
+      data-state={load.status === 'ready' ? (load.value.ok ? 'offered' : 'none') : load.status}
+    >
+      {load.status !== 'ready' || !load.value.ok ? <h3 id="replace-heading">Swap this move</h3> : null}
       {control}
       {body}
     </section>

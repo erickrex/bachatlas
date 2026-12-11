@@ -19,6 +19,7 @@ import { planRoutine, type QueryRunner, type SupportedChoice, supportedChoices }
 import type { Failure, Routine } from '../planner/routine';
 import { validateRoutine } from '../planner/validate';
 import {
+  defaultSelection,
   formatHash,
   type HashRequest,
   isCompleteHash,
@@ -30,7 +31,7 @@ import {
   reconcile,
   type Selection,
 } from './choices';
-import { BASE_URL, FIXTURE_MODE, GRAPH_URL, MOVE_CLIPS_URL, SONG_INDEX_URL } from './config';
+import { BASE_URL, FIXTURE_MODE, GRAPH_URL, MOVE_CLIPS_URL, REJECTED_TRANSITIONS_URL, SONG_INDEX_URL } from './config';
 import {
   approvedMoveCount,
   candidateLevels,
@@ -39,11 +40,13 @@ import {
   fetchJson,
   type GraphBundle,
   loadMoveClips,
+  loadRejectedTransitions,
   loadSongs,
   type MoveClipMap,
   type MoveClipPreview,
   parseGraphFile,
   parseSongIndex,
+  type RejectedTransition,
   STYLE,
   type SongOption,
 } from './data';
@@ -56,21 +59,29 @@ import { SongPicker } from './SongPicker';
 type Boot =
   | { phase: 'loading' }
   | { phase: 'failed'; message: string }
-  | { phase: 'ready'; bundle: GraphBundle; report: LoadReport; songs: SongOption[]; clips: MoveClipMap };
+  | {
+      phase: 'ready';
+      bundle: GraphBundle;
+      report: LoadReport;
+      songs: SongOption[];
+      clips: MoveClipMap;
+      rejected: RejectedTransition[];
+    };
 
 export { describeError };
 
 async function boot(client: GraphClient): Promise<Omit<Extract<Boot, { phase: 'ready' }>, 'phase'>> {
-  const [graphJson, indexJson, clips] = await Promise.all([
+  const [graphJson, indexJson, clips, rejected] = await Promise.all([
     fetchJson(GRAPH_URL),
     fetchJson(SONG_INDEX_URL),
     loadMoveClips(fetchJson, MOVE_CLIPS_URL),
+    loadRejectedTransitions(fetchJson, REJECTED_TRANSITIONS_URL),
   ]);
   const bundle = parseGraphFile(graphJson);
   const index = parseSongIndex(indexJson);
   // start() loads into a fresh worker and resolves only after every statement and check passed.
   const [report, songs] = await Promise.all([client.start(bundle.plan), loadSongs(fetchJson, BASE_URL, index)]);
-  return { bundle, report, songs, clips };
+  return { bundle, report, songs, clips, rejected };
 }
 
 export function App() {
@@ -128,16 +139,21 @@ export function App() {
           </div>
         )}
         {boot_.phase === 'ready' && clientRef.current && (
-          <Workspace client={clientRef.current} bundle={boot_.bundle} songs={boot_.songs} clips={boot_.clips} />
+          <Workspace
+            client={clientRef.current}
+            bundle={boot_.bundle}
+            songs={boot_.songs}
+            clips={boot_.clips}
+            rejected={boot_.rejected}
+          />
         )}
       </main>
       {boot_.phase === 'ready' && (
         <footer class="foot">
           <p>
-            {FIXTURE_MODE ? 'Synthetic fixture catalog' : 'Catalog'} <code>{boot_.bundle.catalog_hash.slice(0, 12)}</code>:{' '}
-            {boot_.bundle.counts.moves} moves, {boot_.bundle.counts.states} positions, {boot_.bundle.counts.can_follow}{' '}
-            transitions. Relate {boot_.report.engineVersion} runs in a worker, in memory; {boot_.report.statementsRun} load
-            statements ran and {boot_.report.checksPassed} checks passed.
+            {FIXTURE_MODE ? 'Synthetic fixture' : 'Powered by Relate'} {boot_.report.engineVersion} ·{' '}
+            {boot_.bundle.counts.moves} moves · {boot_.bundle.counts.states} positions · {boot_.bundle.counts.can_follow}{' '}
+            verified transitions
           </p>
         </footer>
       )}
@@ -166,11 +182,12 @@ interface WorkspaceProps {
   bundle: GraphBundle;
   songs: SongOption[];
   clips: MoveClipMap;
+  rejected: RejectedTransition[];
 }
 
 const readHash = (): HashRequest => (typeof location === 'undefined' ? {} : parseHash(location.hash));
 
-function Workspace({ client, bundle, songs, clips }: WorkspaceProps) {
+function Workspace({ client, bundle, songs, clips, rejected }: WorkspaceProps) {
   const initialHash = useMemo(readHash, []);
   /** A complete request from the link, generated once its song's choices are known. */
   const linkRequest = useRef<HashRequest | null>(isCompleteHash(initialHash) ? initialHash : null);
@@ -296,7 +313,7 @@ function Workspace({ client, bundle, songs, clips }: WorkspaceProps) {
           applyLink(song, choices, link);
           return;
         }
-        setSelection((prev) => reconcile(choices, prev ?? initialHash));
+        setSelection((prev) => defaultSelection(choices, prev ?? initialHash));
       },
       (err: unknown) => {
         if (token !== request.current) return;
@@ -424,6 +441,8 @@ function Workspace({ client, bundle, songs, clips }: WorkspaceProps) {
           moveTitle={moveTitle}
           stateTitle={stateTitle}
           moveClip={moveClip}
+          states={bundle.states}
+          rejected={rejected}
           graph={{ run, facts: bundle.facts, onReplace: replaceRoutine }}
           edits={outcome.edits}
         />

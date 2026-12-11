@@ -52,6 +52,18 @@ export function reconcile(choices: readonly SupportedChoice[], wanted: Partial<S
   return { max_level, start_state, blocks };
 }
 
+/**
+ * Showcase default when the user has not chosen options yet: prefers an 8-block
+ * intermediate routine from open two-hand hold so turns, Cross-Body Lead and
+ * Shadow transitions appear right away, falling back cleanly via `reconcile`.
+ */
+export function defaultSelection(choices: readonly SupportedChoice[], wanted: Partial<Selection> = {}): Selection | null {
+  const hasWanted = wanted.max_level !== undefined || wanted.start_state !== undefined || wanted.blocks !== undefined;
+  if (hasWanted) return reconcile(choices, wanted);
+  const preferred: Partial<Selection> = { max_level: 1, start_state: 'S_OPEN_TWO', blocks: 8 };
+  return reconcile(choices, preferred);
+}
+
 // ---------------------------------------------------------------------------
 // Seed
 // ---------------------------------------------------------------------------

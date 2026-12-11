@@ -8,15 +8,22 @@
   "clips": {
     "M001": {
       "move_id": "M001",
-      "clip_id": "basic",
-      "video_path": "videos/M001-basic.mp4",
-      "source_video": "basic/basic.mp4",
-      "move_label": "basic",
+      "clip_id": "energetic_ladyturn_left",
+      "video_path": "videos/M001-energetic_ladyturn_left.mp4",
+      "source_video": "ladyturn/energetic_ladyturn_left.mp4",
+      "move_label": "ladyturn",
       "energy_level": "medium",
-      "estimated_tempo": 129,
+      "estimated_tempo": 117,
       "difficulty": "low",
-      "bytes": 1988696,
-      "sha256": "4d3c7f102fe5c7020821a87be739dde3f030aba2e1299152ad5874db6d2cae22"
+      "bytes": 2319433,
+      "sha256": "bb3c498cf8fba4a6a7f41cccdc362bf059ead3b9dd0bd51cd68b838ba8df6bfc",
+      "clip_bpm": 115.0,
+      "clip_start_s": 4.956,
+      "clip_end_s": 9.13,
+      "clip_beats": 8,
+      "clip_duration_s": 10.773,
+      "visually_verified": true,
+      "visual_note": "Closed Basic in Closed Embrace (0:05\u20130:09.1)"
     },
     "M002": {
       "move_id": "M002",
@@ -28,7 +35,14 @@
       "estimated_tempo": 129,
       "difficulty": "low",
       "bytes": 1821585,
-      "sha256": "9a9af1e1e965e7d8f85ba46d66b161d3d829af49a572549986053a64034db766"
+      "sha256": "9a9af1e1e965e7d8f85ba46d66b161d3d829af49a572549986053a64034db766",
+      "clip_bpm": 130.0,
+      "clip_start_s": 2.096,
+      "clip_end_s": 5.788,
+      "clip_beats": 8,
+      "clip_duration_s": 9.237,
+      "visually_verified": true,
+      "visual_note": "Open Two-Hand Basic (0:02.1\u20130:05.8, skipping opening brush)"
     },
     "M003": {
       "move_id": "M003",
@@ -40,19 +54,33 @@
       "estimated_tempo": 129,
       "difficulty": "low",
       "bytes": 2198250,
-      "sha256": "7b7bdd2826f1ab02ded16204122fe701742d75b137615fc399e3659de60659f3"
+      "sha256": "7b7bdd2826f1ab02ded16204122fe701742d75b137615fc399e3659de60659f3",
+      "clip_bpm": 132.0,
+      "clip_start_s": 2.787,
+      "clip_end_s": 6.424,
+      "clip_beats": 8,
+      "clip_duration_s": 11.818,
+      "visually_verified": true,
+      "visual_note": "Open Two-Hand Side Basic (0:02.8\u20130:06.4)"
     },
     "M004": {
       "move_id": "M004",
-      "clip_id": "basic_front",
-      "video_path": "videos/M004-basic_front.mp4",
-      "source_video": "basic/basic_front.mp4",
+      "clip_id": "slow_basic",
+      "video_path": "videos/M004-slow_basic.mp4",
+      "source_video": "basic/slow_basic.mp4",
       "move_label": "basic",
       "energy_level": "medium",
-      "estimated_tempo": 129,
-      "difficulty": "medium",
-      "bytes": 1525768,
-      "sha256": "634a07835fbee955564ad0b265a1bf3f2ba1040503fb69f67d108c760ee4ba59"
+      "estimated_tempo": 108,
+      "difficulty": "low",
+      "bytes": 2153310,
+      "sha256": "0166bf54583dec74d1b3f8637f5d0686d3b9c1e3b62af3348804937299df611e",
+      "clip_bpm": 108.0,
+      "clip_start_s": 0.0,
+      "clip_end_s": 4.444,
+      "clip_beats": 8,
+      "clip_duration_s": 11.008,
+      "visually_verified": true,
+      "visual_note": "Closed Embrace basic (0:00\u20130:04.4)"
     },
     "M007": {
       "move_id": "M007",
@@ -64,7 +92,12 @@
       "estimated_tempo": 129,
       "difficulty": "medium",
       "bytes": 1421154,
-      "sha256": "504606704195e60e25280d07b7cd6611a3f5fe23161c2958983e4ec75836181a"
+      "sha256": "504606704195e60e25280d07b7cd6611a3f5fe23161c2958983e4ec75836181a",
+      "clip_bpm": 132.0,
+      "clip_start_s": 0.01,
+      "clip_end_s": 3.646,
+      "clip_beats": 8,
+      "clip_duration_s": 8.213
     },
     "M009": {
       "move_id": "M009",
@@ -76,19 +109,12 @@
       "estimated_tempo": 129,
       "difficulty": "medium",
       "bytes": 2753760,
-      "sha256": "7d8027d62625a1e5576280e20b94dbed9519cf792d637d9626927a8734362fcd"
-    },
-    "M011": {
-      "move_id": "M011",
-      "clip_id": "spin",
-      "video_path": "videos/M011-spin.mp4",
-      "source_video": "spin/spin.mp4",
-      "move_label": "spin",
-      "energy_level": "medium",
-      "estimated_tempo": 129,
-      "difficulty": "medium",
-      "bytes": 1662949,
-      "sha256": "870d001e875996ab84b9760300916ce8ccc87e58ed537cfb398e4f9f7733b44d"
+      "sha256": "7d8027d62625a1e5576280e20b94dbed9519cf792d637d9626927a8734362fcd",
+      "clip_bpm": 127.0,
+      "clip_start_s": 0.21,
+      "clip_end_s": 3.99,
+      "clip_beats": 8,
+      "clip_duration_s": 14.037
     },
     "M012": {
       "move_id": "M012",
@@ -100,7 +126,12 @@
       "estimated_tempo": 152,
       "difficulty": "medium",
       "bytes": 2265968,
-      "sha256": "e1d999a3434a40aa1d5a306044355f05e3b018108efd4ae3466764ad7c750de5"
+      "sha256": "e1d999a3434a40aa1d5a306044355f05e3b018108efd4ae3466764ad7c750de5",
+      "clip_bpm": 147.0,
+      "clip_start_s": 0.2,
+      "clip_end_s": 3.465,
+      "clip_beats": 8,
+      "clip_duration_s": 10.645
     },
     "M013": {
       "move_id": "M013",
@@ -112,7 +143,14 @@
       "estimated_tempo": 108,
       "difficulty": "low",
       "bytes": 2283047,
-      "sha256": "f94dfc87d8e5fac5cd7046d69e56cb8be8d0724a36be94ab165477c52071bd9b"
+      "sha256": "f94dfc87d8e5fac5cd7046d69e56cb8be8d0724a36be94ab165477c52071bd9b",
+      "clip_bpm": 108.0,
+      "clip_start_s": 4.554,
+      "clip_end_s": 8.999,
+      "clip_beats": 8,
+      "clip_duration_s": 11.114,
+      "visually_verified": true,
+      "visual_note": "Follower Right Turn in Open Two-Hand (0:04.6\u20130:09.0, skipping prep basic)"
     },
     "M014": {
       "move_id": "M014",
@@ -124,19 +162,33 @@
       "estimated_tempo": 108,
       "difficulty": "low",
       "bytes": 2986341,
-      "sha256": "6a48727ce30b3f98c10d63f2ecc403efa9b03e4b33fc37ee3b22308e262ea14c"
+      "sha256": "6a48727ce30b3f98c10d63f2ecc403efa9b03e4b33fc37ee3b22308e262ea14c",
+      "clip_bpm": 108.0,
+      "clip_start_s": 4.574,
+      "clip_end_s": 9.019,
+      "clip_beats": 8,
+      "clip_duration_s": 15.146,
+      "visually_verified": true,
+      "visual_note": "Follower Left Turn in Open Two-Hand (0:04.6\u20130:09.0, skipping prep basic)"
     },
     "M015": {
       "move_id": "M015",
-      "clip_id": "energetic_ladyturn_left",
-      "video_path": "videos/M015-energetic_ladyturn_left.mp4",
-      "source_video": "ladyturn/energetic_ladyturn_left.mp4",
-      "move_label": "ladyturn",
+      "clip_id": "spin_cross",
+      "video_path": "videos/M015-spin_cross.mp4",
+      "source_video": "spin/spin_cross.mp4",
+      "move_label": "spin",
       "energy_level": "medium",
-      "estimated_tempo": 117,
-      "difficulty": "low",
-      "bytes": 2319433,
-      "sha256": "bb3c498cf8fba4a6a7f41cccdc362bf059ead3b9dd0bd51cd68b838ba8df6bfc"
+      "estimated_tempo": 108,
+      "difficulty": "medium",
+      "bytes": 2546937,
+      "sha256": "b2ae34a868a7700cdef18ec5b7c5b35293bd528ca1c576ac5b9e301dd5a9cbac",
+      "clip_bpm": 108.0,
+      "clip_start_s": 1.967,
+      "clip_end_s": 6.411,
+      "clip_beats": 8,
+      "clip_duration_s": 12.501,
+      "visually_verified": true,
+      "visual_note": "Follower Inside/Cross-Hand Turn staying in Open hold (0:02.0\u20130:06.4)"
     },
     "M016": {
       "move_id": "M016",
@@ -148,7 +200,12 @@
       "estimated_tempo": 136,
       "difficulty": "medium",
       "bytes": 2332012,
-      "sha256": "66e1cd250708b2b33eada9152d5cc9cfb96a4bb892d8c5ed8683a66bf987473a"
+      "sha256": "66e1cd250708b2b33eada9152d5cc9cfb96a4bb892d8c5ed8683a66bf987473a",
+      "clip_bpm": 136.0,
+      "clip_start_s": 0.41,
+      "clip_end_s": 3.939,
+      "clip_beats": 8,
+      "clip_duration_s": 11.733
     },
     "M017": {
       "move_id": "M017",
@@ -160,7 +217,12 @@
       "estimated_tempo": 108,
       "difficulty": "medium",
       "bytes": 2745177,
-      "sha256": "0eb87344b7ecf5c19a3f581073eb263f770080cad25060dc0c24e5b15a2bd740"
+      "sha256": "0eb87344b7ecf5c19a3f581073eb263f770080cad25060dc0c24e5b15a2bd740",
+      "clip_bpm": 108.0,
+      "clip_start_s": 0.47,
+      "clip_end_s": 4.914,
+      "clip_beats": 8,
+      "clip_duration_s": 13.376
     },
     "M018": {
       "move_id": "M018",
@@ -172,7 +234,12 @@
       "estimated_tempo": 108,
       "difficulty": "medium",
       "bytes": 2204827,
-      "sha256": "801f93d22e9010fcf0c2d51c10941010e56894cb8dd585ee15f9a3c295ecae82"
+      "sha256": "801f93d22e9010fcf0c2d51c10941010e56894cb8dd585ee15f9a3c295ecae82",
+      "clip_bpm": 108.0,
+      "clip_start_s": 0.17,
+      "clip_end_s": 4.614,
+      "clip_beats": 8,
+      "clip_duration_s": 10.41
     },
     "M021": {
       "move_id": "M021",
@@ -184,19 +251,14 @@
       "estimated_tempo": 129,
       "difficulty": "low",
       "bytes": 2776131,
-      "sha256": "987f78b78512ce0392c7c6c583e3b3180bb053240a5456061b4395f6455c737c"
-    },
-    "M022": {
-      "move_id": "M022",
-      "clip_id": "spin_cross",
-      "video_path": "videos/M022-spin_cross.mp4",
-      "source_video": "spin/spin_cross.mp4",
-      "move_label": "spin",
-      "energy_level": "medium",
-      "estimated_tempo": 108,
-      "difficulty": "medium",
-      "bytes": 2546937,
-      "sha256": "b2ae34a868a7700cdef18ec5b7c5b35293bd528ca1c576ac5b9e301dd5a9cbac"
+      "sha256": "987f78b78512ce0392c7c6c583e3b3180bb053240a5456061b4395f6455c737c",
+      "clip_bpm": 130.0,
+      "clip_start_s": 0.25,
+      "clip_end_s": 3.942,
+      "clip_beats": 8,
+      "clip_duration_s": 13.141,
+      "visually_verified": true,
+      "visual_note": "Cross-Body Lead in Open Two-Hand (0:00.25\u20130:03.94)"
     },
     "M023": {
       "move_id": "M023",
@@ -208,7 +270,12 @@
       "estimated_tempo": 108,
       "difficulty": "medium",
       "bytes": 3484484,
-      "sha256": "d060bda6813c609c803d8197f1443bd796cf2f2bca9d44e9f51a8ddc6232f3ad"
+      "sha256": "d060bda6813c609c803d8197f1443bd796cf2f2bca9d44e9f51a8ddc6232f3ad",
+      "clip_bpm": 108.0,
+      "clip_start_s": 0.43,
+      "clip_end_s": 4.874,
+      "clip_beats": 8,
+      "clip_duration_s": 15.146
     },
     "M031": {
       "move_id": "M031",
@@ -220,7 +287,12 @@
       "estimated_tempo": 129,
       "difficulty": "high",
       "bytes": 2198856,
-      "sha256": "b86dd76f6c2234ac20824f21bde77c23ab35d099718a4a0f23836de609457bdf"
+      "sha256": "b86dd76f6c2234ac20824f21bde77c23ab35d099718a4a0f23836de609457bdf",
+      "clip_bpm": 132.0,
+      "clip_start_s": 0.34,
+      "clip_end_s": 3.976,
+      "clip_beats": 8,
+      "clip_duration_s": 12.544
     },
     "M032": {
       "move_id": "M032",
@@ -232,7 +304,12 @@
       "estimated_tempo": 129,
       "difficulty": "medium",
       "bytes": 2368811,
-      "sha256": "afa7139d1750e85e24c66cf4e9f99bd2258aaabc6175009c9d6db8ef3f83da8d"
+      "sha256": "afa7139d1750e85e24c66cf4e9f99bd2258aaabc6175009c9d6db8ef3f83da8d",
+      "clip_bpm": 132.0,
+      "clip_start_s": 0.44,
+      "clip_end_s": 4.076,
+      "clip_beats": 8,
+      "clip_duration_s": 14.378
     },
     "M033": {
       "move_id": "M033",
@@ -244,31 +321,50 @@
       "estimated_tempo": 129,
       "difficulty": "medium",
       "bytes": 1607964,
-      "sha256": "d4d582b913e2766eaea0991e62bc527c51d6940728f13b87005b4bfc7adc42b2"
+      "sha256": "d4d582b913e2766eaea0991e62bc527c51d6940728f13b87005b4bfc7adc42b2",
+      "clip_bpm": 130.0,
+      "clip_start_s": 0.15,
+      "clip_end_s": 3.842,
+      "clip_beats": 8,
+      "clip_duration_s": 8.682
     },
     "M035": {
       "move_id": "M035",
+      "clip_id": "basic_shadow",
+      "video_path": "videos/M035-basic_shadow.mp4",
+      "source_video": "shadow/basic_shadow.mp4",
+      "move_label": "shadow",
+      "energy_level": "medium",
+      "estimated_tempo": 129,
+      "difficulty": "medium",
+      "bytes": 2098498,
+      "sha256": "acd7732b68174dbb176706b5d42775fcaaa48d2ada1e9a5fd1302b0daa421361",
+      "clip_bpm": 132.0,
+      "clip_start_s": 4.895,
+      "clip_end_s": 8.532,
+      "clip_beats": 8,
+      "clip_duration_s": 12.48,
+      "visually_verified": true,
+      "visual_note": "Shadow Entry from Closed Embrace into Shadow (0:04.9\u20130:08.5)"
+    },
+    "M036": {
+      "move_id": "M036",
       "clip_id": "shadow",
-      "video_path": "videos/M035-shadow.mp4",
+      "video_path": "videos/M036-shadow.mp4",
       "source_video": "shadow/shadow.mp4",
       "move_label": "shadow",
       "energy_level": "medium",
       "estimated_tempo": 117,
       "difficulty": "medium",
       "bytes": 2502935,
-      "sha256": "81a63a1615e96cdf451fdf6f1ce10a46b65779895c496dc192f466df21bae41b"
-    },
-    "M036": {
-      "move_id": "M036",
-      "clip_id": "shadow_basic",
-      "video_path": "videos/M036-shadow_basic.mp4",
-      "source_video": "shadow/shadow_basic.mp4",
-      "move_label": "shadow",
-      "energy_level": "medium",
-      "estimated_tempo": 117,
-      "difficulty": "medium",
-      "bytes": 2339601,
-      "sha256": "08d3bd086647f8c1fb4f86a5f43765c9c5bcd394a7579fd4bdb658d4a975474f"
+      "sha256": "81a63a1615e96cdf451fdf6f1ce10a46b65779895c496dc192f466df21bae41b",
+      "clip_bpm": 117.0,
+      "clip_start_s": 4.615,
+      "clip_end_s": 8.718,
+      "clip_beats": 8,
+      "clip_duration_s": 12.352,
+      "visually_verified": true,
+      "visual_note": "Shadow Basic in Shadow position (0:04.6\u20130:08.7, skipping entry)"
     },
     "M037": {
       "move_id": "M037",
@@ -280,19 +376,31 @@
       "estimated_tempo": 129,
       "difficulty": "medium",
       "bytes": 1799843,
-      "sha256": "10dbed158dd9199f43e81aef49ded5141fd64257ce4dbf754684afe0e92e610a"
+      "sha256": "10dbed158dd9199f43e81aef49ded5141fd64257ce4dbf754684afe0e92e610a",
+      "clip_bpm": 127.0,
+      "clip_start_s": 0.16,
+      "clip_end_s": 3.94,
+      "clip_beats": 8,
+      "clip_duration_s": 10.048
     },
     "M038": {
       "move_id": "M038",
-      "clip_id": "energetic_shadow",
-      "video_path": "videos/M038-energetic_shadow.mp4",
-      "source_video": "shadow/energetic_shadow.mp4",
+      "clip_id": "shadow_basic",
+      "video_path": "videos/M038-shadow_basic.mp4",
+      "source_video": "shadow/shadow_basic.mp4",
       "move_label": "shadow",
       "energy_level": "medium",
-      "estimated_tempo": 129,
+      "estimated_tempo": 117,
       "difficulty": "medium",
-      "bytes": 1534598,
-      "sha256": "bc59f0ffec4da00086b680a05a54f9c2d3482babec851b56c8ccb764b7232bff"
+      "bytes": 2339601,
+      "sha256": "08d3bd086647f8c1fb4f86a5f43765c9c5bcd394a7579fd4bdb658d4a975474f",
+      "clip_bpm": 115.0,
+      "clip_start_s": 0.39,
+      "clip_end_s": 4.564,
+      "clip_beats": 8,
+      "clip_duration_s": 10.944,
+      "visually_verified": true,
+      "visual_note": "Shadow Exit from Shadow into Open Two-Hand (0:00.39\u20130:04.56)"
     },
     "M042": {
       "move_id": "M042",
@@ -304,7 +412,12 @@
       "estimated_tempo": 136,
       "difficulty": "medium",
       "bytes": 1967430,
-      "sha256": "ff6c6052d196b747b68fc27b6bfd128a88dec8d111c96bef10d38100f3e0046a"
+      "sha256": "ff6c6052d196b747b68fc27b6bfd128a88dec8d111c96bef10d38100f3e0046a",
+      "clip_bpm": 132.0,
+      "clip_start_s": 0.07,
+      "clip_end_s": 3.706,
+      "clip_beats": 8,
+      "clip_duration_s": 11.712
     },
     "M043": {
       "move_id": "M043",
@@ -316,7 +429,12 @@
       "estimated_tempo": 117,
       "difficulty": "medium",
       "bytes": 2546804,
-      "sha256": "51f9e71be4c2d5cd268ff9822cff5d8fc71e66a6f28df80370249a5f7eacae66"
+      "sha256": "51f9e71be4c2d5cd268ff9822cff5d8fc71e66a6f28df80370249a5f7eacae66",
+      "clip_bpm": 117.0,
+      "clip_start_s": 0.06,
+      "clip_end_s": 4.163,
+      "clip_beats": 8,
+      "clip_duration_s": 14.442
     },
     "M044": {
       "move_id": "M044",
@@ -328,7 +446,12 @@
       "estimated_tempo": 136,
       "difficulty": "high",
       "bytes": 1940274,
-      "sha256": "8eddb27568aed92a7b9d7d9664e7d8b63e2b539334311c433aa6caa92561cf0b"
+      "sha256": "8eddb27568aed92a7b9d7d9664e7d8b63e2b539334311c433aa6caa92561cf0b",
+      "clip_bpm": 135.5,
+      "clip_start_s": 0.43,
+      "clip_end_s": 3.972,
+      "clip_beats": 8,
+      "clip_duration_s": 9.706
     },
     "M045": {
       "move_id": "M045",
@@ -340,7 +463,12 @@
       "estimated_tempo": 117,
       "difficulty": "high",
       "bytes": 4348496,
-      "sha256": "4b6e310b99085294470f18a8496367b1be74c91f7ca328590a3e292552ba8cf4"
+      "sha256": "4b6e310b99085294470f18a8496367b1be74c91f7ca328590a3e292552ba8cf4",
+      "clip_bpm": 115.0,
+      "clip_start_s": 0.47,
+      "clip_end_s": 4.644,
+      "clip_beats": 8,
+      "clip_duration_s": 18.986
     },
     "M046": {
       "move_id": "M046",
@@ -352,7 +480,12 @@
       "estimated_tempo": 108,
       "difficulty": "medium",
       "bytes": 2108383,
-      "sha256": "f5b08a72b251c8ca105d3e4a4546a793288d8521683091eaf132459e8e8603f2"
+      "sha256": "f5b08a72b251c8ca105d3e4a4546a793288d8521683091eaf132459e8e8603f2",
+      "clip_bpm": 108.0,
+      "clip_start_s": 0.28,
+      "clip_end_s": 4.724,
+      "clip_beats": 8,
+      "clip_duration_s": 10.666
     },
     "M048": {
       "move_id": "M048",
@@ -364,7 +497,12 @@
       "estimated_tempo": 112,
       "difficulty": "high",
       "bytes": 1850546,
-      "sha256": "f63f1af348302accb7e430aa211f34f0a9cba5753b7eb1f65c72480d32517066"
+      "sha256": "f63f1af348302accb7e430aa211f34f0a9cba5753b7eb1f65c72480d32517066",
+      "clip_bpm": 115.5,
+      "clip_start_s": 0.07,
+      "clip_end_s": 4.226,
+      "clip_beats": 8,
+      "clip_duration_s": 9.877
     },
     "M050": {
       "move_id": "M050",
@@ -376,7 +514,50 @@
       "estimated_tempo": 117,
       "difficulty": "medium",
       "bytes": 2499074,
-      "sha256": "f42116d73473b1800063e1637b8f2e1fd8c922b510fed7f81bdbfc8112b63f05"
+      "sha256": "f42116d73473b1800063e1637b8f2e1fd8c922b510fed7f81bdbfc8112b63f05",
+      "clip_bpm": 117.5,
+      "clip_start_s": 0.1,
+      "clip_end_s": 4.185,
+      "clip_beats": 8,
+      "clip_duration_s": 12.608
+    },
+    "M051": {
+      "move_id": "M051",
+      "clip_id": "ladyturn_left",
+      "video_path": "videos/M051-ladyturn_left.mp4",
+      "source_video": "ladyturn/ladyturn_left.mp4",
+      "move_label": "ladyturn",
+      "energy_level": "low",
+      "estimated_tempo": 108,
+      "difficulty": "low",
+      "bytes": 2986341,
+      "sha256": "6a48727ce30b3f98c10d63f2ecc403efa9b03e4b33fc37ee3b22308e262ea14c",
+      "clip_bpm": 108.0,
+      "clip_start_s": 10.686,
+      "clip_end_s": 15.13,
+      "clip_beats": 8,
+      "clip_duration_s": 15.146,
+      "visually_verified": true,
+      "visual_note": "Close the Frame from Open Two-Hand into Closed Embrace (0:10.7\u20130:15.1)"
+    },
+    "M052": {
+      "move_id": "M052",
+      "clip_id": "basic",
+      "video_path": "videos/M052-basic.mp4",
+      "source_video": "basic/basic.mp4",
+      "move_label": "basic",
+      "energy_level": "medium",
+      "estimated_tempo": 129,
+      "difficulty": "low",
+      "bytes": 1988696,
+      "sha256": "4d3c7f102fe5c7020821a87be739dde3f030aba2e1299152ad5874db6d2cae22",
+      "clip_bpm": 130.0,
+      "clip_start_s": 0.05,
+      "clip_end_s": 3.742,
+      "clip_beats": 8,
+      "clip_duration_s": 11.904,
+      "visually_verified": true,
+      "visual_note": "Open Break from Closed Embrace into Open Two-Hand (0:00.05\u20130:03.74)"
     },
     "M055": {
       "move_id": "M055",
@@ -388,7 +569,12 @@
       "estimated_tempo": 129,
       "difficulty": "medium",
       "bytes": 1792984,
-      "sha256": "62e9577fc85455aff3b3b6184931d2ca895c256e2c2e3c3df484e99e4aa9e56e"
+      "sha256": "62e9577fc85455aff3b3b6184931d2ca895c256e2c2e3c3df484e99e4aa9e56e",
+      "clip_bpm": 132.0,
+      "clip_start_s": 0.05,
+      "clip_end_s": 3.686,
+      "clip_beats": 8,
+      "clip_duration_s": 10.773
     },
     "M060": {
       "move_id": "M060",
@@ -400,7 +586,12 @@
       "estimated_tempo": 129,
       "difficulty": "high",
       "bytes": 2389697,
-      "sha256": "182d318858ded5d53f100c2c8c5416ce5c0858298e15f58650da1e6669a01676"
+      "sha256": "182d318858ded5d53f100c2c8c5416ce5c0858298e15f58650da1e6669a01676",
+      "clip_bpm": 132.0,
+      "clip_start_s": 0.44,
+      "clip_end_s": 4.076,
+      "clip_beats": 8,
+      "clip_duration_s": 12.97
     },
     "M062": {
       "move_id": "M062",
@@ -412,7 +603,12 @@
       "estimated_tempo": 129,
       "difficulty": "high",
       "bytes": 1929448,
-      "sha256": "f6d6880042863af89cf200a92ede663ed7059124fa11e5e77f49dd0e40e729a3"
+      "sha256": "f6d6880042863af89cf200a92ede663ed7059124fa11e5e77f49dd0e40e729a3",
+      "clip_bpm": 132.0,
+      "clip_start_s": 0.38,
+      "clip_end_s": 4.016,
+      "clip_beats": 8,
+      "clip_duration_s": 13.418
     },
     "M063": {
       "move_id": "M063",
@@ -424,7 +620,12 @@
       "estimated_tempo": 117,
       "difficulty": "high",
       "bytes": 2086190,
-      "sha256": "d9501b5d67d0b827bebccc077e9c5783299f42c1a86bebf9b3e581663913801d"
+      "sha256": "d9501b5d67d0b827bebccc077e9c5783299f42c1a86bebf9b3e581663913801d",
+      "clip_bpm": 117.0,
+      "clip_start_s": 0.44,
+      "clip_end_s": 4.543,
+      "clip_beats": 8,
+      "clip_duration_s": 13.205
     },
     "M064": {
       "move_id": "M064",
@@ -436,7 +637,12 @@
       "estimated_tempo": 117,
       "difficulty": "high",
       "bytes": 2851059,
-      "sha256": "3db45766779f15dc8a1b6ef904a27b1fa588c6eafb5c9a4485db4916050e9d19"
+      "sha256": "3db45766779f15dc8a1b6ef904a27b1fa588c6eafb5c9a4485db4916050e9d19",
+      "clip_bpm": 117.0,
+      "clip_start_s": 0.11,
+      "clip_end_s": 4.213,
+      "clip_beats": 8,
+      "clip_duration_s": 14.101
     },
     "M065": {
       "move_id": "M065",
@@ -448,7 +654,12 @@
       "estimated_tempo": 117,
       "difficulty": "medium",
       "bytes": 3240359,
-      "sha256": "1539203dada54d0712ccb79dd42b50652a800b0c2509a71b50c6de398063a370"
+      "sha256": "1539203dada54d0712ccb79dd42b50652a800b0c2509a71b50c6de398063a370",
+      "clip_bpm": 117.0,
+      "clip_start_s": 0.34,
+      "clip_end_s": 4.443,
+      "clip_beats": 8,
+      "clip_duration_s": 16.917
     },
     "M066": {
       "move_id": "M066",
@@ -460,7 +671,13 @@
       "estimated_tempo": 129,
       "difficulty": "high",
       "bytes": 1868769,
-      "sha256": "8384b7a01427560e3b91fb00b17cfa74edd1ac12a7ad3afc82ab4ed07b51b0fc"
+      "sha256": "8384b7a01427560e3b91fb00b17cfa74edd1ac12a7ad3afc82ab4ed07b51b0fc",
+      "clip_bpm": 132.0,
+      "clip_start_s": 0.16,
+      "clip_end_s": 3.796,
+      "clip_beats": 8,
+      "clip_duration_s": 11.477
     }
-  }
+  },
+  "alignment_note": "All 13 mapped active moves (M001, M002, M003, M004, M013, M014, M015, M021, M035, M036, M038, M051, M052) were visually verified and aligned to an exact 8-beat [clip_start_s, clip_end_s] window measured from each clip's audio track so ChoreographyStage matches movement speed and seeking to the active song beat grid. M011 (Leader Right Turn) and M022 (Cross-Body Inside Turn) have no matching source footage and remain unmapped."
 }

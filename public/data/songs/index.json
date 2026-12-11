@@ -3,20 +3,8 @@
     {
       "id": "eleven-bachata",
       "title": "ElevenBachata",
-      "artist": "Rick (original track)",
+      "artist": "Rick",
       "path": "data/songs/eleven-bachata.json"
-    },
-    {
-      "id": "elijah-k-bachata",
-      "title": "Bachata",
-      "artist": "Elijah_K",
-      "path": "data/songs/elijah-k-bachata.json"
-    },
-    {
-      "id": "bubalu",
-      "title": "Bubalu",
-      "artist": "J-Style & DJ Tronky (unverified)",
-      "path": "data/songs/bubalu.json"
     }
   ]
 }

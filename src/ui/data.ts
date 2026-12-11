@@ -195,6 +195,11 @@ const MoveClipEntryShape = z.looseObject({
   energy_level: z.string().regex(/\S/),
   estimated_tempo: z.number(),
   difficulty: z.string().regex(/\S/),
+  clip_bpm: z.number().positive().optional(),
+  clip_start_s: z.number().nonnegative().optional(),
+  clip_end_s: z.number().positive().optional(),
+  clip_beats: z.number().int().positive().optional(),
+  clip_duration_s: z.number().positive().optional(),
 });
 
 const MoveClipsManifestShape = z.looseObject({
@@ -211,6 +216,11 @@ export interface MoveClipInfo {
   energy_level: string;
   estimated_tempo: number;
   difficulty: string;
+  clip_bpm?: number;
+  clip_start_s?: number;
+  clip_end_s?: number;
+  clip_beats?: number;
+  clip_duration_s?: number;
 }
 
 export interface MoveClipPreview {
@@ -236,5 +246,42 @@ export async function loadMoveClips(fetcher: FetchJson, url: string): Promise<Mo
     return parseMoveClips(await fetcher(url));
   } catch {
     return new Map();
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Explicitly rejected transitions (exported from vault review records)
+// ---------------------------------------------------------------------------
+
+const RejectedTransitionShape = z.looseObject({
+  id: z.string().regex(/\S/),
+  from: z.string().regex(/\S/),
+  to: z.string().regex(/\S/),
+  from_title: z.string().regex(/\S/),
+  to_title: z.string().regex(/\S/),
+  shared_state: z.string().nullable(),
+  reviewer: z.string().regex(/\S/),
+  reviewed_at: z.string().regex(/\S/),
+  reason: z.string().regex(/\S/),
+});
+
+const RejectedManifestShape = z.looseObject({
+  format: z.literal('bachatlas-rejected-transitions'),
+  rejected: z.array(RejectedTransitionShape),
+});
+
+export type RejectedTransition = z.infer<typeof RejectedTransitionShape>;
+
+export function parseRejectedTransitions(value: unknown): RejectedTransition[] {
+  const parsed = RejectedManifestShape.safeParse(value);
+  return parsed.success ? parsed.data.rejected : [];
+}
+
+/** Load explicitly rejected vault transitions. Never blocks startup if absent. */
+export async function loadRejectedTransitions(fetcher: FetchJson, url: string): Promise<RejectedTransition[]> {
+  try {
+    return parseRejectedTransitions(await fetcher(url));
+  } catch {
+    return [];
   }
 }

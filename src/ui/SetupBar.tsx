@@ -1,7 +1,6 @@
 // Setup bar (plan §3, §11; R1.5): level, start position and length, offering
-// only the combinations `supportedChoices` proved feasible for the chosen song.
-// Every option a select shows, together with the other current values, is one
-// of those combinations, so no selectable combination can silently fail.
+// only combinations `supportedChoices` proved feasible for the chosen song.
+// Keeps the raw numeric seed tucked inside a small disclosure unless invalid.
 import { LEVELS } from '../catalog/schema';
 import type { SupportedChoice } from '../planner/plan';
 import { type Level, lengthsFor, levelsOf, reconcile, type Selection, statesFor } from './choices';
@@ -33,7 +32,6 @@ export function SetupBar(props: SetupBarProps) {
   const levels = levelsOf(choices);
   const states = statesFor(choices, selection.max_level);
   const lengths = lengthsFor(choices, selection.max_level, selection.start_state);
-  // Changing one field keeps the others where a proven combination allows it.
   const change = (wanted: Partial<Selection>) => {
     const next = reconcile(choices, { ...selection, ...wanted });
     if (next) onSelection(next);
@@ -48,7 +46,7 @@ export function SetupBar(props: SetupBarProps) {
       }}
     >
       <div class="field">
-        <label for="setup-level">Highest level</label>
+        <label for="setup-level">Level</label>
         <select id="setup-level" value={String(selection.max_level)} onChange={(e) => change({ max_level: Number(e.currentTarget.value) as Level })}>
           {levels.map((l) => (
             <option key={l} value={String(l)}>
@@ -58,7 +56,7 @@ export function SetupBar(props: SetupBarProps) {
         </select>
       </div>
       <div class="field">
-        <label for="setup-start">Start position</label>
+        <label for="setup-start">Start hold</label>
         <select id="setup-start" value={selection.start_state} onChange={(e) => change({ start_state: e.currentTarget.value })}>
           {states.map((s) => (
             <option key={s} value={s}>
@@ -72,37 +70,40 @@ export function SetupBar(props: SetupBarProps) {
         <select id="setup-length" value={String(selection.blocks)} onChange={(e) => change({ blocks: Number(e.currentTarget.value) })}>
           {lengths.map((n) => (
             <option key={n} value={String(n)}>
-              {n} blocks ({n * 8} counts, {Math.round(lengthSeconds(n))} s)
+              {n} bars ({Math.round(lengthSeconds(n))} s)
             </option>
           ))}
         </select>
       </div>
-      <div class="field seed">
-        <label for="setup-seed">Seed</label>
-        <input
-          id="setup-seed"
-          type="text"
-          inputMode="numeric"
-          autoComplete="off"
-          value={seedText}
-          aria-invalid={seedError !== null}
-          aria-describedby={seedError ? 'setup-seed-error' : undefined}
-          onInput={(e) => onSeedText(e.currentTarget.value)}
-        />
-        {seedError && (
-          <p id="setup-seed-error" class="field-error">
-            {seedError}
-          </p>
-        )}
-      </div>
       <div class="actions">
         <button type="submit" class="primary" disabled={busy || seedError !== null}>
-          Generate
+          Build routine
         </button>
         <button type="button" disabled={busy} onClick={onNewSeed}>
-          New seed
+          Shuffle
         </button>
       </div>
+      <details class="seed-drawer" open={seedError !== null}>
+        <summary>Seed</summary>
+        <div class="field seed">
+          <label for="setup-seed">Seed</label>
+          <input
+            id="setup-seed"
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            value={seedText}
+            aria-invalid={seedError !== null}
+            aria-describedby={seedError ? 'setup-seed-error' : undefined}
+            onInput={(e) => onSeedText(e.currentTarget.value)}
+          />
+          {seedError && (
+            <p id="setup-seed-error" class="field-error">
+              {seedError}
+            </p>
+          )}
+        </div>
+      </details>
     </form>
   );
 }

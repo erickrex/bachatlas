@@ -382,9 +382,10 @@ describe('feasibility sweep', () => {
 
   it('fails on an empty graph: nothing is published', async () => {
     const catalog = compile([]);
-    const result = await feasibilitySweep(JSON.parse(renderJson(graphFile(catalog, graphBuild(catalog)))), songs(true));
+    const list = songs(true);
+    const result = await feasibilitySweep(JSON.parse(renderJson(graphFile(catalog, graphBuild(catalog)))), list);
     expect(result.ok).toBe(false);
-    expect(result.details).toEqual(expect.arrayContaining(['elijah-k-bachata: the published choice set is empty']));
+    expect(result.details).toEqual(expect.arrayContaining([`${list[0]!.song.id}: the published choice set is empty`]));
     expect(result.details).toEqual(expect.arrayContaining(['the graph publishes no level, start state and length combination for any song']));
   });
 
@@ -413,16 +414,15 @@ describe('feasibility sweep', () => {
     const dir = tempRoot();
     for (const rel of ['public/data/songs', 'public/audio', 'docs/media-rights.md']) copy(root, dir, rel);
     const index = SongIndex.parse(readJson('public/data/songs/index.json'));
-    // Make the second song release-ready and corrupt the first song map.
-    const second = join(dir, 'public', index.songs[1]!.path);
-    const ready = JSON.parse(readFileSync(second, 'utf-8')) as {
-      rights: { status: string };
-      labelling: { status: string; method: string; labeller: string; labelled_at: string; notes: null };
+    // Add a corrupted second song entry while the first remains valid and release-ready.
+    const nextIndex = {
+      songs: [
+        ...index.songs,
+        { id: 'corrupt-song', title: 'Corrupt', artist: 'Test', path: 'data/songs/corrupt-song.json' },
+      ],
     };
-    ready.rights.status = 'documented';
-    ready.labelling = { status: 'approved', method: 'by_ear', labeller: 'Jane Roe (unit test data)', labelled_at: '2026-12-01', notes: null };
-    writeFileSync(second, JSON.stringify(ready));
-    writeFileSync(join(dir, 'public', index.songs[0]!.path), '{}');
+    writeFileSync(join(dir, 'public/data/songs/index.json'), JSON.stringify(nextIndex));
+    writeFileSync(join(dir, 'public/data/songs/corrupt-song.json'), '{}');
     write(join(dir, OUTPUTS.graph), readFileSync(join(root, FIXTURE_GRAPH_FILE), 'utf-8'));
     const result = await checkFeasibility({ root: dir, today: TODAY });
     expect(result.ok).toBe(false);

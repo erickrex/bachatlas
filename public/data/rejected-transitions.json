@@ -1,0 +1,28 @@
+{
+  "format": "bachatlas-rejected-transitions",
+  "format_version": 1,
+  "rejected": [
+    {
+      "id": "transition-M021-M021",
+      "from": "M021",
+      "to": "M021",
+      "from_title": "Cross-Body Lead",
+      "to_title": "Cross-Body Lead",
+      "shared_state": "S_OPEN_TWO",
+      "reviewer": "Rick",
+      "reviewed_at": "2026-12-10",
+      "reason": "Reviewed as bachata expert; awkward transition excluded despite matching boundary states."
+    },
+    {
+      "id": "transition-M022-M011",
+      "from": "M022",
+      "to": "M011",
+      "from_title": "Cross-Body Inside Turn",
+      "to_title": "Leader Right Turn",
+      "shared_state": "S_OPEN_TWO",
+      "reviewer": "Rick",
+      "reviewed_at": "2026-12-10",
+      "reason": "Reviewed as bachata expert; awkward transition excluded despite matching boundary states."
+    }
+  ]
+}

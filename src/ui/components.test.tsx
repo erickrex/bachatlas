@@ -97,7 +97,7 @@ describe('SetupBar', () => {
     expect(optionValues('setup-start')).toEqual(['S_A', 'S_B']);
     expect($$('#setup-start option').map((o) => o.textContent)).toEqual(['Title of S_A', 'Title of S_B']);
     expect(optionValues('setup-length')).toEqual(['4', '8']);
-    expect($('#setup-length option').textContent).toBe('4 blocks (32 counts, 16 s)');
+    expect($('#setup-length option').textContent).toBe('4 bars (16 s)');
   });
 
   it('keeps every selection a proven combination as fields change', async () => {
@@ -129,12 +129,12 @@ describe('SetupBar', () => {
     expect($('#setup-seed-error').textContent).toBe('Enter a whole number.');
   });
 
-  it('generates on submit and asks for a new seed', async () => {
+  it('generates on submit and shuffles on Shuffle', async () => {
     const onGenerate = vi.fn();
     const onNewSeed = vi.fn();
     await bar({ max_level: 0, start_state: 'S_A', blocks: 4 }, { onGenerate, onNewSeed });
     await act(() => $('button[type=submit]').click());
-    await act(() => $$<HTMLButtonElement>('button').find((b) => b.textContent === 'New seed')!.click());
+    await act(() => $$<HTMLButtonElement>('button').find((b) => b.textContent === 'Shuffle')!.click());
     expect(onGenerate).toHaveBeenCalledTimes(1);
     expect(onNewSeed).toHaveBeenCalledTimes(1);
   });
@@ -314,7 +314,7 @@ describe('RoutineView', () => {
       expect($('.readout').getAttribute('data-count')).toBe('1');
     }
     expect($('.detail h2').textContent).toBe('Step 3 of 3: Move M903');
-    expect($('.detail').textContent).toContain('16 (blocks 3 and 4)');
+    expect($('.detail').textContent).toContain('16 counts (bars 3–4)');
   });
 
   it('clamps the seek control to the routine window and follows the beat grid', async () => {

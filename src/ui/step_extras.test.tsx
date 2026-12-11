@@ -146,10 +146,25 @@ async function mount(routine: Routine, onShown?: (r: Routine) => void) {
   await act(() => render(<Harness initial={routine} onShown={onShown} />, root));
 }
 
-async function select(index: number) {
+async function openTab(label: string) {
+  const btn = $$<HTMLButtonElement>('button[role="tab"]').find((b) => b.textContent?.includes(label));
+  if (!btn) throw new Error(`No tab matching ${label}`);
+  await act(() => btn.click());
+}
+
+async function select(index: number, tab: 'practice' | 'inspect' = 'inspect') {
   await act(() => $(`.step[data-step="${index}"]`).click());
   await waitFor(() => $('.detail').getAttribute('data-step') === String(index), `step ${index}`);
-  await waitFor(() => root.querySelector('.move-panel') !== null && root.querySelector('.replace[data-state="loading"]') === null, 'step data');
+  if (tab === 'inspect') {
+    await openTab('Positions & Queries');
+    await waitFor(() => root.querySelector('.move-panel') !== null, 'move panel');
+  } else {
+    await openTab('Practice & Swap');
+    await waitFor(
+      () => root.querySelector('.cue-card') !== null && root.querySelector('.replace[data-state="loading"]') === null,
+      'practice cues and swap',
+    );
+  }
 }
 
 const loggedOf = (id: string) => log.filter((s) => s.id === id);
@@ -301,11 +316,11 @@ describe('replacement', () => {
     if (routine === null) throw new Error('No seed gave a replaceable middle step');
     const shown: Routine[] = [];
     await mount(routine, (r) => shown.push(r));
-    await select(index);
+    await select(index, 'practice');
     const toggle = $<HTMLButtonElement>('.replace-toggle');
     expect(toggle.disabled).toBe(false);
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
-    expect(toggle.textContent).toMatch(/^Replace this move \(\d+ alternatives?\)$/);
+    expect(toggle.textContent).toMatch(/^Show \d+ compatible moves?$/);
     await act(() => toggle.click());
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
     const items = $$('.alternative');
@@ -315,9 +330,8 @@ describe('replacement', () => {
       const id = item.getAttribute('data-move')!;
       expect(id).not.toBe(cur!.move_id);
       expect(text('h4', item)).toBe(moveTitle(id));
-      expect(text('.alt-meta', item)).toMatch(new RegExp(`^${cur!.counts} counts, (beginner|intermediate), `));
-      expect(text('.alt-cue-in', item)).toBe(`Synthetic cue from ${prev!.move_id} to ${id} (fixture, not reviewed).`);
-      expect(text('.alt-cue-out', item)).toBe(`Synthetic cue from ${id} to ${next!.move_id} (fixture, not reviewed).`);
+      expect(text('.alt-cue-in', item)).toContain(`Synthetic cue from ${prev!.move_id} to ${id} (fixture, not reviewed).`);
+      expect(text('.alt-cue-out', item)).toContain(`Synthetic cue from ${id} to ${next!.move_id} (fixture, not reviewed).`);
     }
     const replaceTrace = $('.replace-list details.trace');
     expect(text('.trace-id', replaceTrace)).toBe('replacement');
@@ -338,36 +352,33 @@ describe('replacement', () => {
     expect(replaced.steps.map((s) => [s.start_block, s.block_count])).toEqual(routine.steps.map((s) => [s.start_block, s.block_count]));
     await waitFor(() => $(`.step[data-step="${index}"]`).getAttribute('data-move') === chosen, 'the timeline');
     expect($('.detail').getAttribute('data-move')).toBe(chosen);
-    const status = $('.replace-status');
-    expect(status.getAttribute('aria-live')).toBe('polite');
-    expect(status.textContent).toBe(
-      `Step ${index + 1} now uses ${moveTitle(chosen)} instead of ${moveTitle(cur!.move_id)}. The changed routine passed the independent validator.`,
+    const statusBar = $('.replace-status-bar');
+    expect(statusBar.getAttribute('aria-live')).toBe('polite');
+    expect($('.replace-status').textContent).toBe(
+      `Step ${index + 1} swapped from ${moveTitle(cur!.move_id)} to ${moveTitle(chosen)} — both neighboring connections verified.`,
     );
-    expect(text('.routine-meta.edited')).toContain(`step ${index + 1} now uses ${moveTitle(chosen)} (was ${moveTitle(cur!.move_id)})`);
-    // The detail area reads the new move and connection from the graph.
+    expect(text('.routine-meta.edited')).toContain(`step ${index + 1} → ${moveTitle(chosen)}`);
+    // Inspect tab reads the new move and connection from the graph.
+    await openTab('Positions & Queries');
     await waitFor(() => root.querySelector(`.move-panel[data-move="${chosen}"]`) !== null, 'the new move panel');
     expect(text('.connection-view[data-direction="in"] .pair-id')).toBe(`transition-${prev!.move_id}-${chosen}`);
     // Only the polite replacement status is a live region in the detail area.
     expect($$('.detail [aria-live]')).toHaveLength(0);
   });
 
-  it('disables the control with the reason and suggestions when no move fits, and keeps the routine', async () => {
+  it('disables the control with the reason when no move fits, and keeps the routine', async () => {
     // One block from the closed hold, back to it: only M903 fits.
     const routine = await plan('S_SYNTH_CLOSED', 1);
     expect(routine.steps.map((s) => s.move_id)).toEqual(['M903']);
     const shown: Routine[] = [];
     await mount(routine, (r) => shown.push(r));
-    await select(0);
+    await select(0, 'practice');
     await waitFor(() => root.querySelector('.replace[data-state="none"]') !== null, 'the replacement check');
     const toggle = $<HTMLButtonElement>('.replace-toggle');
     expect(toggle.disabled).toBe(true);
     const reason = document.getElementById(toggle.getAttribute('aria-describedby')!)!;
     expect(reason.getAttribute('data-code')).toBe('no-replacement');
-    expect(reason.textContent).toContain('No replacement is available.');
     expect(reason.textContent).toContain('starts in the start state S_SYNTH_CLOSED and ends in the resting state S_SYNTH_CLOSED');
-    expect(reason.textContent).toContain('The routine stays as it is.');
-    expect(reason.textContent).toContain('Generate the routine again with another seed');
-    expect(text('.replace details.trace .trace-id')).toBe('only-step');
     expect(root.querySelector('.alternative')).toBeNull();
     expect(shown).toEqual([]);
     expect($('.detail').getAttribute('data-move')).toBe('M903');

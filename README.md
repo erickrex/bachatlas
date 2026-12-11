@@ -18,11 +18,11 @@ Compatibility means agreement with the reviewed catalog. It is not a guarantee t
 
 ### Current state
 
-- **The release catalog is empty.** All 66 moves, 9 states and 347 candidate pairs in `vault/` are `pending`. They enter the graph only after Erick, the instructor, reviews them one record at a time ([Review workflow](#review-workflow)). Until then `data/bachatlas.rl` and `public/data/graph.json` hold 0 nodes, and the app shows an empty state that says so.
-- **To try the workflow before review**, `npm run dev:fixture` loads a small synthetic catalog. Its records are invented test data with a placeholder reviewer, labelled as such on every screen, and they never enter the release graph.
-- **Both song maps are automated drafts.** Their beats, blocks and sections came from a beat tracker and nobody has checked them by ear yet (`labelling.status: pending`).
-- **Audio rights:** "Bachata" by Elijah_K is CC BY 4.0. For "Bubalu" the project owner states prior authorization, but the grantor, date, form and scope are not recorded yet. See [Provenance and licences](#provenance-and-licences).
-- No teacher or dancer trials are recorded yet (`docs/validation.md`), so this README makes no claims about practice results.
+- **Reviewed starter graph is live:** 3 partner states (`S_OPEN_TWO`, `S_CLOSED`, `S_SHADOW`), 15 moves (`M001`–`M052`), 58 zero-extra-count `CAN_FOLLOW` pairs, and 2 explicitly rejected same-state transitions (`transition-M021-M021`, `transition-M022-M011`) have been reviewed in `vault/` by Rick (`2026-12-10`) and compiled into `data/bachatlas.rl` and `public/data/graph.json` (`18 nodes, 88 relationships`, verified 599/599 by `npm run verify:store`).
+- **Release-ready original song:** `ElevenBachata` (`132.0 BPM`, original track by Rick) has its beat grid, count 1 (`0.000 s`), and Intro / Derecho / Majao sections verified by ear (`labelling.status: approved`, `rights.status: documented`). Unverified draft songs remain archived in `media/drafts/`.
+- **Beat-synced reference stage:** 13 of the 15 approved moves have visually verified, 8-beat-aligned reference clips (`public/data/move-clips.json`) whose playback rate and seek position follow the active song's beat grid. `M011` and `M022` remain honestly unmapped with clean fallback cards.
+- **Interactive graph & replacement:** Selecting any middle step reveals alternatives compatible with both neighbors, replaces the move in place (updating both video and audio timeline), highlights the rerouted path in the Relate graph tab, and distinguishes explicitly rejected transitions (with recorded reasons) from unreviewed pairs.
+- **Remaining release gate:** `npm run release:check` passes 10 of 11 gates; recording one real dancer/teacher trial in `docs/validation.md` is the final remaining gate. No claims about practice outcomes are made until recorded.
 
 ## How it uses Relate
 
@@ -80,7 +80,7 @@ Run the app on the committed release data:
 npm run dev
 ```
 
-Until review it shows "No reviewed routine is available yet: the catalog has 0 approved moves." with the catalog counts. That is the expected result, not an error.
+Open <http://localhost:5173/>. The app loads the reviewed Relate graph (`15` moves, `3` states, `58` reviewed transitions) and `ElevenBachata` (`132 BPM`, verified by ear), generating an 8-bar Intermediate routine on startup. Select any step to watch the beat-synced reference clip, swap it for a graph-verified alternative, or open the **Relate Graph** tab to inspect the rerouted path and explicitly rejected transitions.
 
 Checks:
 
@@ -291,8 +291,8 @@ bachata_knowledge_base.candidates.json   Synthetic candidate catalog, review inp
 > See [how I built the catalog and used AI](docs/provenance.md), [media rights](docs/media-rights.md), and [practice and test results](docs/validation.md).
 
 - **Audio:** one record per excerpt in [docs/media-rights.md](docs/media-rights.md). Full source recordings are not committed.
-  - "Bachata" by Elijah_K (<https://freemusicarchive.org/music/elijah-k/single/bachata/>), licensed under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Excerpt 0:01.489 to 1:07.500, cut at MP3 frame boundaries without re-encoding; tags removed.
-  - "Bubalu", reused from the owner's earlier repository. The owner states prior authorization; the author, licence, grantor and scope are not recorded yet, so it is not release-ready.
+  - "ElevenBachata", original track by Rick (`132.0 BPM`), excerpt `0:00.000` to `1:17.208` cut at MP3 frame boundaries without re-encoding (`labelling.status: approved`, `rights.status: documented`).
+  - Unverified draft excerpts ("Bachata" by Elijah_K, CC BY 4.0, and "Bubalu", reused from `bachata_buddy`) remain archived in `media/drafts/` and excluded from the release index.
 - **Dependencies:** `@relate/relate` and `@relate/relate-wasm` 1.4.0 (Apache-2.0), Preact, zod, Vite, Vitest, Playwright and others pinned in `package.json` and `package-lock.json`.
 - **Licence:** not yet chosen (owner decision). Until a `LICENSE` file is added, no licence is granted for this repository's code.
 - **Eligibility:** the formal rules say pre-existing projects are not accepted and permit disclosed reuse. The reuse is disclosed in `docs/provenance.md`; the organizer question in the plan is still open. Submission deadline: Friday 11 December 2026, 18:00 PST.

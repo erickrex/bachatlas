@@ -10,9 +10,9 @@ Both excerpts were cut by `scripts/cut_excerpt.ts` on 29 November 2026. The scri
 
 | Song | Rights status | Labelling status | Release-ready |
 |---|---|---|---|
-| [ElevenBachata](#eleven-bachata) | Documented, original track | Automated draft, pending by-ear check | No |
-| [Bubalu](#bubalu) | Owner assertion, details pending | Automated draft, pending by-ear check | No |
-| [Bachata, Elijah_K](#elijah-k-bachata) | Documented, CC BY 4.0 | Automated draft, pending by-ear check | No |
+| [ElevenBachata](#eleven-bachata) | Documented, original track | Approved by ear (Rick, 2026-12-11) | **Yes** |
+| [Bubalu](#bubalu) *(archived draft in `media/drafts/`)* | Owner assertion, details pending | Automated draft, pending by-ear check | No |
+| [Bachata, Elijah_K](#elijah-k-bachata) *(archived draft in `media/drafts/`)* | Documented, CC BY 4.0 | Automated draft, pending by-ear check | No |
 
 <a id="eleven-bachata"></a>
 
@@ -30,7 +30,7 @@ Both excerpts were cut by `scripts/cut_excerpt.ts` on 29 November 2026. The scri
 | Excerpt | Source 0.000 s to 77.208 s (77.208 s). Source audio frames 0 to 3216 inclusive (`end_frame` 3217, exclusive), 1,152 samples per frame. First frame `main_data_begin` 0. |
 | Excerpt file | 1,852,992 bytes. SHA-256 `56c130abb1f3af590c3e7dd87360f116954c367063464c672155967739495c92`. Manifest: `media/excerpts/eleven-bachata.json`. |
 | Edits | Kept source frames 0 to 3216 byte for byte, with no decoding or re-encoding. Dropped the ID3v2 tag and Xing/Info/VBRI header frame. |
-| Status | `documented`. Not release-ready until its song map's labels are approved by ear. |
+| Status | `documented` and labelled `by_ear` (Rick, 2026-12-11). **Release-ready.** |
 
 <a id="bubalu"></a>
 
@@ -84,7 +84,7 @@ Pushing `public/audio/bubalu-excerpt.mp3` to the public repository's `main` bran
 | Excerpt | Source 1.488980 s to 67.500408 s (66.011 s). Source audio frames 57 to 2583 inclusive (`end_frame` 2584, exclusive), 1,152 samples per frame. First frame `main_data_begin` 277. |
 | Excerpt file | 1,056,183 bytes. SHA-256 `53bf3fe3686ae9330da3ffa4300ec5bb15b7eab16024c00f68871b589a407c45`. Manifest: `media/excerpts/elijah-k-bachata.json`. |
 | Edits | Kept source frames 57 to 2583 byte for byte, with no decoding or re-encoding. Dropped the ID3v2 tag and the Xing/Info header frame. |
-| Status | `documented`. Not release-ready until its song map's labels are approved by ear. |
+| Status | `documented`. Archived draft in `media/drafts/`; not in the release song index until labelled by ear. |
 
 ## Beat grids
 

@@ -16,3 +16,5 @@ export const GRAPH_URL = `${BASE_URL}${FIXTURE_MODE ? FIXTURE_GRAPH_PATH : 'data
 export const SONG_INDEX_URL = `${BASE_URL}data/songs/index.json`;
 
 export const MOVE_CLIPS_URL = `${BASE_URL}data/move-clips.json`;
+
+export const REJECTED_TRANSITIONS_URL = `${BASE_URL}data/rejected-transitions.json`;

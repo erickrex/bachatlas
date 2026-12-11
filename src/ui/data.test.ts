@@ -64,25 +64,23 @@ describe('songs', () => {
     expect(options.map((o) => [o.id, o.problem])).toEqual(index.songs.map((s) => [s.id, null]));
     for (const o of options) {
       const notes = songNotes(o.song!);
-      expect(notes).toContain('Beat grid: automated draft, not yet checked by ear');
+      expect(notes.includes('Beat grid: automated draft, not yet checked by ear')).toBe(o.song!.labelling.status !== 'approved');
       expect(notes.includes('Rights details pending')).toBe(o.song!.rights.status !== 'documented');
     }
   });
 
-  it('carries the CC BY attribution for the Elijah_K excerpt only', () => {
-    const elijah = options.find((o) => o.id === 'elijah-k-bachata')!.song!;
-    expect(elijah.attribution?.licence_url).toBe('https://creativecommons.org/licenses/by/4.0/');
-    const record = readFileSync(`${root}docs/media-rights.md`, 'utf-8');
-    // The line is the media-rights record's attribution line, without the Markdown link brackets.
-    const recorded = /\| Attribution line \| (.+?) \|\n/.exec(record.slice(record.indexOf('id="elijah-k-bachata"')))![1]!;
-    expect(recorded.replaceAll(/[<>]/g, '')).toBe(elijah.attribution!.line);
-    expect(options.find((o) => o.id === 'bubalu')!.song!.attribution).toBeUndefined();
-  });
-
   it('selects a song with documented rights first', () => {
-    expect(defaultSongId(options)).toBe('eleven-bachata');
-    expect(defaultSongId(options.filter((o) => o.id !== 'eleven-bachata'))).toBe('elijah-k-bachata');
-    expect(defaultSongId(options.filter((o) => o.id === 'bubalu'))).toBe('bubalu');
+    const base = options[0]!.song!;
+    const pendingOpt = {
+      id: 'pending-song',
+      title: 'Pending',
+      artist: 'Someone',
+      problem: null,
+      song: { ...base, id: 'pending-song', rights: { ...base.rights, status: 'owner_assertion_pending_details' as const } },
+    };
+    const docOpt = options[0]!;
+    expect(defaultSongId([pendingOpt, docOpt])).toBe(docOpt.id);
+    expect(defaultSongId([pendingOpt])).toBe('pending-song');
     expect(defaultSongId([])).toBeNull();
   });
 

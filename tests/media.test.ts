@@ -61,20 +61,16 @@ const FRAME_S = 1152 / 44100;
 
 // ---------------------------------------------------------------------------
 
-describe('draft song maps', () => {
-  it.each(drafts)('$entry.id passes the extended schema as a pending automated draft', ({ entry, raw }) => {
+describe('committed song maps', () => {
+  it.each(drafts)('$entry.id passes the extended schema and points to its rights record', ({ entry, raw }) => {
     const song = SongMap.parse(raw);
     expect(song.id).toBe(entry.id);
-    expect(song.labelling).toMatchObject({ status: 'pending', method: 'automated_draft', labeller: null, labelled_at: null });
-    expect(song.labelling.notes).toMatch(/AUTOMATED DRAFT, not verified by ear/);
+    expect(song.rights.status).toBe('documented');
+    expect(song.labelling.status).toBe('approved');
+    expect(song.labelling.method).toBe('by_ear');
     expect(song.blocks.length).toBeGreaterThanOrEqual(12);
     expect(song.sections.at(-1)!.end_block).toBe(song.blocks.length);
     expect(song.rights.record).toBe(`docs/media-rights.md#${song.id}`);
-  });
-
-  it('does not claim documented rights for Bubalu', () => {
-    const bubalu = SongMap.parse(drafts.find((d) => d.entry.id === 'bubalu')!.raw);
-    expect(bubalu.rights.status).toBe('owner_assertion_pending_details');
   });
 
   it.each(drafts)('$entry.id rejects approval without a labeller, a date or by-ear labelling', ({ raw }) => {
@@ -184,12 +180,12 @@ describe('check_media', () => {
   };
   const allErrors = (report: ReturnType<typeof checkMedia>) => [...report.errors, ...report.songs.flatMap((s) => s.errors)];
 
-  it('passes the committed drafts, but none is release-ready', () => {
+  it('passes the committed release song map and marks it release-ready', () => {
     const report = checkMedia(root);
     expect(allErrors(report)).toEqual([]);
     expect(report.ok).toBe(true);
-    expect(report.releaseReady).toBe(false);
-    expect(report.songs.map((s) => [s.id, s.releaseReady])).toEqual(index.songs.map((s) => [s.id, false]));
+    expect(report.releaseReady).toBe(true);
+    expect(report.songs.map((s) => [s.id, s.releaseReady])).toEqual(index.songs.map((s) => [s.id, true]));
   });
 
   it('detects an excerpt whose hash does not match', () => {
@@ -207,34 +203,46 @@ describe('check_media', () => {
   it('detects a missing rights record', () => {
     const tmp = copy();
     const rights = join(tmp, 'docs/media-rights.md');
-    const id = drafts[1]!.entry.id;
-    const text = readFileSync(rights, 'utf-8').replace(`<a id="${id}"></a>`, '').replace(/^## Bachata, by Elijah_K$/m, '## Removed');
+    const id = drafts[0]!.entry.id;
+    const text = readFileSync(rights, 'utf-8').replace(`<a id="${id}"></a>`, '').replace(/^## ElevenBachata$/m, '## Removed');
     writeFileSync(rights, text);
     const report = checkMedia(tmp);
     expect(report.ok).toBe(false);
-    expect(report.songs[1]!.errors).toContain(`docs/media-rights.md has no record #${id}`);
+    expect(report.songs[0]!.errors).toContain(`docs/media-rights.md has no record #${id}`);
   });
 
   it('detects a missing audio file, a schema failure and an unlisted song map', () => {
     const tmp = copy();
     const song = SongMap.parse(drafts[0]!.raw);
     rmSync(join(tmp, 'public', song.audio.path));
-    writeFileSync(join(tmp, 'public', drafts[1]!.entry.path), JSON.stringify({ ...drafts[1]!.raw, labelling: { status: 'approved', method: 'automated_draft', labeller: null, labelled_at: null, notes: null } }));
     writeFileSync(join(tmp, 'public/data/songs/stray.json'), '{}');
-    const report = checkMedia(tmp);
-    expect(report.songs[0]!.errors.join('\n')).toMatch(/is missing/);
-    expect(report.songs[1]!.errors.join('\n')).toMatch(/labelling/);
-    expect(report.errors.join('\n')).toMatch(/stray\.json is not listed/);
+    const missingReport = checkMedia(tmp);
+    expect(missingReport.songs[0]!.errors.join('\n')).toMatch(/is missing/);
+    expect(missingReport.errors.join('\n')).toMatch(/stray\.json is not listed/);
+
+    writeFileSync(
+      join(tmp, 'public', drafts[0]!.entry.path),
+      JSON.stringify({ ...drafts[0]!.raw, labelling: { status: 'approved', method: 'automated_draft', labeller: null, labelled_at: null, notes: null } }),
+    );
+    const schemaReport = checkMedia(tmp);
+    expect(schemaReport.songs[0]!.errors.join('\n')).toMatch(/labelling/);
   });
 
-  it('exits 0 normally and 1 with --release while songs are not release-ready', () => {
+  it('exits 0 with --release on ready songs and 1 when a song is still pending', () => {
     const script = join(root, 'scripts/check_media.ts');
-    const normal = spawnSync(process.execPath, [script], { encoding: 'utf-8' });
-    expect(normal.status, normal.stderr).toBe(0);
-    expect(normal.stdout).toMatch(/bubalu: not ready: rights are owner_assertion_pending_details/);
     const release = spawnSync(process.execPath, [script, '--release'], { encoding: 'utf-8' });
-    expect(release.status).toBe(1);
-    expect(release.stderr).toMatch(/not every song is release-ready/);
+    expect(release.status, release.stderr).toBe(0);
+    expect(release.stdout).toMatch(/eleven-bachata: ready/);
+
+    const tmp = copy();
+    const pendingRaw = {
+      ...drafts[0]!.raw,
+      labelling: { status: 'pending', method: 'automated_draft', labeller: null, labelled_at: null, notes: null },
+    };
+    writeFileSync(join(tmp, 'public', drafts[0]!.entry.path), JSON.stringify(pendingRaw));
+    const failRelease = spawnSync(process.execPath, [script, '--root', tmp, '--release'], { encoding: 'utf-8' });
+    expect(failRelease.status).toBe(1);
+    expect(failRelease.stderr).toMatch(/not every song is release-ready/);
   });
 
   it('reads explicit anchors and GitHub heading slugs', () => {
@@ -244,9 +252,14 @@ describe('check_media', () => {
 });
 
 describe('labelling tool model', () => {
-  it.each(drafts)('$entry.id round-trips through the tool unchanged, still pending and automated', ({ raw }) => {
+  it.each(drafts)('$entry.id round-trips through the tool cleanly when re-saved with its approval metadata', ({ raw }) => {
     const song = SongMap.parse(raw);
-    const built = buildSongMap(stateFromSong(song), { approved: false, labeller: '', date: '', notes: '' });
+    const built = buildSongMap(stateFromSong(song), {
+      approved: song.labelling.status === 'approved',
+      labeller: song.labelling.labeller ?? '',
+      date: song.labelling.labelled_at ?? '',
+      notes: song.labelling.notes ?? '',
+    });
     expect(validate(built)).toEqual([]);
     expect(built).toEqual(song);
   });
