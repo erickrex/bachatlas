@@ -1,7 +1,5 @@
 # BachAtlas provenance
 
-> This summary was added on 12 December 2026 and describes the release.
-
 ## Dance videos and music
 
 I recorded and own all the dance footage in BachAtlas. The app shows clips for 11 moves and practice cards for the other four. The [clip manifest](../public/data/move-clips.json) records the timing and review status of each clip, including any differences between the footage and the written cues.
