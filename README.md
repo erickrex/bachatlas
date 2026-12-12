@@ -6,7 +6,7 @@ Plan a bachata practice routine and see why every move may follow the last one.
 
 BachAtlas is an entry for the [Relate by Neo4j Hackathon](https://relate.devpost.com/). It runs in the browser with no backend, account, or API key.
 
-## What it does
+## Use case
 
 Dancers and teachers want a short routine that fits their level, their starting hold, and a song. They also want to know why each move may follow the previous one. BachAtlas does four things:
 
@@ -29,7 +29,7 @@ The song is "ElevenBachata", an original track at 132 BPM. Its beats and section
 
 A compatible move agrees with the reviewed catalog. That does not guarantee a person can dance it, and it does not replace a teacher.
 
-## Why a graph
+### Why a graph
 
 A move starts in one exact partner state and ends in one. A state records the hold, the hand connections, which way each partner faces, and which foot carries the weight.
 
@@ -37,28 +37,13 @@ Matching states are necessary but not enough. A move may follow another only thr
 
 Replacing a move is a two-hop graph question: which moves have an approved transition from the previous step and an approved transition into the next step?
 
-## Run it
-
-You need Node.js 24.22.2 (pinned in `.nvmrc`; `npm ci` refuses other major versions) and Python 3 for the seed audit.
-
-```sh
-git clone https://github.com/erickrex/bachatlas.git
-cd bachatlas
-nvm install
-npm ci
-npm run dev
-```
-
-Open <http://localhost:5173/>. The app loads the graph and generates an 8-bar Intermediate routine. Press play, select a step to see its cues and clip, then use **Swap this move** to replace it.
-
 ## How it uses Relate
 
+- **Mode.** Single file for the persistent store and in memory for the browser.
+- **Why this mode.** A single file lets judges inspect the reviewed catalog with the Relate CLI, Node client, or MCP. The browser loads the same catalog into Relate WebAssembly in a Web Worker, so the app runs without a backend.
+- **What the graph models.** Moves, partner positions, and approved transitions. `STARTS_IN` and `ENDS_IN` connect each move to its boundary positions. `CAN_FOLLOW` records which move pairs can follow each other.
+
 ![BachAtlas move graph showing 15 moves and 58 approved transitions. Arrows show which moves can follow each other, and loops mark moves that can repeat.](docs/assets/bachatlas-move-graph.png)
-
-BachAtlas uses Relate in two modes, built from one catalog:
-
-- **Single file:** `data/bachatlas.rl` is committed. You can open it read-only with the `relate` CLI, the Node client, or an MCP server.
-- **In memory in the browser:** the browser cannot open `.rl` files. The page loads `public/data/graph.json` into Relate WebAssembly inside a dedicated module worker.
 
 The graph model:
 
@@ -87,6 +72,26 @@ vault/  (Markdown review records)
 ```
 
 `npm run verify:store` opens the native store read-only, loads `graph.json` into a fresh WebAssembly instance, and compares the two. Today it compares 599 cases and they all match. Both packages, `@relate/relate` and `@relate/relate-wasm`, are pinned to exactly 1.4.0.
+
+## Setup and run
+
+You need Git and Node.js 24.22.2, pinned in `.nvmrc`. The commands below use nvm to install Node.js. Skip `nvm install` if that version is already installed. Python 3 is needed for the seed audit.
+
+```sh
+git clone https://github.com/erickrex/bachatlas.git
+cd bachatlas
+nvm install
+npm ci
+npm run dev
+```
+
+Open <http://localhost:5173/>. The app loads the graph and generates an 8-bar Intermediate routine. Press play, select a step to see its cues and clip, then use **Swap this move** to replace it.
+
+## Where the data lives
+
+The persistent Relate store is [`data/bachatlas.rl`](data/bachatlas.rl). It contains 18 nodes and 88 relationships and is committed with its [manifest](data/store-manifest.json).
+
+The browser loads [`public/data/graph.json`](public/data/graph.json) into memory. Both graph formats are built from the reviewed Markdown notes in [`vault/`](vault/).
 
 ## Query the graph yourself
 
